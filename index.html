@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-Y0hIoj5yMefWbo2XAhbuqa1iHwLPD6BGAsC22WYLre4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-ZUg+juOK0pTBr0v27fvLGwx32UwqIA1xWSmBsqJYPGU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -140,6 +140,9 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #dbas{font:700 26px/1.25 var(--serif);margin:0 0 12px;overflow-wrap:anywhere}
 /* şimdilik kapalı (kullanıcı isteği 2026-12): Bana bir soru sor, Yazımı toparla, İlk haline dön */
 #ai,#rorig{display:none!important}
+.siyah{background:linear-gradient(#2c2925,#151311);color:#f6eee0;width:100%;min-height:60px;font-size:21px;font-weight:800;font-stretch:90%;margin-top:22px;box-shadow:inset 0 1px #ffffff26,0 4px #000,0 8px 16px #0004}
+.siyah:active{transform:translateY(3px);box-shadow:inset 0 1px #ffffff26,0 1px #000}
+#askbtns .siyah{margin-top:0}
 .ayrac{display:block;text-align:center;margin:.4em 0 1.2em;line-height:1}
 .ayrac::before{content:"✱  ✱  ✱";color:var(--red);letter-spacing:.3em;font-size:.8em}
 #dtext{font:400 var(--size)/1.6 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
@@ -218,6 +221,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 #write .seen{max-height:24vh;margin:0 auto}
 #note{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:var(--ink);color:#f6eee0;border:1px solid #6d6457;border-radius:14px;padding:10px 10px 10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:5}
 #note span{padding:10px 0}
+#note button{white-space:nowrap;flex:none}
 #fix>div{padding-bottom:0}
 #xtext{padding-bottom:16px}
 #xtext h2{margin:18px 0 6px;overflow-wrap:anywhere}
@@ -335,7 +339,8 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
       <button class="line" id="ait">Yazımı toparla</button>
     </div>
     <button class="line" id="rorig" hidden>İlk haline dön</button>
-    <button class="soft" id="rdel">Listeden kaldır</button>
+    <button class="siyah" id="rdel">Yazıyı Sil</button>
+    <div id="dslot"></div>
   </div>
 </div></section>
 
@@ -361,7 +366,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <div class="stack" style="margin-top:24px">
     <button class="main" id="madd">Ses Kaydı Başlat</button>
     <button class="line" id="mfix">Yazımı Düzenle</button>
-    <div class="two" style="margin-top:4px"><button class="line wide" id="toIcin">İçindekiler</button><button class="line" id="toList">Tüm Yazılar</button><button class="line" id="toOneri">Başlık Önerileri</button><button class="line" id="toNotes">Notlarım</button><button class="line" id="toPics">Fotoğraflarım</button></div>
+    <div class="two" style="margin-top:4px"><button class="line wide" id="toIcin">İçindekiler</button><button class="line" id="toList">Tüm Yazılar</button><button class="line" id="toOneri">Başlık Önerileri</button><button class="line" id="toNotes">Notlarım</button><button class="line" id="toPics">Fotoğraflarım</button><button class="line wide" id="toCop">Çöp Kutusu</button></div>
   </div>
 </div></section>
 
@@ -427,6 +432,14 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <p class="soft" id="nhint" style="margin:10px 0 20px"></p>
   <button class="main" id="nadd">Not ekle</button>
   <div class="rows" id="nrows" style="margin-top:28px"></div>
+</div></section>
+
+<section id="cop" class="page" hidden><div>
+  <div class="top"><button id="cback">‹ Kitabım</button></div>
+  <h1 class="big">Çöp Kutusu</h1><i class="rule"></i>
+  <p class="soft" id="chint" style="margin:10px 0 20px"></p>
+  <div id="cslot"></div>
+  <div class="rows" id="crows"></div>
 </div></section>
 
 <section id="photos" class="page" hidden><div>
@@ -583,7 +596,7 @@ const aniSesVar=g=>!!window.aniSes&&(!aniSes.hazir||aniSes.parcalar(g).length>0)
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const day=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
 
-function show(v){if(v!=="read"&&calan){$("raud").pause();calan=null}view=v;for(const s of document.querySelectorAll("section"))s.hidden=s.id!==v;scrollTo(0,0);if(v==="home")home();if(v==="list")list();if(v==="map")map();if(v==="icin")icin();if(v==="branch")branch();if(v==="notes")notes();if(v==="photos")photos();if(v==="words")wordsP();if(v==="oneri")oneri();if(v==="done")doneV()}
+function show(v){if(v!=="read"&&calan){$("raud").pause();calan=null}view=v;for(const s of document.querySelectorAll("section"))s.hidden=s.id!==v;scrollTo(0,0);if(v==="home")home();if(v==="list")list();if(v==="map")map();if(v==="icin")icin();if(v==="branch")branch();if(v==="notes")notes();if(v==="photos")photos();if(v==="cop")cop();if(v==="words")wordsP();if(v==="oneri")oneri();if(v==="done")doneV()}
 function home(){const has=full(draft);$("resume").hidden=!has;if(has)$("resume").textContent=draft.kind?"Yarım kalan bir notunuz var.":"Yarım kalan bir anınız var.";$("tellt").textContent=has?"Devam et":"Ses Kaydı Başlat";coverUp()}
 // kitabın arkasındaki fotoğraf: her açılışta sıradaki. x: kırpma, sol: kitap solda durur, mx: telefondaki kırpma (kitap ortada)
 const VIEWS=[["izmir1.jpg","0%",0,"0%"],["izmir2.jpg","0%",1,"78%"],["izmir3.jpg","100%",0,"0%"]];
@@ -713,7 +726,12 @@ $("rplay").onclick=async()=>{const id=cur,A=$("raud");let i=0;
 $("rnote").onclick=()=>begin("Bu anı için neyi unutmayalım?","",null,{kind:"hat",ref:cur});
 $("rmore").onclick=()=>begin(mem[cur].title,"",cur);
 $("redit").onclick=()=>fix("ani",cur);
-$("rdel").onclick=()=>{const id=cur;save({...mem[id],removed:true});show(from);note("Kaldırıldı.",()=>{save({...mem[id],removed:false});show(view)})};
+// Yazıyı Sil: ikinci kez sorar; silinen yazı Çöp Kutusu'na gider, oradan geri getirilir
+$("rdel").onclick=()=>{const id=cur;panel("“"+mem[id].title+"” yazısını silmek istediğinizden emin misiniz? Çöp Kutusu’ndan geri getirebilirsiniz.",[["Evet, sil",()=>{close();save({...mem[id],removed:true,silindi:Date.now()});show(from);note("Yazı Çöp Kutusu’na kondu.",()=>{save({...mem[id],removed:false,silindi:null});show(view)})}],["Vazgeç",close]],"dslot");$("askbtns").firstChild.className="siyah"};
+const copler=()=>Object.values(mem).filter(m=>!m.kind&&m.removed&&!String(m.id).startsWith("ayar")).sort((a,b)=>(b.silindi||b.updated||0)-(a.silindi||a.updated||0));
+function cop(){const a=copler();$("chint").textContent=a.length?"Silinen yazılar burada durur. Geri getirmek için birine dokunun.":"Çöp Kutusu boş.";
+  rows($("crows"),a.map(m=>[m.title,"Silindi: "+day(m.silindi||m.updated||m.created),()=>panel("“"+m.title+"” yazısını geri getireyim mi?",[["Geri getir",()=>{close();save({...mem[m.id],removed:false,silindi:null});cop();note("Yazı geri geldi.",()=>{save({...mem[m.id],removed:true,silindi:m.silindi||Date.now()});cop()})}],["Vazgeç",close]],"cslot")]))}
+$("toCop").onclick=()=>show("cop");$("cback").onclick=()=>{close();show("map")};
 $("rorig").onclick=()=>{const m=mem[cur],now=m.text;save({...m,text:m.original,original:null});read(m.id);note("İlk hali geri geldi.",()=>{save({...mem[m.id],text:now,original:m.original});read(m.id)})};
 const sizes=[21,25,29];let si=ls.get("ani-punto",0);
 function size(){document.documentElement.style.setProperty("--size",sizes[si]+"px");$("rsize").textContent=si===2?"Yazıyı küçült":"Yazıyı büyüt"}
@@ -932,6 +950,7 @@ function ilerle(){const n=sayfalar(),y=Math.min(100,Math.round(n/HEDEF*100));
 }
 function map(){ilerle();$("mtitle").textContent=title();
   {const n=hats().filter(m=>!m.done).length;$("toNotes").textContent="Notlarım"+(n?` (${n})`:"")}
+  {const n=copler().length;$("toCop").textContent="Çöp Kutusu"+(n?` (${n})`:"")}
   {const n=pics().length;$("toPics").textContent="Fotoğraflarım"+(n?` (${n})`:"")}
   {const n=OK.filter(o=>!karar(o)).length;$("toOneri").textContent="Başlık Önerileri"+(n?` (${n})`:"")}
 }
@@ -1359,7 +1378,7 @@ Promise.all([use("db"),use("user")]).then(async([db,user])=>{
     for(const d of s.docs){const r=d.data(),m=mem[d.id];if(!m||r.updated>m.updated)mem[d.id]={...r}}
     ls.set("ani-v1",mem);
     if(!s.metadata?.fromCache&&!synced){synced=true;duzen();const have=new Set(s.docs.map(d=>d.id));for(const k in mem)if(pending[k]||!have.has(k))push(k);sweep()}
-    ({home,list,map,icin,notes,photos,oneri})[view]?.();
+    ({home,list,map,icin,notes,photos,oneri,cop})[view]?.();
   },()=>{col=null;where()});
 }).catch(()=>{if(duzen())({home,list,map,icin,notes,photos,oneri})[view]?.()});
 addEventListener("online",async()=>{for(const k in pending)push(k);for(const k in psync)if(here(k))await sendPic(k)});
