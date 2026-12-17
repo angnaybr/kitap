@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-cL5DGfvk8JA72iES7WUQGQTKoGL1NBs7ToxClrnQ1cA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-pzIPYH0sos7QFhY5n56PJdM4R1MFpK92Z6pEhqlm0Gg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -220,7 +220,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 </div>
   <div id="panel"><div>
     <p id="resume" hidden>Yarım kalan bir anınız var.</p>
-    <button class="main" id="tell"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg><span id="tellt">Anlat</span></button>
+    <button class="main" id="tell"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg><span id="tellt">Ses Kaydı Başlat</span></button>
     <button class="line" id="toMap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.300 6.500 4 3 4.300V18.500c3.500-.3 6.500 0 9 1.700 2.500-1.700 5.500-2 9-1.700V4.300C17.500 4 14.500 4.300 12 6zM12 6v14"/></svg><span>Kitabım</span></button>
   </div></div>
 </section>
@@ -531,7 +531,7 @@ const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const day=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
 
 function show(v){if(v!=="read"&&calan){$("raud").pause();calan=null}view=v;for(const s of document.querySelectorAll("section"))s.hidden=s.id!==v;scrollTo(0,0);if(v==="home")home();if(v==="list")list();if(v==="map")map();if(v==="icin")icin();if(v==="branch")branch();if(v==="notes")notes();if(v==="photos")photos();if(v==="words")wordsP();if(v==="oneri")oneri()}
-function home(){const has=full(draft);$("resume").hidden=!has;if(has)$("resume").textContent=draft.kind?"Yarım kalan bir notunuz var.":"Yarım kalan bir anınız var.";$("tellt").textContent=has?"Devam et":"Anlat";coverUp()}
+function home(){const has=full(draft);$("resume").hidden=!has;if(has)$("resume").textContent=draft.kind?"Yarım kalan bir notunuz var.":"Yarım kalan bir anınız var.";$("tellt").textContent=has?"Devam et":"Ses Kaydı Başlat";coverUp()}
 // kitabın arkasındaki fotoğraf: her açılışta sıradaki. x: kırpma, sol: kitap solda durur, mx: telefondaki kırpma (kitap ortada)
 const VIEWS=[["izmir1.jpg","0%",0,"0%"],["izmir2.jpg","0%",1,"78%"],["izmir3.jpg","100%",0,"0%"]];
 function nextView(){const n=(ls.get("ani-arka",-1)+1)%VIEWS.length,[src,x,sol,mx]=VIEWS[n];ls.set("ani-arka",n);$("view").src=src;$("view").style.setProperty("--x",x);$("view").style.setProperty("--mx",mx);$("stage").classList.toggle("sol",!!sol)}
