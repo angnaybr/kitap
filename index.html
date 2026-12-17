@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-0Yiaw9eXGVTQeosXmEUmKLdNSriPCH2eeV9853i512o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-+wsQNzuK7ulNSddrTEDUF+iCcm9HzKm7Kr9l2z9fQDc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -800,8 +800,9 @@ function map(){
   $("river").replaceChildren(document.createElementNS("http://www.w3.org/2000/svg","svg"),root,box);flow();
 }
 const KAPAK="Ve Harfler Rakamlara Yenildi";
-const title=()=>mem.kitap?.title||KAPAK;
-const subt=()=>mem.kitap?.sub??"";
+// eski çalışma başlığı ve alt başlığı kayıtlıysa yok sayılır
+const title=()=>{const t=mem.kitap?.title;return!t||t==="Oyunun İçinden"?KAPAK:t};
+const subt=()=>{const t=mem.kitap?.sub??"";return t==="Bir ömür, binlerce maç, sayısız insan hikâyesi"?"":t};
 // başlığı en çok üç satıra böler, her satırı kapağın enine sığdırır; son satır kırmızı
 function letter(p,t){
   const w=t.trim().split(/\s+/).filter(Boolean),L=s=>s.join(" ").length;let best=[w],cost=1e9;
