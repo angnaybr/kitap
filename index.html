@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-tziPiEd/klgV36bpTvhk20KRQ+BMnMvspfCRQAi4HrQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-s8GtxtmrrMmAan7jjxcjirFI+a3xJn+FegAZZPtZ2o4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -182,7 +182,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 #ghata{color:var(--red);font-weight:600;min-height:1.5em}
 </style></head><body>
 <div id="giris" hidden><form id="gform">
-  <p class="gust">Atilla Gökçe</p><h1 class="big">Oyunun <span>İçinden</span></h1><i class="rule"></i>
+  <p class="gust">Atilla Gökçe</p><h1 class="big">Ve Harfler <span>Rakamlara Yenildi</span></h1><i class="rule"></i>
   <div><label for="gad">Kullanıcı adı</label><input id="gad" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
   <div><label for="gparola">Parola</label><div class="gp"><input id="gparola" type="password" autocomplete="current-password" required><button type="button" id="ggoster">Göster</button></div></div>
   <label class="gh"><input type="checkbox" id="ghatirla" checked> Bu cihazda açık kalsın</label>
@@ -795,7 +795,7 @@ function map(){
     w.append(...v.slice(0,S.length?1:3).map(m=>el("p","",m.title)));const k=S.length?1:3;if(v.length>k)w.append(el("p","",`ve ${v.length-k} tane daha`));if(!v.length&&!S.length)w.append(el("p","","Henüz boş"));return w}));
   $("river").replaceChildren(document.createElementNS("http://www.w3.org/2000/svg","svg"),root,box);flow();
 }
-const title=()=>mem.kitap?.title||"Oyunun İçinden";
+const title=()=>mem.kitap?.title||"Ve Harfler Rakamlara Yenildi";
 const subt=()=>mem.kitap?.sub??"Bir ömür, binlerce maç, sayısız insan hikâyesi";
 // başlığı en çok üç satıra böler, her satırı kapağın enine sığdırır; son satır kırmızı
 function letter(p,t){
