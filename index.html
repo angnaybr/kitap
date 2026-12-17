@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-u2lqpET8H0OlDctrb9uPDAb6L25OBSuj8Zpbn7XjVfY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-JMx0y7L9FR50aqTTTV3fADJVFO79Ey7+6BZ9qYpafsE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -73,6 +73,10 @@ section{min-height:100%;max-width:100%}
 #toc .sy{flex:none;font:600 17px var(--sans);color:var(--soft);min-width:1.6em;text-align:right}
 #toc ol{list-style:none;margin:0 0 6px;padding:0 0 0 2.2em}
 #toc ol button{font:italic 400 18px/1.35 var(--serif);padding:7px 0;min-height:44px}
+#toc button.ani{font:400 17px/1.35 var(--serif)}
+#toc button.dus{font:400 16px/1.35 var(--sans);color:var(--soft)}
+#toc button.dus .ad{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#toc ol.yap{padding-left:1.2em;border-left:2px solid #c9bca666;margin:0 0 6px}
 #toc>li+li{border-top:1px solid #c9bca666}
 #isayi{font:700 22px/1.25 var(--sans);margin:0 0 8px}
 #isayi span{font-weight:400;color:var(--soft)}
@@ -907,8 +911,8 @@ const yazılı=id=>live().filter(m=>m.dal===id&&(m.text||"").trim());
 // her bölümün ve alt başlığın başladığı sayfa; boş olanlar yer almaz. _top: toplam sayfa
 function yerler(){const P={};let sayfa=1;
   for(const d of tops()){const S=subs(d.id),ic=[d,...S].some(x=>yazılı(x.id).length);if(!ic)continue;P[d.id]=sayfa;let l=8;
-    for(const m of yazılı(d.id))l+=anıSatır(m);
-    for(const x of S){const v=yazılı(x.id);if(!v.length)continue;l+=3;P[x.id]=sayfa+Math.floor(l/SAYFA);for(const m of v)l+=anıSatır(m)}
+    for(const m of yazılı(d.id)){P[m.id]=sayfa+Math.floor(l/SAYFA);l+=anıSatır(m)}
+    for(const x of S){const v=yazılı(x.id);if(!v.length)continue;l+=3;P[x.id]=sayfa+Math.floor(l/SAYFA);for(const m of v){P[m.id]=sayfa+Math.floor(l/SAYFA);l+=anıSatır(m)}}
     sayfa+=Math.ceil(l/SAYFA)}
   const kalan=live().filter(m=>(m.text||"").trim()&&!(m.dal&&here(m.dal)));if(kalan.length)sayfa+=Math.ceil(kalan.reduce((n,m)=>n+anıSatır(m),8)/SAYFA);
   P._top=sayfa-1;return P}
@@ -930,8 +934,12 @@ function icin(){
   $("bits").replaceChildren(...L.map(m=>{const b=el("button","",m.title);b.onclick=()=>m.kind?pick(m.id):read(m.id);return b}));
   const satir=(d,no)=>{const b=el("button");if(no)b.append(el("span","no",no));b.append(el("span","ad",d.title),el("span","nokta"),el("span","sy",P[d.id]?String(P[d.id]):""));
     b.setAttribute("aria-label",d.title+(P[d.id]?", sayfa "+P[d.id]:", henüz boş"));b.onclick=()=>{bid=d.id;show("branch")};return b};
-  $("toc").replaceChildren(...T.map((d,i)=>{const li=el("li");li.append(satir(d,String(i+1)));const S=subs(d.id);
-    if(S.length){const o=el("ol");o.append(...S.map(x=>{const l=el("li");l.append(satir(x));return l}));li.append(o)}return li}));
+  // bölümün içindekiler: anılar (sayfa numarasıyla) ve anlatılmayı bekleyen düşünceler
+  const yap=m=>{const b=el("button",m.kind?"dus":"ani");b.append(el("span","ad",m.title),el("span","nokta"),el("span","sy",P[m.id]?String(P[m.id]):""));
+    b.setAttribute("aria-label",m.title+(P[m.id]?", sayfa "+P[m.id]:m.kind?", anlatılmayı bekliyor":""));b.onclick=()=>m.kind?pick(m.id):read(m.id);const l=el("li");l.append(b);return l};
+  const ic=id=>{const v=leaves(id);if(!v.length)return null;const o=el("ol","yap");o.append(...v.map(yap));return o};
+  $("toc").replaceChildren(...T.map((d,i)=>{const li=el("li");li.append(satir(d,String(i+1)));const S=subs(d.id),a=ic(d.id);
+    if(a||S.length){const o=el("ol");if(a)o.append(...a.children);o.append(...S.map(x=>{const l=el("li");l.append(satir(x));const b=ic(x.id);if(b)l.append(b);return l}));li.append(o)}return li}));
 }
 $("toIcin").onclick=()=>show("icin");$("iback").onclick=()=>show("map");
 const KAPAK="Ve Harfler Rakamlara Yenildi";
