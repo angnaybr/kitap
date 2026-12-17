@@ -105,8 +105,16 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #lstate{text-transform:uppercase}
 .glow{transform-box:fill-box;transform-origin:center}
 .on .glow{animation:breathe 7s ease-in-out infinite}
+/* kayıt cihazı: kayıtta makaralar döner, kırmızı tuş basılı, ışık yanar */
+.teyp .makara{transform-box:fill-box;transform-origin:center}
+.on .teyp .makara{animation:don 3.2s linear infinite}
+@keyframes don{to{transform:rotate(-360deg)}}
+.teyp .rec{transition:transform .2s}
+.on .teyp .rec{transform:translateY(2.5px);filter:brightness(.8)}
+.teyp .isik,.teyp .glow{opacity:.18;transition:opacity .3s}
+.on .teyp .isik{opacity:1}.on .teyp .glow{opacity:.35}
 @keyframes breathe{50%{transform:scale(1.22)}}
-@media(prefers-reduced-motion:reduce){.on .glow{animation:none}}
+@media(prefers-reduced-motion:reduce){.on .glow,.on .teyp .makara{animation:none}}
 /* sayfa */
 .page>div{width:min(100%,700px);margin:auto;padding:16px 22px 48px}
 .top{display:flex;justify-content:space-between;align-items:center;margin:0 -12px 14px}
@@ -237,7 +245,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 
 <section id="listen" class="bay" hidden>
   <div class="sky"><p id="lq"></p><img class="seen" id="lpic" alt="Anlattığınız fotoğraf" hidden>
-    <svg id="lsun" viewBox="0 0 200 130" aria-hidden="true" style="width:min(70%,260px);margin:auto"><circle class="glow" cx="100" cy="65" r="46" fill="#a50f0c" opacity=".16"/><circle cx="100" cy="65" r="34" fill="#a50f0c"/></svg>
+    <svg id="lsun" class="teyp" viewBox="0 0 280 172" role="img" aria-label="Eski bir kasetli ses kayıt cihazı" style="width:min(84%,320px);margin:auto"><path d="M74 32V18a8 8 0 0 1 8-8h116a8 8 0 0 1 8 8v14" fill="none" stroke="#1b1917" stroke-width="7" stroke-linecap="round"/><rect x="12" y="28" width="256" height="136" rx="14" fill="#2b2622"/><rect x="12" y="28" width="256" height="10" rx="5" fill="#3d3631"/><rect x="24" y="42" width="232" height="80" rx="6" fill="#e9dfcc"/><rect x="34" y="48" width="82" height="66" rx="4" fill="#d8ccb6"/><g fill="#3a332d"><circle cx="45" cy="57" r="2.7"/><circle cx="45" cy="69" r="2.7"/><circle cx="45" cy="81" r="2.7"/><circle cx="45" cy="93" r="2.7"/><circle cx="45" cy="105" r="2.7"/><circle cx="57" cy="57" r="2.7"/><circle cx="57" cy="69" r="2.7"/><circle cx="57" cy="81" r="2.7"/><circle cx="57" cy="93" r="2.7"/><circle cx="57" cy="105" r="2.7"/><circle cx="69" cy="57" r="2.7"/><circle cx="69" cy="69" r="2.7"/><circle cx="69" cy="81" r="2.7"/><circle cx="69" cy="93" r="2.7"/><circle cx="69" cy="105" r="2.7"/><circle cx="81" cy="57" r="2.7"/><circle cx="81" cy="69" r="2.7"/><circle cx="81" cy="81" r="2.7"/><circle cx="81" cy="93" r="2.7"/><circle cx="81" cy="105" r="2.7"/><circle cx="93" cy="57" r="2.7"/><circle cx="93" cy="69" r="2.7"/><circle cx="93" cy="81" r="2.7"/><circle cx="93" cy="93" r="2.7"/><circle cx="93" cy="105" r="2.7"/><circle cx="105" cy="57" r="2.7"/><circle cx="105" cy="69" r="2.7"/><circle cx="105" cy="81" r="2.7"/><circle cx="105" cy="93" r="2.7"/><circle cx="105" cy="105" r="2.7"/></g><rect x="126" y="48" width="120" height="66" rx="4" fill="#1b1917"/><rect x="132" y="53" width="108" height="56" rx="3" fill="#bdb19c"/><rect x="138" y="57" width="96" height="11" rx="1.5" fill="#f6efe2"/><path d="M142 64h60" stroke="#a50f0c" stroke-width="1.6"/><rect x="148" y="72" width="76" height="27" rx="4" fill="#3a332d"/><path d="M158 85h56" stroke="#5a4e44" stroke-width="7"/><g class="makara"><circle cx="166" cy="85" r="11" fill="#f6efe2"/><circle cx="166" cy="85" r="4.5" fill="#2b2622"/><path d="M166 76.5v4M158.6 89.3l3.4-2M173.4 89.3l-3.4-2" stroke="#2b2622" stroke-width="2.4" stroke-linecap="round"/></g><g class="makara"><circle cx="206" cy="85" r="11" fill="#f6efe2"/><circle cx="206" cy="85" r="4.5" fill="#2b2622"/><path d="M206 76.5v4M198.6 89.3l3.4-2M213.4 89.3l-3.4-2" stroke="#2b2622" stroke-width="2.4" stroke-linecap="round"/></g><path d="M150 109l6-6h60l6 6" fill="#a99d88"/><rect x="32" y="131" width="32" height="18" rx="3" fill="#a50f0c" class="rec"/><circle cx="48" cy="140" r="3.5" fill="#f6efe2" class="rec"/><rect x="68" y="131" width="32" height="18" rx="3" fill="#d8ccb6"/><rect x="68" y="131" width="32" height="5" rx="2" fill="#f1e8d8"/><rect x="104" y="131" width="32" height="18" rx="3" fill="#d8ccb6"/><rect x="104" y="131" width="32" height="5" rx="2" fill="#f1e8d8"/><rect x="140" y="131" width="32" height="18" rx="3" fill="#d8ccb6"/><rect x="140" y="131" width="32" height="5" rx="2" fill="#f1e8d8"/><rect x="176" y="131" width="32" height="18" rx="3" fill="#d8ccb6"/><rect x="176" y="131" width="32" height="5" rx="2" fill="#f1e8d8"/><circle cx="190" cy="140" r="11" fill="#3d3631"/><circle cx="190" cy="140" r="7" fill="#d8ccb6"/><path d="M190 133.5v5" stroke="#2b2622" stroke-width="2.2" stroke-linecap="round"/><circle class="isik" cx="234" cy="140" r="5" fill="#e0261f"/><circle class="glow" cx="234" cy="140" r="11" fill="#e0261f" opacity=".25"/><rect x="226" y="152" width="16" height="2" rx="1" fill="#6e635a"/></svg>
     <h1 id="lstate" role="status" style="text-align:center">Dinliyorum</h1>
     <p id="lnote" style="text-align:center">Acele yok. Susup düşünebilirsiniz.</p></div>
   <div class="sea"><div>
