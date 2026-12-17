@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-o0k6nAp43RoMlafcFmnWoIG8jfrNcgbV5R/7wkCqoFY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-f7Yf4hoEhg3pYfyvyRcVg689QSFGJ3IKIW4khKG4okc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1196,6 +1196,20 @@ function duzenle(){
     const h=yeni[OA.indexOf(ESKI[d.title])];for(const m of leaves(d.id))save({...mem[m.id],dal:h});
     save({...mem[d.id],removed:true})}
   save({id:DUZEN,kind:"ayar",created:Date.now()});return true}
+// plan dışı bölümler kaldırılır (kullanıcı isteği, 2026-12): kart alt başlıkları kendi bölümüne gider,
+// içlerindeki anı ve düşünceler silinmez, "Henüz yeri olmayanlar"a geçer. Bir kez çalışır.
+const DUZEN2="ayar-duzen-2";
+function digerKaldir(){
+  if(mem[DUZEN2]||!mem[DUZEN])return false;
+  const bul=t=>tops().find(d=>d.duzen&&tr(d.title)===tr(t)),kart=t=>OK.find(o=>tr(o.t)===tr(t));
+  for(const d of tops().filter(d=>!d.duzen)){
+    for(const x of subs(d.id)){const k=kart(x.title),h=k&&bul(OA[k.a]);
+      if(h){save({...mem[x.id],ust:h.id,rank:k.i,order:yer(subs(h.id),k.i)});continue}
+      for(const m of leaves(x.id))save({...mem[m.id],dal:null});save({...mem[x.id],removed:true})}
+    for(const m of leaves(d.id))save({...mem[m.id],dal:null});
+    save({...mem[d.id],removed:true})}
+  save({id:DUZEN2,kind:"ayar",created:Date.now()});return true}
+const duzen=()=>{const a=duzenle(),b=digerKaldir();return a||b};
 $("olback").onclick=()=>show("map");
 $("kartback").onclick=()=>{show("oneri");const t=$("olist").querySelectorAll(".rows button")[oi];t?.scrollIntoView({block:"center"})};
 $("onext").onclick=()=>{let n=sira(oi-1,null);if(n<0)n=sira(oi-1,"sonra");if(n>=0)kart(n)};
@@ -1332,15 +1346,15 @@ use("dictation").then(d=>{if(!d)return;dict=d;
 addEventListener("online",()=>duzle());
 use("sample").then(s=>{if(s){ask=s;duzle();$("bask").hidden=false;if(view==="read")$("ai").hidden=!mem[cur].text;if(view==="icin")icin()}});
 Promise.all([use("db"),use("user")]).then(async([db,user])=>{
-  const id=db&&user&&await user.id();if(!id){if(duzenle())({home,list,map,icin,notes,photos,oneri})[view]?.();return}
+  const id=db&&user&&await user.id();if(!id){if(duzen())({home,list,map,icin,notes,photos,oneri})[view]?.();return}
   col=db.collection("data/users/"+id);store2=db.collection("data/users/"+id+"/lists/foto");(async()=>{for(const k in psync)if(here(k))await sendPic(k);if(view==="photos")photos()})();
   col.onSnapshot(s=>{
     for(const d of s.docs){const r=d.data(),m=mem[d.id];if(!m||r.updated>m.updated)mem[d.id]={...r}}
     ls.set("ani-v1",mem);
-    if(!s.metadata?.fromCache&&!synced){synced=true;duzenle();const have=new Set(s.docs.map(d=>d.id));for(const k in mem)if(pending[k]||!have.has(k))push(k);sweep()}
+    if(!s.metadata?.fromCache&&!synced){synced=true;duzen();const have=new Set(s.docs.map(d=>d.id));for(const k in mem)if(pending[k]||!have.has(k))push(k);sweep()}
     ({home,list,map,icin,notes,photos,oneri})[view]?.();
   },()=>{col=null;where()});
-}).catch(()=>{if(duzenle())({home,list,map,icin,notes,photos,oneri})[view]?.()});
+}).catch(()=>{if(duzen())({home,list,map,icin,notes,photos,oneri})[view]?.()});
 addEventListener("online",async()=>{for(const k in pending)push(k);for(const k in psync)if(here(k))await sendPic(k)});
 }
 </script></body></html>
