@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-f7Yf4hoEhg3pYfyvyRcVg689QSFGJ3IKIW4khKG4okc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-Y0hIoj5yMefWbo2XAhbuqa1iHwLPD6BGAsC22WYLre4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -138,6 +138,8 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #dsky{align-content:start}
 #dyazi{border-top:2px solid var(--ink);padding-top:18px;margin-top:6px}
 #dbas{font:700 26px/1.25 var(--serif);margin:0 0 12px;overflow-wrap:anywhere}
+.ayrac{display:block;text-align:center;margin:.4em 0 1.2em;line-height:1}
+.ayrac::before{content:"✱  ✱  ✱";color:var(--red);letter-spacing:.3em;font-size:.8em}
 #dtext{font:400 var(--size)/1.6 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
 @keyframes gir{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
 @media(prefers-reduced-motion:reduce){#lyazi .gir{animation:none}}
@@ -657,9 +659,12 @@ function commit(){
   cur=store(d,t);if(d.foto&&here(d.foto))save({...mem[d.foto],ref:cur});if(t)toparla(cur,t);
   const n=live().length;$("dinfo").textContent=(d.rec?"Sesiniz kaydedildi, birazdan yazıya dökülecek. ":`${words(t)} kelime anlattınız. `)+`Defterinizde ${n} anı var.`;show("done");
 }
+// sonradan eklenen bölümü ayıran işaret: kitaplardaki sahne arası gibi
+const AYRAC="\n\n* * *\n\n";
+function metin(n,t){const P=(t||"").split(/\n*\* \* \*\n*/);n.replaceChildren(...P.flatMap((x,i)=>i?[el("span","ayrac"),document.createTextNode(x)]:[document.createTextNode(x)]))}
 function store(d,t){
   let m=d.into&&mem[d.into];
-  if(m)m={...m,text:[m.text,t].filter(Boolean).join("\n\n")};
+  if(m)m={...m,text:d.ayrac&&m.text.trim()&&(t||d.rec)?m.text.trimEnd()+AYRAC+t:[m.text,t].filter(Boolean).join("\n\n")};
   else{m={id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),dal:d.dal||null,title:d.title||name5(t)||"Ses kaydı, "+new Date().toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}),...(d.title||t?{}:{auto:1}),q:d.q,text:t,created:Date.now()};if(d.from&&mem[d.from])save({...mem[d.from],removed:true});}
   if(d.rec){m={...m,ses:[...(m.ses||[]),...aniSes.parcalar(d.rec)]}}
   save(m);if(d.rec)aniSes.bagla(d.rec,m.id);return m.id;
@@ -668,7 +673,7 @@ const name5=t=>{const s=t.trim().split(/(?<=[.!?…])\s+/)[0].replace(/\.$/,"");
 // ses parçasının yazısı hazır olunca, sırası geldiğinde anının sonuna eklenir
 function sesGeldi(id,sid,t){
   const m=mem[id];if(!m||!m.ses?.some(s=>s.id===sid&&!s.ok))return;
-  const ek=s=>[s.trim(),t].filter(Boolean).join("\n\n"),yeni={...m,text:t?ek(m.text):m.text,ses:m.ses.map(s=>s.id===sid?{...s,ok:1}:s)};
+  const ek=s=>/\* \* \*$/.test(s.trim())?s.trimEnd()+"\n\n"+t:[s.trim(),t].filter(Boolean).join("\n\n"),yeni={...m,text:t?ek(m.text):m.text,ses:m.ses.map(s=>s.id===sid?{...s,ok:1}:s)};
   if(t&&m.auto){yeni.title=name5(t);delete yeni.auto}
   if(t&&draft?.edit&&draft.into===id){draft.text=ek(draft.text);keep();if(view==="write"){const b=$("box"),a=b.selectionStart,y=b.scrollTop;b.value=draft.text;b.setSelectionRange(a,a);b.scrollTop=y}}
   save(yeni);if(t)toparla(id,t);if(view==="read"&&cur===id&&$("ask").hidden){const y=scrollY,f=from;read(id);from=f;scrollTo(0,y)}else if(view==="list")list()
@@ -678,7 +683,7 @@ $("toList").onclick=()=>show("list");$("rback").onclick=()=>show(from);
 $("toMap").onclick=$("lback").onclick=()=>show("map");
 $("mback").onclick=$("dhome").onclick=()=>show("home");
 $("dread").onclick=()=>read(cur);
-function doneV(){const m=here(cur)&&mem[cur];if(!m)return;$("dbas").textContent=m.title;$("dtext").textContent=m.text||"";$("dduz").hidden=!m.duz?.length||!ask;$("dyazi").hidden=!m.text}
+function doneV(){const m=here(cur)&&mem[cur];if(!m)return;$("dbas").textContent=m.title;metin($("dtext"),m.text||"");$("dduz").hidden=!m.duz?.length||!ask;$("dyazi").hidden=!m.text}
 $("lend").onclick=$("wend").onclick=finish;
 // tuş sesi: kasetçalar tuşunun mekanik "klak"ı, dosyasız üretilir
 let sesK=null;
@@ -695,7 +700,7 @@ $("lrec").onclick=kayitBas;$("ltamam").onclick=tamam;$("lpause").onclick=hush;
 $("box").oninput=()=>{if(draft){draft.text=$("box").value;keep()}};
 
 // ---- okuma
-function read(id){cur=id;if(view==="list"||view==="icin"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="map";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rtitle").textContent=m.title;$("rdate").textContent=day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);$("rtext").textContent=m.text;$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!ask||!m.duz?.length;{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
+function read(id){cur=id;if(view==="list"||view==="icin"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="map";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rtitle").textContent=m.title;$("rdate").textContent=day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);metin($("rtext"),m.text);$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!ask||!m.duz?.length;{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
 let calan=null;
 function sound(m){if(calan===m.id)return;calan=m.id;$("raud").pause();$("raud").hidden=true;$("rinfo").textContent="";$("rplay").hidden=false;$("rses").hidden=!window.aniSes||!m.ses?.length;$("rses").style.marginBottom="28px"}
 $("rplay").onclick=async()=>{const id=cur,A=$("raud");let i=0;
@@ -727,7 +732,7 @@ async function help(prompt,wait,ok){
     if(r.truncated||!r.text.trim())throw 0;ok(r.text.trim(),m)}
   catch{if(!c.signal.aborted)panel("Şu an yardımcı olamadım. Yazınız olduğu gibi duruyor.",[["Tamam",close]])}
 }
-$("aiq").onclick=()=>help(RULES+"Anıyı derinleştirecek tek bir kısa, açık uçlu soru sor. En fazla 20 kelime, 'siz' diliyle, sade. Övgü, giriş veya açıklama yazma. Metinde olmayan bir olguyu varsayma. Yalnızca soruyu yaz.","Okuyorum…",(t,m)=>panel(t,[["Bunu anlat",()=>begin(t,"",m.id)],["Gerek yok",close]]));
+$("aiq").onclick=()=>help(RULES+"Anıyı derinleştirecek tek bir kısa, açık uçlu soru sor. En fazla 20 kelime, 'siz' diliyle, sade. Övgü, giriş veya açıklama yazma. Metinde olmayan bir olguyu varsayma. Yalnızca soruyu yaz.","Okuyorum…",(t,m)=>panel(t,[["Bunu anlat",()=>begin(t,"",m.id,{ayrac:1})],["Gerek yok",close]]));
 $("ait").onclick=()=>help(RULES+"Metni hafifçe toparla: yalnızca yazım, noktalama, paragraf ve konuşmadan kalan tekrarları düzelt. Üslubunu, kelime seçimini, mizahını ve anlatım sırasını koru. Hiçbir bilgi, isim, tarih, duygu ekleme veya çıkarma. Yalnızca düzeltilmiş metni yaz.","Toparlıyorum…",(t,m)=>panel(t,[["Bu hali kalsın",()=>{const b=mem[m.id];save({...b,text:t,original:b.original||b.text});read(m.id);note("Yeni hali kaydedildi. İlk hali de saklı.")}],["Eski hali kalsın",close]]));
 
 // ---- düzeltme yap: söylenen istek metinde bulunur, gerekirse internetten doğrulanır, her değişiklik tek tek onaya sunulur
@@ -1237,7 +1242,7 @@ $("nadd").onclick=()=>begin("Neyi unutmayalım?","",null,{kind:"hat"});
 $("odone").onclick=()=>{save({...mem[oid],done:!mem[oid].done});oback()};
 $("ogo").onclick=()=>read(mem[oid].ref);
 $("oedit").onclick=()=>fix("hat",oid);
-$("otell").onclick=()=>{const m=mem[oid];m.ref&&here(m.ref)?begin(m.title,"",m.ref):begin(m.title,m.title.length>60?"":m.title,null,{from:m.id})};
+$("otell").onclick=()=>{const m=mem[oid];m.ref&&here(m.ref)?begin(m.title,"",m.ref,{ayrac:1}):begin(m.title,m.title.length>60?"":m.title,null,{from:m.id})};
 $("odel").onclick=()=>{const id=oid;save({...mem[id],removed:true});oback();note("Not kaldırıldı.",()=>{save({...mem[id],removed:false});again_()})};
 
 // ---- fotoğraflar: bilgisi anılarla, görüntüsü ayrı ve kişiye özel durur
