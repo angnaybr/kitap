@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-+wsQNzuK7ulNSddrTEDUF+iCcm9HzKm7Kr9l2z9fQDc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-ZQUypBH91uipXmQOUnSTsl9IDdaglVZ49hhmfsywmdw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -58,6 +58,12 @@ section{min-height:100%;max-width:100%}
 .name span:last-child{color:var(--red);padding-bottom:.16em}
 .sub{font:italic 400 5.7cqw/1.2 var(--serif);text-wrap:balance;min-height:1.2em}
 .sub:empty{display:none}
+#ilerle{margin:16px 0 4px}
+#isayi{font:700 22px/1.25 var(--sans);margin:0 0 8px}
+#isayi span{font-weight:400;color:var(--soft)}
+.cubuk{height:16px;border:2px solid var(--ink);background:var(--card);border-radius:10px;overflow:hidden}
+.cubuk i{display:block;height:100%;background:var(--red);min-width:0;transition:width .4s}
+#iaciklama{font-size:16px;margin:8px 0 0}
 /* hazır kapak görseli: ad ve alt başlık varsayılandaysa gösterilir; ad değişirse yazılı kapağa döner */
 .cover.resim{background:#efe6d6 url(kapak.jpg) 50%/cover}
 .cover.resim::before,.cover.resim .in{visibility:hidden}
@@ -284,6 +290,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 <section id="map" class="page" hidden><div>
   <div class="top"><button id="mback">‹ Ana sayfa</button></div>
   <h1 id="mtitle" class="big">Kitabınızın haritası</h1><i class="rule"></i>
+  <div id="ilerle"><p id="isayi"></p><div class="cubuk" id="icubuk" role="progressbar" aria-valuemin="0" aria-label="Kitabın ilerlemesi"><i id="idolu"></i></div><p class="soft" id="iaciklama"></p></div>
   <p class="soft" id="mhint" style="margin:10px 0 20px"></p>
   <div class="stack">
     <button class="main" id="madd">Aklıma geleni ekle</button>
@@ -783,7 +790,17 @@ function jot(d,t){
     return()=>{save({...mem[id],removed:true});show("map")}}
   const ids=t.replace(/([^\s.]{3,}[.!?…])\s+/g,"$1\n").split(/\n+/).map(s=>s.trim().replace(/\.$/,"")).filter(Boolean).map((s,i)=>{const m=d.kind==="hat"?{id:nid(),kind:"hat",title:s,ref:d.ref||null,done:false,created:Date.now()+i}:{id:nid(),kind:"not",title:s,dal:d.dal||null,created:Date.now()+i};save(m);return m.id});
   return()=>{for(const i of ids)save({...mem[i],removed:true});again_()}}
-function map(){
+// sayfa hesabı: 13,5 × 21 cm, 11 punto. Yazı alanı ≈ 9,9 × 16,8 cm: satırda ≈ 57 harf, sayfada 34 satır.
+// Her anı başlığı 3 satır, her ana bölüm yeni sayfada başlar (başlığıyla 8 satır).
+const SATIR=57,SAYFA=34,HEDEF=250;
+function sayfalar(){const ana=m=>{let d=m.dal&&here(m.dal)?mem[m.dal]:null;if(d&&d.ust&&here(d.ust))d=mem[d.ust];return d?d.id:"-"},G={};
+  for(const m of live()){const t=(m.text||"").trim();if(!t)continue;const k=ana(m);G[k]=(G[k]||8)+3+t.split(/\n+/).reduce((n,p)=>n+Math.max(1,Math.ceil(p.trim().length/SATIR)),0)}
+  return Object.values(G).reduce((n,l)=>n+Math.ceil(l/SAYFA),0)}
+function ilerle(){const n=sayfalar(),y=Math.min(100,Math.round(n/HEDEF*100));
+  $("isayi").innerHTML=n?`Yaklaşık ${n} sayfa <span>/ ${HEDEF} sayfa hedefi</span>`:`Henüz sayfa yok <span>/ ${HEDEF} sayfa hedefi</span>`;
+  $("idolu").style.width=(n?Math.max(y,1):0)+"%";$("icubuk").setAttribute("aria-valuemax",HEDEF);$("icubuk").setAttribute("aria-valuenow",n);$("icubuk").setAttribute("aria-valuetext",`Yaklaşık ${n} sayfa, hedef ${HEDEF}`);
+  $("iaciklama").textContent="13,5 × 21 cm kitap, 11 punto yazıyla. Anlattığınız anılardan hesaplanır."}
+function map(){ilerle();
   const D=dals(),L=loose(),empty=!D.length&&!L.length;
   $("mhint").textContent=empty?"Aklınıza ne gelirse söyleyin: bir isim, bir maç, bir sokak. Sırası önemli değil, sonra birlikte yerleştiririz.":D.length?"Kitap yukarıdan aşağıya akar. Bir bölüme dokunup içine bakın.":"Bir düşünceye dokunup bölüme yerleştirin ya da yardım isteyin.";
   {const n=hats().filter(m=>!m.done).length;$("toNotes").textContent="Notlarım"+(n?` (${n})`:"")}
