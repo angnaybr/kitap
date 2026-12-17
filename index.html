@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-cNu0GFRZkfhk5NUhPw8+Jwj8axOQTRLybP9q5fYgUWo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-cL5DGfvk8JA72iES7WUQGQTKoGL1NBs7ToxClrnQ1cA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -58,12 +58,26 @@ section{min-height:100%;max-width:100%}
 .name span:last-child{color:var(--red);padding-bottom:.16em}
 .sub{font:italic 400 5.7cqw/1.2 var(--serif);text-wrap:balance;min-height:1.2em}
 .sub:empty{display:none}
-#ilerle{margin:16px 0 4px}
+#ilerle{margin:18px 0 4px}
+#ilerle h2{margin:0 0 6px}
+/* içindekiler: kitabın içindeki bir sayfa gibi */
+.icsayfa{background:#fbf6ec url(kagit.jpg);border:1px solid var(--line);box-shadow:0 10px 26px #4a382026;padding:34px 24px 30px;margin:4px -6px 0}
+#ikitap{font:italic 400 17px/1.3 var(--serif);color:var(--soft);text-align:center;margin:0}
+.icsayfa h1{font:400 30px/1.2 var(--serif);letter-spacing:.14em;text-transform:uppercase;text-align:center;margin:10px 0 6px}
+.icsayfa h1::after{content:"";display:block;width:64px;height:2px;background:var(--red);margin:14px auto 0}
+#toc{list-style:none;margin:22px 0 0;padding:0}
+#toc button{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:11px 0;min-height:48px;font:400 20px/1.35 var(--serif);color:var(--ink)}
+#toc .no{flex:none;min-width:1.6em;font:700 17px var(--sans);color:var(--red)}
+#toc .ad{overflow-wrap:anywhere}
+#toc .nokta{flex:1;min-width:16px;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
+#toc .sy{flex:none;font:600 17px var(--sans);color:var(--soft);min-width:1.6em;text-align:right}
+#toc ol{list-style:none;margin:0 0 6px;padding:0 0 0 2.2em}
+#toc ol button{font:italic 400 18px/1.35 var(--serif);padding:7px 0;min-height:44px}
+#toc>li+li{border-top:1px solid #c9bca666}
 #isayi{font:700 22px/1.25 var(--sans);margin:0 0 8px}
 #isayi span{font-weight:400;color:var(--soft)}
 .cubuk{height:16px;border:2px solid var(--ink);background:var(--card);border-radius:10px;overflow:hidden}
 .cubuk i{display:block;height:100%;background:var(--red);min-width:0;transition:width .4s}
-#iaciklama{font-size:16px;margin:8px 0 0}
 /* hazır kapak görseli: ad ve alt başlık varsayılandaysa gösterilir; ad değişirse yazılı kapağa döner */
 .cover.resim{background:#efe6d6 url(kapak.jpg) 50%/cover}
 .cover.resim::before,.cover.resim .in{visibility:hidden}
@@ -289,24 +303,34 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 
 <section id="map" class="page" hidden><div>
   <div class="top"><button id="mback">‹ Ana sayfa</button></div>
-  <h1 id="mtitle" class="big">Kitabınızın haritası</h1><i class="rule"></i>
-  <div id="ilerle"><p id="isayi"></p><div class="cubuk" id="icubuk" role="progressbar" aria-valuemin="0" aria-label="Kitabın ilerlemesi"><i id="idolu"></i></div><p class="soft" id="iaciklama"></p></div>
-  <p class="soft" id="mhint" style="margin:10px 0 20px"></p>
-  <div class="stack">
-    <button class="main" id="madd">Aklıma geleni ekle</button>
-    <button class="line" id="mfix">Düzeltme yap</button>
-    <button class="line" id="msort" hidden>Toparlamama yardım et</button>
+  <h1 id="mtitle" class="big"></h1><i class="rule"></i>
+  <div id="ilerle"><h2>İlerleme Durumu</h2><p id="isayi"></p><div class="cubuk" id="icubuk" role="progressbar" aria-valuemin="0" aria-label="Kitabın ilerlemesi"><i id="idolu"></i></div></div>
+  <div class="stack" style="margin-top:24px">
+    <button class="main" id="madd">Ses Kaydı Başlat</button>
+    <button class="line" id="mfix">Yazımı Düzenle</button>
+    <div class="two" style="margin-top:4px"><button class="line wide" id="toIcin">İçindekiler</button><button class="line" id="toList">Tüm Yazılar</button><button class="line" id="toOneri">Başlık Önerileri</button><button class="line" id="toNotes">Notlarım</button><button class="line" id="toPics">Fotoğraflarım</button></div>
+  </div>
+</div></section>
+
+<section id="icin" class="page" hidden><div>
+  <div class="top"><button id="iback">‹ Kitabım</button></div>
+  <div class="icsayfa">
+    <p id="ikitap"></p>
+    <h1>İçindekiler</h1>
+    <ol id="toc"></ol>
+    <p class="soft" id="ibos" hidden>Henüz bölüm yok. Aşağıdan ekleyebilirsiniz.</p>
+  </div>
+  <div class="stack" style="margin-top:22px">
+    <button class="line" id="mnew">Yeni bölüm ekle</button>
     <button class="line" id="mseed" hidden>Hazır bölümlerle başla</button>
-    <div class="two" style="margin-top:4px"><button class="line" id="toList">Tüm anılar</button><button class="line" id="toNotes">Notlarım</button><button class="line" id="toPics">Fotoğraflarım</button><button class="line" id="toWords">Sözlüğüm</button><button class="line wide" id="toOneri">Başlık önerileri</button></div>
+    <button class="line" id="msort" hidden>Toparlamama yardım et</button>
   </div>
   <div id="mslot" style="margin-top:20px"></div>
   <div id="loose" style="margin:8px 0 30px"><h2>Henüz yeri olmayanlar</h2><div class="bits" id="bits"></div></div>
-  <div id="river"></div>
-  <button class="line" id="mnew" style="width:100%">Yeni bölüm ekle</button>
 </div></section>
 
 <section id="branch" class="page" hidden><div>
-  <div class="top"><button id="bback">‹ Kitabım</button></div>
+  <div class="top"><button id="bback">‹ İçindekiler</button></div>
   <p class="olbl" id="bust" hidden></p>
   <h1 id="btitle"></h1>
   <div class="rows" id="brows"></div>
@@ -506,7 +530,7 @@ const aniSesVar=g=>!!window.aniSes&&(!aniSes.hazir||aniSes.parcalar(g).length>0)
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const day=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
 
-function show(v){if(v!=="read"&&calan){$("raud").pause();calan=null}view=v;for(const s of document.querySelectorAll("section"))s.hidden=s.id!==v;scrollTo(0,0);if(v==="home")home();if(v==="list")list();if(v==="map")map();if(v==="branch")branch();if(v==="notes")notes();if(v==="photos")photos();if(v==="words")wordsP();if(v==="oneri")oneri()}
+function show(v){if(v!=="read"&&calan){$("raud").pause();calan=null}view=v;for(const s of document.querySelectorAll("section"))s.hidden=s.id!==v;scrollTo(0,0);if(v==="home")home();if(v==="list")list();if(v==="map")map();if(v==="icin")icin();if(v==="branch")branch();if(v==="notes")notes();if(v==="photos")photos();if(v==="words")wordsP();if(v==="oneri")oneri()}
 function home(){const has=full(draft);$("resume").hidden=!has;if(has)$("resume").textContent=draft.kind?"Yarım kalan bir notunuz var.":"Yarım kalan bir anınız var.";$("tellt").textContent=has?"Devam et":"Anlat";coverUp()}
 // kitabın arkasındaki fotoğraf: her açılışta sıradaki. x: kırpma, sol: kitap solda durur, mx: telefondaki kırpma (kitap ortada)
 const VIEWS=[["izmir1.jpg","0%",0,"0%"],["izmir2.jpg","0%",1,"78%"],["izmir3.jpg","100%",0,"0%"]];
@@ -572,7 +596,7 @@ function sesGeldi(id,sid,t){
 }
 $("tell").onclick=()=>full(draft)?open_():begin("","");
 $("toList").onclick=()=>show("list");$("rback").onclick=()=>show(from);
-$("toMap").onclick=$("lback").onclick=$("bback").onclick=()=>show("map");
+$("toMap").onclick=$("lback").onclick=()=>show("map");
 $("mback").onclick=$("dhome").onclick=()=>show("home");
 $("dread").onclick=()=>read(cur);
 $("lend").onclick=$("wend").onclick=finish;
@@ -580,7 +604,7 @@ $("lrec").onclick=listen;$("lpause").onclick=hush;
 $("box").oninput=()=>{if(draft){draft.text=$("box").value;keep()}};
 
 // ---- okuma
-function read(id){cur=id;if(view==="list"||view==="map"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="map";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rtitle").textContent=m.title;$("rdate").textContent=day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);$("rtext").textContent=m.text;$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!ask||!m.duz?.length;{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
+function read(id){cur=id;if(view==="list"||view==="icin"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="map";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rtitle").textContent=m.title;$("rdate").textContent=day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);$("rtext").textContent=m.text;$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!ask||!m.duz?.length;{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
 let calan=null;
 function sound(m){if(calan===m.id)return;calan=m.id;$("raud").pause();$("raud").hidden=true;$("rinfo").textContent="";$("rplay").hidden=false;$("rses").hidden=!window.aniSes||!m.ses?.length;$("rses").style.marginBottom="28px"}
 $("rplay").onclick=async()=>{const id=cur,A=$("raud");let i=0;
@@ -727,7 +751,7 @@ const soz=()=>mem.sozluk?.words||SOZ0;
 const sozYaz=w=>save({...mem.sozluk,id:"sozluk",kind:"sozluk",words:w,created:mem.sozluk?.created||Date.now()});
 function learn(a){const w=soz(),n=[...w];for(const x of a){const t=String(x||"").trim();if(t&&t.length<=60&&!n.some(y=>tr(y)===tr(t)))n.push(t)}if(n.length!==w.length)sozYaz(n)}
 function wordsP(){const w=soz();rows($("wrows"),w.map(x=>[x,"",()=>{sozYaz(soz().filter(y=>y!==x));wordsP();note("Sözlükten çıkarıldı.",()=>{learn([x]);wordsP()})}]));if(!w.length)$("wrows").append(el("p","soft","Henüz isim yok."))}
-$("toWords").onclick=()=>show("words");$("wback").onclick=()=>show("map");
+$("wback").onclick=()=>show("map");
 
 // ---- kendiliğinden toparlama: anlatılan her parça yazıya döküldükten sonra sessizce düzeltilir.
 // Emin olunamayan isimler değiştirilmez, anının üstünde onaya sunulur. İlk hali her zaman saklıdır.
@@ -786,36 +810,45 @@ function jot(d,t){
   if(d.kind==="dal"){const name=t.replace(/\s+/g," ");
     if(d.into==="kitap"){const old=title();save({...mem.kitap,id:"kitap",kind:"kitap",title:name,created:mem.kitap?.created||Date.now()});return()=>{save({...mem.kitap,title:old});show("map")}}
     if(d.into&&mem[d.into]){const old=mem[d.into].title;save({...mem[d.into],title:name});return()=>{save({...mem[d.into],title:old});show(view)}}
-    const id=newDal(name,null,d.ust);if(d.item&&mem[d.item]){const was=mem[d.item].dal||null;save({...mem[d.item],dal:id});return()=>{save({...mem[d.item],dal:was});save({...mem[id],removed:true});show("map")}}
-    return()=>{save({...mem[id],removed:true});show("map")}}
+    const id=newDal(name,null,d.ust);if(d.item&&mem[d.item]){const was=mem[d.item].dal||null;save({...mem[d.item],dal:id});return()=>{save({...mem[d.item],dal:was});save({...mem[id],removed:true});show("icin")}}
+    return()=>{save({...mem[id],removed:true});show("icin")}}
   const ids=t.replace(/([^\s.]{3,}[.!?…])\s+/g,"$1\n").split(/\n+/).map(s=>s.trim().replace(/\.$/,"")).filter(Boolean).map((s,i)=>{const m=d.kind==="hat"?{id:nid(),kind:"hat",title:s,ref:d.ref||null,done:false,created:Date.now()+i}:{id:nid(),kind:"not",title:s,dal:d.dal||null,created:Date.now()+i};save(m);return m.id});
   return()=>{for(const i of ids)save({...mem[i],removed:true});again_()}}
 // sayfa hesabı: 13,5 × 21 cm, 11 punto. Yazı alanı ≈ 9,9 × 16,8 cm: satırda ≈ 57 harf, sayfada 34 satır.
 // Her anı başlığı 3 satır, her ana bölüm yeni sayfada başlar (başlığıyla 8 satır).
 const SATIR=57,SAYFA=34,HEDEF=200;
-function sayfalar(){const ana=m=>{let d=m.dal&&here(m.dal)?mem[m.dal]:null;if(d&&d.ust&&here(d.ust))d=mem[d.ust];return d?d.id:"-"},G={};
-  for(const m of live()){const t=(m.text||"").trim();if(!t)continue;const k=ana(m);G[k]=(G[k]||8)+3+t.split(/\n+/).reduce((n,p)=>n+Math.max(1,Math.ceil(p.trim().length/SATIR)),0)}
-  return Object.values(G).reduce((n,l)=>n+Math.ceil(l/SAYFA),0)}
+const anıSatır=m=>3+(m.text||"").trim().split(/\n+/).reduce((n,p)=>n+Math.max(1,Math.ceil(p.trim().length/SATIR)),0);
+const yazılı=id=>live().filter(m=>m.dal===id&&(m.text||"").trim());
+// her bölümün ve alt başlığın başladığı sayfa; boş olanlar yer almaz. _top: toplam sayfa
+function yerler(){const P={};let sayfa=1;
+  for(const d of tops()){const S=subs(d.id),ic=[d,...S].some(x=>yazılı(x.id).length);if(!ic)continue;P[d.id]=sayfa;let l=8;
+    for(const m of yazılı(d.id))l+=anıSatır(m);
+    for(const x of S){const v=yazılı(x.id);if(!v.length)continue;l+=3;P[x.id]=sayfa+Math.floor(l/SAYFA);for(const m of v)l+=anıSatır(m)}
+    sayfa+=Math.ceil(l/SAYFA)}
+  const kalan=live().filter(m=>(m.text||"").trim()&&!(m.dal&&here(m.dal)));if(kalan.length)sayfa+=Math.ceil(kalan.reduce((n,m)=>n+anıSatır(m),8)/SAYFA);
+  P._top=sayfa-1;return P}
+const sayfalar=()=>yerler()._top;
 function ilerle(){const n=sayfalar(),y=Math.min(100,Math.round(n/HEDEF*100));
   $("isayi").innerHTML=n?`Yaklaşık ${n} sayfa <span>/ ${HEDEF} sayfa hedefi</span>`:`Henüz sayfa yok <span>/ ${HEDEF} sayfa hedefi</span>`;
   $("idolu").style.width=(n?Math.max(y,1):0)+"%";$("icubuk").setAttribute("aria-valuemax",HEDEF);$("icubuk").setAttribute("aria-valuenow",n);$("icubuk").setAttribute("aria-valuetext",`Yaklaşık ${n} sayfa, hedef ${HEDEF}`);
-  $("iaciklama").textContent="13,5 × 21 cm kitap, 11 punto yazıyla. Anlattığınız anılardan hesaplanır."}
-function map(){ilerle();
-  const D=dals(),L=loose(),empty=!D.length&&!L.length;
-  $("mhint").textContent=empty?"Aklınıza ne gelirse söyleyin: bir isim, bir maç, bir sokak. Sırası önemli değil, sonra birlikte yerleştiririz.":D.length?"Kitap yukarıdan aşağıya akar. Bir bölüme dokunup içine bakın.":"Bir düşünceye dokunup bölüme yerleştirin ya da yardım isteyin.";
+}
+function map(){ilerle();$("mtitle").textContent=title();
   {const n=hats().filter(m=>!m.done).length;$("toNotes").textContent="Notlarım"+(n?` (${n})`:"")}
   {const n=pics().length;$("toPics").textContent="Fotoğraflarım"+(n?` (${n})`:"")}
-  {const n=OK.filter(o=>!karar(o)).length;$("toOneri").textContent="Başlık önerileri"+(n?` (${n})`:"")}
+  {const n=OK.filter(o=>!karar(o)).length;$("toOneri").textContent="Başlık Önerileri"+(n?` (${n})`:"")}
+}
+// içindekiler: bölümler, alt başlıklar ve tahmini sayfa numaraları
+function icin(){
+  const D=dals(),L=loose(),T=tops(),P=yerler();
+  $("ikitap").textContent=title();$("ibos").hidden=T.length>0;
   $("msort").hidden=!ask||!L.length;$("mseed").hidden=D.length>0;$("loose").hidden=!L.length;
   $("bits").replaceChildren(...L.map(m=>{const b=el("button","",m.title);b.onclick=()=>m.kind?pick(m.id):read(m.id);return b}));
-  $("river").hidden=empty;
-  const root=el("button","",title());root.id="root";root.setAttribute("aria-label",title()+", düzeltme yap");root.onclick=()=>fix("kitap");
-  const box=el("div");
-  box.append(...tops().map(d=>{const w=el("div","limb"),b=el("button","node",d.title),v=leaves(d.id),S=subs(d.id);b.onclick=()=>{bid=d.id;show("branch")};w.append(b);
-    if(S.length){const a=el("div","altlar");a.append(...S.map(s=>{const x=el("button","",s.title);x.onclick=()=>{bid=s.id;show("branch")};return x}));w.append(a)}
-    w.append(...v.slice(0,S.length?1:3).map(m=>el("p","",m.title)));const k=S.length?1:3;if(v.length>k)w.append(el("p","",`ve ${v.length-k} tane daha`));if(!v.length&&!S.length)w.append(el("p","","Henüz boş"));return w}));
-  $("river").replaceChildren(document.createElementNS("http://www.w3.org/2000/svg","svg"),root,box);flow();
+  const satir=(d,no)=>{const b=el("button");if(no)b.append(el("span","no",no));b.append(el("span","ad",d.title),el("span","nokta"),el("span","sy",P[d.id]?String(P[d.id]):""));
+    b.setAttribute("aria-label",d.title+(P[d.id]?", sayfa "+P[d.id]:", henüz boş"));b.onclick=()=>{bid=d.id;show("branch")};return b};
+  $("toc").replaceChildren(...T.map((d,i)=>{const li=el("li");li.append(satir(d,String(i+1)));const S=subs(d.id);
+    if(S.length){const o=el("ol");o.append(...S.map(x=>{const l=el("li");l.append(satir(x));return l}));li.append(o)}return li}));
 }
+$("toIcin").onclick=()=>show("icin");$("iback").onclick=()=>show("map");
 const KAPAK="Ve Harfler Rakamlara Yenildi";
 // eski çalışma başlığı ve alt başlığı kayıtlıysa yok sayılır
 const title=()=>{const t=mem.kitap?.title;return!t||t==="Oyunun İçinden"?KAPAK:t};
@@ -843,26 +876,15 @@ $("tform").onsubmit=e=>{e.preventDefault();const t=$("tmain").value.trim().repla
   put({title:t,sub:s});show(tfrom);if(t!==old.title||s!==old.sub)note("Başlık değişti.",()=>{put(old);show(view)})};
 const cro=new ResizeObserver(()=>{if(view==="home")coverUp();if(view==="title")pre()});cro.observe(document.body);
 document.fonts?.ready.then(()=>{if(view==="home")coverUp()});document.fonts?.addEventListener?.("loadingdone",()=>{if(view==="home")coverUp();if(view==="title")pre()});
-function flow(){
-  const R=$("river"),s=R.querySelector("svg");if(!s||R.hidden)return;
-  const o=R.getBoundingClientRect(),W=o.width,q=e=>{const b=e.getBoundingClientRect();return{t:b.top-o.top,b:b.bottom-o.top,l:b.left-o.left,r:b.right-o.left,m:(b.top+b.bottom)/2-o.top}};
-  let a=q($("root")),x=W/2,y=a.b-4,p=`M${x} ${y}`,arms="";
-  const limbs=[...R.querySelectorAll(".limb")];
-  limbs.forEach((l,i)=>{const b=q(l),n=q(l.firstChild),left=i%2===0,nx=W*(left?.86:.14),my=(y+b.t)/2;
-    p+=`C${x} ${my} ${nx} ${my} ${nx} ${b.t}L${nx} ${b.b}`;x=nx;y=b.b;
-    const e=left?n.r-6:n.l+6;arms+=`M${nx} ${n.m-14}Q${nx} ${n.m} ${e} ${n.m}`});
-  s.innerHTML=limbs.length?`<path d="${p}" fill="none" stroke="#a50f0c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="${arms}" fill="none" stroke="#a50f0c" stroke-width="3" stroke-linecap="round"/>`:"";
-}
-const fro=new ResizeObserver(flow);fro.observe($("river"));
 $("madd").onclick=()=>begin("Aklınıza gelenleri tek tek söyleyin. Sırası önemli değil.","",null,{kind:"not"});
 $("mnew").onclick=()=>begin("Yeni bölümün adı ne olsun?","",null,{kind:"dal"});
-$("mseed").onclick=()=>{const ids=SEED.map(t=>newDal(t));map();note("Bölümler eklendi.",()=>{for(const i of ids)save({...mem[i],removed:true});map()})};
+$("mseed").onclick=()=>{const ids=SEED.map(t=>newDal(t));icin();note("Bölümler eklendi.",()=>{for(const i of ids)save({...mem[i],removed:true});icin()})};
 
 function rows(host,a){host.replaceChildren(...a.map(([t,s,f])=>{const b=el("button","",t);if(s)b.append(el("small","",s));b.onclick=f;return b}))}
 function branch(){
-  if(!here(bid))return show("map");const me=mem[bid],D=sibs(me),i=D.findIndex(d=>d.id===bid),v=leaves(bid),top=isTop(me),S=top?subs(bid):[];
+  if(!here(bid))return show("icin");const me=mem[bid],D=sibs(me),i=D.findIndex(d=>d.id===bid),v=leaves(bid),top=isTop(me),S=top?subs(bid):[];
   $("btitle").textContent=me.title;$("bup").hidden=i<1;$("bdown").hidden=i>D.length-2;
-  $("bust").hidden=top;$("bust").textContent=top?"":mem[me.ust].title;$("bback").textContent=top?"‹ Kitabım":"‹ "+mem[me.ust].title;$("bsub").hidden=!top;
+  $("bust").hidden=top;$("bust").textContent=top?"":mem[me.ust].title;$("bback").textContent=top?"‹ İçindekiler":"‹ "+mem[me.ust].title;$("bsub").hidden=!top;
   if(view!=="branch"||$("ask").parentNode!==$("bslot"))close();
   rows($("brows"),[...S.map(s=>{const n=live().filter(m=>m.dal===s.id).length;return["— "+s.title,"Alt başlık"+(n?" · "+n+" anı":""),()=>{bid=s.id;show("branch")}]}),...v.map(m=>[m.title,m.kind?"Anlatılmayı bekliyor":words(m.text)+" kelime anlatıldı",()=>m.kind?pick(m.id):read(m.id)])]);
   if(!v.length&&!S.length)$("brows").append(el("p","soft","Bu bölüm henüz boş."));
@@ -873,8 +895,8 @@ $("bname").onclick=()=>begin("Bölümün yeni adını söyleyin.","",bid,{kind:"
 function shift(n){const D=sibs(mem[bid]),i=D.findIndex(d=>d.id===bid),a=D[i],b=D[i+n];if(!b)return;const oa=a.order,ob=b.order;save({...a,order:ob});save({...b,order:oa});branch();note(`Şimdi ${i+n+1}. sırada.`)}
 $("bup").onclick=()=>shift(-1);$("bdown").onclick=()=>shift(1);
 $("bsub").onclick=()=>begin("Alt başlığın adı ne olsun?","",null,{kind:"dal",dal:bid,ust:bid});
-$("bback").onclick=()=>{const m=mem[bid];if(m&&!isTop(m)){bid=m.ust;branch();scrollTo(0,0)}else show("map")};
-$("bdel").onclick=()=>{const id=bid,u=mem[id].ust;save({...mem[id],removed:true});if(u&&here(u)){bid=u;show("branch")}else show("map");note("Bölüm kaldırıldı. İçindekiler duruyor.",()=>{save({...mem[id],removed:false});show("map")})};
+$("bback").onclick=()=>{const m=mem[bid];if(m&&!isTop(m)){bid=m.ust;branch();scrollTo(0,0)}else show("icin")};
+$("bdel").onclick=()=>{const id=bid,u=mem[id].ust;save({...mem[id],removed:true});if(u&&here(u)){bid=u;show("branch")}else show("icin");note("Bölüm kaldırıldı. İçindekiler duruyor.",()=>{save({...mem[id],removed:false});show("map")})};
 
 const OA=["Giriş","Çocukluk ve ilk gençlik","Mesleğe giriş","Tercüman yılları","Milliyet, ekran ve kürsü","Olimpiyat olimpiyat","Dünya Kupaları ve unutamadığım maçlar","Yıldızlarla göz göze","Dernek, ilkeler ve fırtınalar","Abiler ve dostlar","Aile","Hayat","Kapanış","Futbolun büyükleri","Takımlarımın hikâyeleri","Beşiktaş"];
 // ana başlıkların kitaptaki sırası (yeni başlıklar araya girer, eski sıralar bozulmaz)
@@ -1065,7 +1087,7 @@ $("onext").onclick=()=>{let n=sira(oi-1,null);if(n<0)n=sira(oi-1,"sonra");if(n>=
 // ---- notlarım: kitaba, kopyaya ve asistana girmez
 const hats=()=>kind("hat").sort((a,b)=>(a.done?1:0)-(b.done?1:0)||a.created-b.created);
 const again_=()=>view==="read"?read(cur):view==="photo"?photo(fid):show(view);
-const land=d=>d.kind==="yazi"?photo(d.into):d.kind==="hat"?(d.ref&&here(d.ref)?read(d.ref):show("notes")):show(d.dal?"branch":"map");
+const land=d=>d.kind==="yazi"?photo(d.into):d.kind==="hat"?(d.ref&&here(d.ref)?read(d.ref):show("notes")):show(d.dal?"branch":"icin");
 let oid=null,ofrom="notes";
 function memos(host,a,withRef){host.replaceChildren(...a.map(m=>{
   const w=el("div","memo"+(m.done?" ok":"")),t=el("button","tick"),s=el("button","say",m.title);
@@ -1149,7 +1171,7 @@ const opened=Date.now();
 function pick(id){pfrom=view;pid=id;const m=mem[id];$("ptext").textContent=m.title;$("ptell").hidden=$("pdel").hidden=!m.kind;
   rows($("prows"),[...ordered().map(d=>[isTop(d)?d.title:"— "+d.title,m.dal===d.id?"Şu an burada":"",()=>{const was=m.dal||null;save({...mem[id],dal:d.id});back();note("“"+d.title+"” bölümüne kondu.",()=>{save({...mem[id],dal:was});back()})}]),["Yeni bölüm aç","",()=>begin("Yeni bölümün adı ne olsun?","",null,{kind:"dal",item:id})]]);
   show("pick")}
-const back=()=>pfrom==="read"?read(pid):show(pfrom==="branch"&&!here(bid)?"map":pfrom);
+const back=()=>pfrom==="read"?read(pid):show(pfrom==="branch"&&!here(bid)?"icin":pfrom);
 $("pback").onclick=back;
 $("rpick").onclick=()=>pick(cur);
 $("ptell").onclick=()=>{const m=mem[pid];begin(m.title,m.title.length>60?"":m.title,null,{dal:m.dal,from:m.id})};
@@ -1181,7 +1203,7 @@ $("bask").onclick=async()=>{
     panel(t,[["Bunu anlat",()=>begin(t,"",null,{dal:id})],["Gerek yok",close]],"bslot")}
   catch{if(!c.signal.aborted)panel("Şu an yardımcı olamadım.",[["Tamam",close]],"bslot")}
 };
-for(const b of ["mback","toList","bback"])$(b).addEventListener("click",close);
+for(const b of ["mback","toList","bback","iback"])$(b).addEventListener("click",close);
 
 show("home");
 // ---- hesap, dikte, yardım: varsa sessizce açılır
@@ -1192,7 +1214,7 @@ use("dictation").then(d=>{if(!d)return;dict=d;
   d.onFinal(e=>{partial="";if(view==="fix"){xheard+=" "+(e.text||"");xlive()}else add(e.text)});
   d.onState(e=>{if(view==="fix"){if(e.state==="listening")xlive();else if(e.state==="idle"&&xon&&!xdur)xstop();return}if(e.reason==="bos")note("Bu bölüm kaydedilemedi. Kayıt’a basıp yeniden anlatın.");if(e.state==="listening"&&view==="listen")face(true);if(e.state==="idle"&&view==="listen"&&listening){if(partial){add(partial);partial=""}face(false)}})});
 addEventListener("online",()=>duzle());
-use("sample").then(s=>{if(s){ask=s;duzle();$("bask").hidden=false;if(view==="read")$("ai").hidden=!mem[cur].text;if(view==="map")map()}});
+use("sample").then(s=>{if(s){ask=s;duzle();$("bask").hidden=false;if(view==="read")$("ai").hidden=!mem[cur].text;if(view==="icin")icin()}});
 Promise.all([use("db"),use("user")]).then(async([db,user])=>{
   const id=db&&user&&await user.id();if(!id)return;
   col=db.collection("data/users/"+id);store2=db.collection("data/users/"+id+"/lists/foto");(async()=>{for(const k in psync)if(here(k))await sendPic(k);if(view==="photos")photos()})();
@@ -1200,7 +1222,7 @@ Promise.all([use("db"),use("user")]).then(async([db,user])=>{
     for(const d of s.docs){const r=d.data(),m=mem[d.id];if(!m||r.updated>m.updated)mem[d.id]={...r}}
     ls.set("ani-v1",mem);
     if(!s.metadata?.fromCache&&!synced){synced=true;const have=new Set(s.docs.map(d=>d.id));for(const k in mem)if(pending[k]||!have.has(k))push(k);sweep()}
-    ({home,list,map,notes,photos,oneri})[view]?.();
+    ({home,list,map,icin,notes,photos,oneri})[view]?.();
   },()=>{col=null;where()});
 }).catch(()=>{});
 addEventListener("online",async()=>{for(const k in pending)push(k);for(const k in psync)if(here(k))await sendPic(k)});
