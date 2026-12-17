@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-Z1c45i/C4cBLmi04Czi5cvcxin67G6MD6k9t7SxMHG0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-hW7ZXbPMbHZV9TuSLIpda6kZdoJ4lr/8Ae0hnzlio+Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -154,6 +154,24 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 #xsay{margin:0 0 14px;font:400 20px/1.4 var(--serif);white-space:pre-line;overflow-wrap:anywhere;max-height:42vh;overflow:auto}
 #xsay:empty{display:none}
 #xsay a{color:var(--red);font-weight:600}
+/* başlık önerileri ve alt başlıklar */
+.olbl{font:700 14px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px;overflow-wrap:anywhere}
+#olist h2{margin:30px 0 0}
+#olist .rows{margin-top:10px}
+.rows .bitti{color:var(--soft)}
+.rows small.var{color:#17521b;font-weight:700}
+.kart{background:#fdf8ee;border:1px solid #b9a98e;border-top:8px solid var(--red);border-radius:14px;padding:22px 20px;margin:0 0 20px;box-shadow:0 6px 16px #4a382020}
+.kart h1{font-size:clamp(28px,8vw,38px)}
+.kozet{font:italic 400 21px/1.4 var(--serif);color:var(--soft);margin:12px 0 4px}
+.kdet{margin:14px 0 0;padding-left:22px;font:400 var(--size)/1.55 var(--serif)}
+.kdet li{margin-bottom:12px}
+.kdet li::marker{color:var(--red)}
+.ktarih{font-size:16px;margin-top:8px}
+.kdurum{font:600 19px/1.4 var(--sans);margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#2e7d3218;border:1px solid #2e7d3255}
+.kdurum.yok{background:#57504514;border-color:var(--line)}
+.altlar{display:grid;gap:2px;padding:8px 0 0 10px}
+.altlar button{min-height:44px;text-align:left;font:600 18px/1.3 var(--serif);padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}
+.altlar button::before{content:"— ";color:var(--red)}
 #giris{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--paper) url(kagit.jpg);display:grid;padding:24px}
 #gform{width:min(100%,420px);margin:auto;display:grid;gap:18px}
 #gform h1 span{color:var(--red)}
@@ -268,7 +286,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     <button class="line" id="mfix">Düzeltme yap</button>
     <button class="line" id="msort" hidden>Toparlamama yardım et</button>
     <button class="line" id="mseed" hidden>Hazır bölümlerle başla</button>
-    <div class="two" style="margin-top:4px"><button class="line" id="toList">Tüm anılar</button><button class="line" id="toNotes">Notlarım</button><button class="line" id="toPics">Fotoğraflarım</button><button class="line" id="toWords">Sözlüğüm</button></div>
+    <div class="two" style="margin-top:4px"><button class="line" id="toList">Tüm anılar</button><button class="line" id="toNotes">Notlarım</button><button class="line" id="toPics">Fotoğraflarım</button><button class="line" id="toWords">Sözlüğüm</button><button class="line wide" id="toOneri">Başlık önerileri</button></div>
   </div>
   <div id="mslot" style="margin-top:20px"></div>
   <div id="loose" style="margin:8px 0 30px"><h2>Henüz yeri olmayanlar</h2><div class="bits" id="bits"></div></div>
@@ -278,18 +296,41 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 
 <section id="branch" class="page" hidden><div>
   <div class="top"><button id="bback">‹ Kitabım</button></div>
+  <p class="olbl" id="bust" hidden></p>
   <h1 id="btitle"></h1>
   <div class="rows" id="brows"></div>
   <div id="bslot"></div>
   <div class="stack">
     <button class="main" id="btell">Bu bölüm için anlat</button>
     <button class="line" id="badd">Düşünce ekle</button>
+    <button class="line" id="bsub">Alt başlık ekle</button>
     <button class="line" id="bask" hidden>Ne anlatabilirim?</button>
     <button class="line" id="bup">Daha öne al</button>
     <button class="line" id="bdown">Daha sonraya al</button>
     <button class="line" id="bname">Adını değiştir</button>
     <button class="soft" id="bdel">Bölümü kaldır</button>
   </div>
+</div></section>
+
+<section id="oneri" class="page" hidden><div>
+  <div class="top"><button id="olback">‹ Kitabım</button></div>
+  <h1 class="big">Başlık önerileri</h1><i class="rule"></i>
+  <p class="soft" id="ohint" style="margin:10px 0 20px"></p>
+  <button class="main" id="onext">Sıradakine bak</button>
+  <div id="olist"></div>
+</div></section>
+
+<section id="okart" class="page" hidden><div>
+  <div class="top"><button id="kartback">‹ Başlık önerileri</button><span class="soft" id="ksira"></span></div>
+  <article class="kart">
+    <p class="olbl" id="kana"></p>
+    <h1 id="kalt"></h1>
+    <p class="kozet" id="kozet"></p>
+    <ul class="kdet" id="kdet"></ul>
+    <p class="soft ktarih" id="ktarih"></p>
+  </article>
+  <p class="kdurum" id="kdurum" hidden></p>
+  <div class="stack" id="kbtns"></div>
 </div></section>
 
 <section id="notes" class="page" hidden><div>
@@ -454,7 +495,7 @@ const aniSesVar=g=>!!window.aniSes&&(!aniSes.hazir||aniSes.parcalar(g).length>0)
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const day=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
 
-function show(v){if(v!=="read"&&calan){$("raud").pause();calan=null}view=v;for(const s of document.querySelectorAll("section"))s.hidden=s.id!==v;scrollTo(0,0);if(v==="home")home();if(v==="list")list();if(v==="map")map();if(v==="branch")branch();if(v==="notes")notes();if(v==="photos")photos();if(v==="words")wordsP()}
+function show(v){if(v!=="read"&&calan){$("raud").pause();calan=null}view=v;for(const s of document.querySelectorAll("section"))s.hidden=s.id!==v;scrollTo(0,0);if(v==="home")home();if(v==="list")list();if(v==="map")map();if(v==="branch")branch();if(v==="notes")notes();if(v==="photos")photos();if(v==="words")wordsP();if(v==="oneri")oneri()}
 function home(){const has=full(draft);$("resume").hidden=!has;if(has)$("resume").textContent=draft.kind?"Yarım kalan bir notunuz var.":"Yarım kalan bir anınız var.";$("tellt").textContent=has?"Devam et":"Anlat";coverUp()}
 // kitabın arkasındaki fotoğraf: her açılışta sıradaki. x: kırpma, sol: kitap solda durur, mx: telefondaki kırpma (kitap ortada)
 const VIEWS=[["izmir1.jpg","0%",0,"0%"],["izmir2.jpg","0%",1,"78%"],["izmir3.jpg","100%",0,"0%"]];
@@ -581,7 +622,7 @@ function parts(k,id){
   if(k==="kitap"){
     const kp=f=>({get:()=>f==="title"?title():subt(),set:v=>save({...mem.kitap,id:"kitap",kind:"kitap",created:mem.kitap?.created||Date.now(),[f]:v})});
     P.push({k:n(),ad:"Kitabın adı",lbl:"Kitabın adı",tag:"h2",...kp("title")});P.push({k:n(),ad:"Alt başlık",lbl:"Alt başlık",tag:"p",...kp("sub")});
-    for(const d of dals()){add(d.id,"title","h2","Bölüm");for(const a of live().filter(x=>x.dal===d.id))ani(a.id)}
+    for(const d of ordered()){add(d.id,"title","h2",isTop(d)?"Bölüm":"Alt başlık");for(const a of live().filter(x=>x.dal===d.id))ani(a.id)}
     const l=live().filter(x=>!x.dal||!here(x.dal));if(l.length&&dals().length)P.push({k:n(),ad:"",lbl:"Henüz bölümü olmayanlar",tag:"none",get:()=>"",set:()=>{}});
     for(const a of l)ani(a.id);
   }else if(k==="ani")ani(id);
@@ -719,7 +760,14 @@ const leaves=id=>[...live().filter(m=>m.dal===id),...nots().filter(m=>m.dal===id
 const loose=()=>[...live(),...nots()].filter(m=>!m.dal||!here(m.dal));
 const nid=()=>"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-const newDal=(title,id)=>{const m={id:id||nid(),kind:"dal",title,order:Math.max(0,...dals().map(d=>d.order))+1,created:Date.now()};save(m);return m.id};
+const newDal=(title,id,ust)=>{const m={id:id||nid(),kind:"dal",title,order:Math.max(0,...dals().map(d=>d.order))+1,created:Date.now()};if(ust&&here(ust))m.ust=ust;save(m);return m.id};
+// ana başlık / alt başlık: alt başlığın "ust" alanı ana başlığı gösterir
+const isTop=d=>!d.ust||!here(d.ust);
+const tops=()=>dals().filter(isTop);
+const subs=id=>dals().filter(d=>d.ust===id);
+const ordered=()=>tops().flatMap(t=>[t,...subs(t.id)]);
+const sibs=d=>isTop(d)?tops():subs(d.ust);
+const dalAdi=d=>isTop(d)?d.title:mem[d.ust].title+" › "+d.title;
 // konuşulan veya yazılan notu tek tek düşüncelere böler; geri alma işlevi döner
 function jot(d,t){
   if(d.kind==="yazi"){const old=mem[d.into].title;save({...mem[d.into],title:t.replace(/\s+/g," ")});return()=>{save({...mem[d.into],title:old});again_()}}
@@ -727,7 +775,7 @@ function jot(d,t){
   if(d.kind==="dal"){const name=t.replace(/\s+/g," ");
     if(d.into==="kitap"){const old=title();save({...mem.kitap,id:"kitap",kind:"kitap",title:name,created:mem.kitap?.created||Date.now()});return()=>{save({...mem.kitap,title:old});show("map")}}
     if(d.into&&mem[d.into]){const old=mem[d.into].title;save({...mem[d.into],title:name});return()=>{save({...mem[d.into],title:old});show(view)}}
-    const id=newDal(name);if(d.item&&mem[d.item]){const was=mem[d.item].dal||null;save({...mem[d.item],dal:id});return()=>{save({...mem[d.item],dal:was});save({...mem[id],removed:true});show("map")}}
+    const id=newDal(name,null,d.ust);if(d.item&&mem[d.item]){const was=mem[d.item].dal||null;save({...mem[d.item],dal:id});return()=>{save({...mem[d.item],dal:was});save({...mem[id],removed:true});show("map")}}
     return()=>{save({...mem[id],removed:true});show("map")}}
   const ids=t.replace(/([^\s.]{3,}[.!?…])\s+/g,"$1\n").split(/\n+/).map(s=>s.trim().replace(/\.$/,"")).filter(Boolean).map((s,i)=>{const m=d.kind==="hat"?{id:nid(),kind:"hat",title:s,ref:d.ref||null,done:false,created:Date.now()+i}:{id:nid(),kind:"not",title:s,dal:d.dal||null,created:Date.now()+i};save(m);return m.id});
   return()=>{for(const i of ids)save({...mem[i],removed:true});again_()}}
@@ -736,13 +784,15 @@ function map(){
   $("mhint").textContent=empty?"Aklınıza ne gelirse söyleyin: bir isim, bir maç, bir sokak. Sırası önemli değil, sonra birlikte yerleştiririz.":D.length?"Kitap yukarıdan aşağıya akar. Bir bölüme dokunup içine bakın.":"Bir düşünceye dokunup bölüme yerleştirin ya da yardım isteyin.";
   {const n=hats().filter(m=>!m.done).length;$("toNotes").textContent="Notlarım"+(n?` (${n})`:"")}
   {const n=pics().length;$("toPics").textContent="Fotoğraflarım"+(n?` (${n})`:"")}
+  {const n=OK.filter(o=>!karar(o)).length;$("toOneri").textContent="Başlık önerileri"+(n?` (${n})`:"")}
   $("msort").hidden=!ask||!L.length;$("mseed").hidden=D.length>0;$("loose").hidden=!L.length;
   $("bits").replaceChildren(...L.map(m=>{const b=el("button","",m.title);b.onclick=()=>m.kind?pick(m.id):read(m.id);return b}));
   $("river").hidden=empty;
   const root=el("button","",title());root.id="root";root.setAttribute("aria-label",title()+", düzeltme yap");root.onclick=()=>fix("kitap");
   const box=el("div");
-  box.append(...D.map(d=>{const w=el("div","limb"),b=el("button","node",d.title),v=leaves(d.id);b.onclick=()=>{bid=d.id;show("branch")};
-    w.append(b,...v.slice(0,3).map(m=>el("p","",m.title)));if(v.length>3)w.append(el("p","",`ve ${v.length-3} tane daha`));if(!v.length)w.append(el("p","","Henüz boş"));return w}));
+  box.append(...tops().map(d=>{const w=el("div","limb"),b=el("button","node",d.title),v=leaves(d.id),S=subs(d.id);b.onclick=()=>{bid=d.id;show("branch")};w.append(b);
+    if(S.length){const a=el("div","altlar");a.append(...S.map(s=>{const x=el("button","",s.title);x.onclick=()=>{bid=s.id;show("branch")};return x}));w.append(a)}
+    w.append(...v.slice(0,S.length?1:3).map(m=>el("p","",m.title)));const k=S.length?1:3;if(v.length>k)w.append(el("p","",`ve ${v.length-k} tane daha`));if(!v.length&&!S.length)w.append(el("p","","Henüz boş"));return w}));
   $("river").replaceChildren(document.createElementNS("http://www.w3.org/2000/svg","svg"),root,box);flow();
 }
 const title=()=>mem.kitap?.title||"Oyunun İçinden";
@@ -787,18 +837,178 @@ $("mseed").onclick=()=>{const ids=SEED.map(t=>newDal(t));map();note("Bölümler 
 
 function rows(host,a){host.replaceChildren(...a.map(([t,s,f])=>{const b=el("button","",t);if(s)b.append(el("small","",s));b.onclick=f;return b}))}
 function branch(){
-  if(!here(bid))return show("map");const D=dals(),i=D.findIndex(d=>d.id===bid),v=leaves(bid);
-  $("btitle").textContent=mem[bid].title;$("bup").hidden=i<1;$("bdown").hidden=i>D.length-2;
+  if(!here(bid))return show("map");const me=mem[bid],D=sibs(me),i=D.findIndex(d=>d.id===bid),v=leaves(bid),top=isTop(me),S=top?subs(bid):[];
+  $("btitle").textContent=me.title;$("bup").hidden=i<1;$("bdown").hidden=i>D.length-2;
+  $("bust").hidden=top;$("bust").textContent=top?"":mem[me.ust].title;$("bback").textContent=top?"‹ Kitabım":"‹ "+mem[me.ust].title;$("bsub").hidden=!top;
   if(view!=="branch"||$("ask").parentNode!==$("bslot"))close();
-  rows($("brows"),v.length?v.map(m=>[m.title,m.kind?"Anlatılmayı bekliyor":words(m.text)+" kelime anlatıldı",()=>m.kind?pick(m.id):read(m.id)]):[]);
-  if(!v.length)$("brows").append(el("p","soft","Bu bölüm henüz boş."));
+  rows($("brows"),[...S.map(s=>{const n=live().filter(m=>m.dal===s.id).length;return["— "+s.title,"Alt başlık"+(n?" · "+n+" anı":""),()=>{bid=s.id;show("branch")}]}),...v.map(m=>[m.title,m.kind?"Anlatılmayı bekliyor":words(m.text)+" kelime anlatıldı",()=>m.kind?pick(m.id):read(m.id)])]);
+  if(!v.length&&!S.length)$("brows").append(el("p","soft","Bu bölüm henüz boş."));
 }
 $("btell").onclick=()=>begin(mem[bid].title,"",null,{dal:bid});
 $("badd").onclick=()=>begin("Bu bölüme neler girsin? Tek tek söyleyin.","",null,{kind:"not",dal:bid});
 $("bname").onclick=()=>begin("Bölümün yeni adını söyleyin.","",bid,{kind:"dal",dal:bid});
-function shift(n){const D=dals(),i=D.findIndex(d=>d.id===bid),a=D[i],b=D[i+n];if(!b)return;const oa=a.order,ob=b.order;save({...a,order:ob});save({...b,order:oa});branch();note(`Şimdi ${i+n+1}. sırada.`)}
+function shift(n){const D=sibs(mem[bid]),i=D.findIndex(d=>d.id===bid),a=D[i],b=D[i+n];if(!b)return;const oa=a.order,ob=b.order;save({...a,order:ob});save({...b,order:oa});branch();note(`Şimdi ${i+n+1}. sırada.`)}
 $("bup").onclick=()=>shift(-1);$("bdown").onclick=()=>shift(1);
-$("bdel").onclick=()=>{const id=bid;save({...mem[id],removed:true});show("map");note("Bölüm kaldırıldı. İçindekiler duruyor.",()=>{save({...mem[id],removed:false});show("map")})};
+$("bsub").onclick=()=>begin("Alt başlığın adı ne olsun?","",null,{kind:"dal",dal:bid,ust:bid});
+$("bback").onclick=()=>{const m=mem[bid];if(m&&!isTop(m)){bid=m.ust;branch();scrollTo(0,0)}else show("map")};
+$("bdel").onclick=()=>{const id=bid,u=mem[id].ust;save({...mem[id],removed:true});if(u&&here(u)){bid=u;show("branch")}else show("map");note("Bölüm kaldırıldı. İçindekiler duruyor.",()=>{save({...mem[id],removed:false});show("map")})};
+
+const OA=["Giriş","Çocukluk ve ilk gençlik","Mesleğe giriş","Tercüman yılları","Milliyet, ekran ve kürsü","Olimpiyat olimpiyat","Dünya Kupaları ve unutamadığım maçlar","Yıldızlarla göz göze","Dernek, ilkeler ve fırtınalar","Abiler ve dostlar","Aile","Hayat","Kapanış"];
+// [ana başlık sırası, alt başlık, kısa özet, ayrıntılar, yazılarınızın tarihleri]
+const ON=[
+[0,"Söz uçar, yazı kalır","Kitabın neden şimdi yazıldığı.",["“Benim meslek hayatımda yazının yeri ve değeri en önde gelir… İyi ki gazeteciyim” demiştiniz.","62 yıl, 2.000’i aşkın köşe yazısı.","Size “duayen” dediklerinde itiraz ettiniz: asıl duayen Öcal Abi’ydi."],"12.08.2009 · 20.11.2026"],
+
+[1,"Beyler Sokağı’nda kolonya kokusu","İzmir’de ilk çocukluk yılları.",["3–5 yaşınızdayken Eczacıbaşı laboratuvarı ve kolonya imalathanesi sokağı mis gibi kokuturdu: “Biz onlara komşuyduk.”","Buca ve koyu, serin gölgeli ağaçlarıyla İngiliz Bahçesi.","Atatürk’ün ölüm yıldönümlerindeki matem havası."],"27.01.2010 · 05.05.2010 · 15.11.2017"],
+[1,"Süt annem Ulviye Hanım","Kaçtığınız kan iğneleri ve sığındığınız mutfak.",["Ulviye Hanım hemşireydi; 7–8 yaşınızda sık sık evine gidip mutfağına dalardınız.","Süleyman Ferit Eczacıbaşı “çocuk çok zayıfmış” deyip kan iğneleri gönderdi.","Gün boyu kaçtınız; akşam iğne “bağırta bağırta” vuruldu."],"13.05.2015"],
+[1,"İzmirspor sahasının komşusu","Bahçelievler’deki ev ve bahçeye düşen toplar.",["Ev İzmirspor sahasıyla bitişikti.","Bahçeye düşen topları kaleci Seyfi Talay’a geri götürürdünüz.","Seyfi Talay penaltı atan bir kaleciydi; “en golcü kaleciler” yazınıza böyle girdi."],"21.05.2025"],
+[1,"Baba ocağı ve “mahrumiyet bölgesi”","Diyarbakır ve Ankara’da geçen yıllar.",["“Çocukluğumun büyük bölümü Doğu ve Güneydoğu Anadolu’da geçti.”","Diyarbakır’da Yenişehir, Dilan Sineması, Ziya Gökalp İlkokulu’nda 4. sınıf.","Cemil Paşa köşkünde Kürt akranlarınızla dut dalından atlara binip kılıç kuşanırdınız.","Ankara’da İstiklal İlkokulu ve Perihan Hoca."],"29.04.2009 · 30.12.2009 · 25.11.2015"],
+[1,"Babam ve 1.81’lik atlayış","Atletizm sevgisinin kökü.",["“Rahmetli babam Sedat Akın, 1949’da 1.81 atlayıp Jerfi’yi geçtiğiyle övünürdü.”","Jerfi Fıratlı’nın adının bir salona verilmesini istediniz."],"07.03.2012"],
+[1,"Radyodaki çocuk: Futbolla ilk tanışma","Bir çocuğun spora ilk merakı.",["Radyoda ezberlediğiniz ilk isim “Efekt Tahsin Temren”di.","Gazete okumaya 1956’da, Melbourne Olimpiyatları sırasında Milliyet’le başladınız.","1952’de kraliçenin taç giydiği haberini “zar zor” okuyabilmiştiniz."],"23.01.2019 · 25.07.2012 · 11.07.2021"],
+[1,"Sınıfın en yaramazı, sınıfın mümessili","Birsen Öğretmen’in yöntemi.",["İlkokulun ilk yıllarında sınıfın en yaramazlarındandınız.","Birsen Öğretmen sizi çağırıp “Artık bu sınıfın mümessili sensin!” dedi.","Ertesi yıl mümessil olan arkadaşınız da galiba “seçilmiş yaramazlardan” biriydi."],"30.06.2010"],
+[1,"Ranzanın üst katı: Askeri lise ve 27 Mayıs","Darbelerin gölgesinde delikanlılık.",["27 Mayıs 1960’ta 15 yaşındaydınız: “Çevremde derin bir hüzün rüzgârı esti.”","1962 ve 1963 darbe girişimlerinde askeri lisedeydiniz; kıdemli olduğunuz için ranzanın üst katında yatıyordunuz.","Babası Talat Aydemir olan arkadaşınız babası idam edildiğinde “en az 20 yaş ihtiyarladı”.","Hava Lisesi’nden öğretmeniniz Fevzi Genç."],"20.07.2016 · 25.11.2015"],
+[1,"Pilot olmak isterken","Hayatın yaptığı güzel şaka.",["“Hayat bana çok güzel bir şaka yaptı. Hayallerimdeki pilotluktan gazeteciliğe evrildim.”","1963’te öğrenciyken Spor Yazarları Derneği’nin kuruluşuna tesadüfen tanık oldunuz; 31 yıl sonra başkanı oldunuz."],"18.11.2016"],
+
+[2,"Polis, adliye, vilayet… ve rezalet muhabiri","İzmir’de 19 yaşında başlayan meslek.",["“Gazeteciliğe 19 yaşında başladım (1964).”","İzmir’de polis-adliye muhabirliği.","İlk ödülünüz İzmir Gazeteciler Cemiyeti’nden (1967).","Hasan Tahsin’i “meslek babamız” diye anıyorsunuz."],"28.12.2011 · 03.01.2024 · 15.04.2026 · 29.07.2020"],
+[2,"Gençliğimi törpüleyen kadın: Nahide Altan","Hocanız, rehberiniz.",["“Dostumdu, arkadaşımdı, hocamdı, rehberimdi… İlk gençlik yıllarımın deli-dolu sivriliklerini törpüledi.”","Oğlu Oğuz Karamızrak’la yarım asırlık kardeşlik."],"14.09.2011"],
+[2,"Tüysüz delikanlının iki golü","Spora kazara geçiş.",["Ustanız Talay Erker sizi zorla Altay–Galatasaray kupa maçına götürdü; “futbolla ilgilenmediğimi söyledim.”","17 yaşındaki Mustafa Denizli’nin golleriyle Altay kazandı.","Soyunma odasına inip notlar yazdınız; iki gün sonra Malik Yolaç sizi İstanbul’a çağırdı: “Hâlâ İstanbul’dayım.”"],"28.12.2011 · 03.01.2024"],
+[2,"Merdivenlerden dönen genç: Doğan Koloğlu","Neredeyse bıraktığınız gün.",["Merdivenlerden iniyordunuz; Sirkeci’den ilk otobüsle İzmir’e, başka bir mesleğe dönecektiniz.","Doğan Koloğlu yolunuzu kesti: “Bak, sen de ben de gazeteciyiz…”","“İçimdeki nefreti alıp spor aşkını koydu yüreğime.” Her akşam L’Équipe’i baştan sona size tercüme ederdi.","“Hayatıma kırmızı halı seren adam.”"],"20.11.2013 · 25.12.2013"],
+[2,"Malik Yolaç ve karides salatası","Maaşın on taksitte ödendiği günler.",["Akşam zor durumdaydı: “50 lira bugün, 100 lira cumaya.” Yeni evliydiniz, kira ödüyordunuz.","İzmir bürosuna dönmek için tutturdunuz. Malik Bey “Paraya gelince ben de salata yiyorum” dedi; az sonra karides salatası geldi.","“İzmir büroyu kapattım. Haydi servise çık, yukarı!”"],"13.11.2019"],
+[2,"İzmir’e dönemeyen İzmirli","“Benim numaram 35.”",["Altay, Karşıyaka, Göztepe.","Sefer Usta’da Doğan Abi’yle 12 porsiyon tatlıyla kırdığınız rekor.","İzmir’e her dönmek istediğinizde hayat sizi İstanbul’da tuttu."],"20.11.2013"],
+
+[3,"Topkapı’daki bina","Meslek hayatınızın en uzun ve kurucu dönemi.",["Necmi Tanyolaç sizi Tercüman’a istedi: “mesleğimizin ölümsüz ustası.”","İslam Çupi ile 1968’de kurulan spor servisi, “dinamit gibi” başlıklar.","Semih Abi’nin her golde, her zam haberinde coşkuyla “Allah!” demesi.","Necati Abi: “Meslek hayatımın en güzel yıllarını onunla yaşadım.”"],"28.11.2013 · 21.08.2013 · 09.12.2015"],
+[3,"Asker ocağından bir mektup","Avrasya Maratonu nasıl doğdu.",["1972’de asker ocağından Necmi Abi’ye mektup yazıp iki kıta üzerinde koşulacak bir maraton önerdiniz.","Necmi Abi heyecanlandı; Cüneyt Koryürek ve Hıncal Uluç’la kurulan komiteden Avrasya Maratonu doğdu.","Yıllar sonra aynı maratonun Neriman Tekil Şükran Ödülü size verildi."],"21.10.2009 · 28.12.2011"],
+[3,"Spor müdürü oluşum: Öcal Abi ve 1981","Boşalan servis ve İzmir’den gelen usta.",["Transferlerle servis boşaldı; Kemal Ilıcak’a gidip Öcal Uluç’u İzmir’den getirttiniz.","Öcal Abi altı ay sonra müdürlüğü size bırakıp İzmir’e döndü.","Can Bartu’yu Milliyet’ten Tercüman’a siz transfer ettiniz."],"20.11.2026 · 13.04.2019"],
+[3,"“Liverpool’u Cemil Usta pişirdi”","1977’nin unutulmaz başlığı.",["Trabzonspor, Cemil Usta’nın penaltı golüyle Liverpool’u yendi.","O yıl Avrupa şampiyonu olacak Liverpool tek yenilgisini Trabzon’da aldı."],"26.06.2019"],
+[3,"12 Eylül’de “17 takımlı lig topaldır”","Gazete kapatma korkusunun gölgesinde bir yazı.",["Cunta kararıyla Ankaragücü küme düşmeyince lig 17 takıma çıktı.","“17 takımlı lig topaldır” başlığıyla yazdınız.","Size yalnız Hıncal Abi destek verdi; yazıyı imzalayıp kendi köşesinde yayımladı."],"23.05.2020"],
+[3,"“28. Olimpiyat İstanbul’da” manşeti","Alay edilen hayal.",["Spor sayfasına “28. Olimpiyat Oyunları İstanbul’da yapılacak” manşetini attınız.","Meslektaşlarınız sizi “hayalperest” diye ti’ye aldı.","Sizinle alay edenler daha sonra “Olimpiyatı İstanbul’a verin” diye resmi görevle dünyayı dolaştı."],"17.08.2011 · 06.09.2013"],
+
+[4,"Gelişim, Söz ve Milliyet","“30 yıldan beri bu gazete bana onur verdi.”",["Gelişim ve Söz ayları.","Milliyet’e geçiş; Metin Toker’in yardımcısının beğendiği başlıklar için gönderdiği “çikolata parası”.","Abdi İpekçi: “mesleğimizin ölümsüz şehidi.”"],"31.03.2010 · 27.11.2019 · 02.10.2024"],
+[4,"Haberlerim: 32 takım ve Piontek’in uçağı","İlk siz duyurdunuz.",["32 takımlı Dünya Kupası haberini Türkiye’de ilk kez Milliyet’te duyurdunuz.","28 Ekim 1992, San Marino maçından dönüş uçağı: Piontek önünüzde oturuyordu ve “Bu takımın patronu kim? Ben miyim, yoksa Rıdvan mı?” diye sordu.","Israr edince anlattı; o haber “meslek hayatımda çok önemli bir haber” oldu."],"23.12.2015 · 25.02.2026"],
+[4,"Benim önerilerim: Tutanlar, tutmayanlar","Futbola getirdiğiniz fikirler.",["İkili averajı 2001’de siz önerdiniz.","20 takımlı lig, wild card, Bursa’ya kış oyunları.","Kadın sporcu getirmeyen ülke olimpiyata katılmasın çağrısı."],"04.05.2011 · 13.05.2009"],
+[4,"Ekranda ve mikrofonda","Televizyon ve radyo yılları.",["TV8’de canlı yayında altınızda çöken koltuk.","Lig TV ve Lig Radyo’da Mehmet Ayan’la “Spor Hayattır”.","TRT’de iki olimpiyat yorumculuğu: “meslek hayatımın en verimli, en güzel işleri.” “Olimpiyat Ateşi” programı."],"15.10.2008 · 14.03.2018 · 17.08.2016"],
+[4,"Kürsüde: Gençlere ders","Öğrencilerle geçen yıllar.",["Kadir Has Üniversitesi’nde spor basını ve olimpizm dersleri.","Boğaziçi öğrencilerinin oyuyla gelen Yaşam Boyu Onur Ödülü: “kuş gibi hafifledim.”"],"16.04.2008 · 11.03.2009 · 28.12.2011"],
+
+[5,"Moskova 1980: İlk olimpiyatım","Olimpik maceranın başladığı yer.",["“1980’de Moskova’da başlayan olimpik maceram…”","Gördüğünüz en güzel açılış töreni."],"06.08.2008 · 27.07.2011"],
+[5,"Los Angeles 1984","Üç aktarma, bir bebek ve Muhammed Ali.",["Paris üzerinden üç aktarmalı 20 saatlik yolculuk ve “bundan sonra beni tek seferde gönder” duası.","Occidental College’deki basın yurdu; Milliyet’in Nezih ustasının öğrencilerden kurduğu haber ağı.","Valerie Brisco-Hooks’a Türk el işi bir bebek verdiniz; sevinçle kucağınıza atladı, arkadan “Bırakma lan bırakma!” sesi geldi.","Türk bayrağını Semra Aksu taşıdı, anonslarda “Mehmet Yurdadön” dendi."],"23.12.2009 · 04.04.2022 · 19.08.2020 · 18.07.2012"],
+[5,"Seul 1988","Koryürek’le aynı daire, Hıncal Abi’yle polis.",["Cüneyt Koryürek’le basın köyünde aynı daireyi paylaştınız; “Al bu hikâyeyi yaz!” dediği Sohn Kee-chung hikâyesi.","Carl Lewis’in annesi Evelyn Lewis’le konuşma; yarışı Ben Johnson kazandı.","Koreli polise Hıncal Abi’yi göstererek: “Bu adam benim en değerli dostum!”"],"20.04.2011 · 07.01.2009 · 23.11.2022"],
+[5,"Barselona 1992","Otobüsle kaybolduğunuz oyunlar.",["Otobüsle kayboldunuz.","İspanya fiyatları şişirmeyen tek ev sahibiydi."],"25.07.2012"],
+[5,"Atlanta 1996","“Son olimpiyatım” sandığınız oyunlar.",["Gece İlyas Namoğlu’nun kapısını tekmeleyip çimlerde kurulan sofraya çağırdınız.","Esat Yılmaer, Erzincan tulumu, kavun, hamsi; güneş doğana kadar."],"06.08.2008 · 19.08.2020"],
+[5,"Pekin 2008","“Kaderde Pekin’de olmak da varmış.”",["TRT’nin 56 kişilik ekibinde yorumcuydunuz.","Koryürek’siz ilk olimpiyat: “Sizi Cüneyt Ağabey’le beraber düşünmüştük.”","Elvan Abeylegesse’ye dünya rekoru gecesi dans etmek istediğinizi anlattınız: “Ben dans bilmem ki!”"],"06.08.2008 · 13.08.2008 · 19.08.2009"],
+[5,"Londra 2012 ve Rio","TRT ekibinin “dıştan takma” parçası.",["TRT stüdyosunda Erdoğan Arıkan’la; Wembley’de olimpiyat futbol finali.","Işıl Alben’e “Civciv” demek için izin istediniz.","Rio’yu TRT’nin “Olimpiyat Ateşi” programında yorumladınız."],"15.08.2012 · 04.02.2015 · 07.05.2014 · 17.08.2016"],
+[5,"Paris 2024","Sekizinci ve en zor olimpiyat.",["“En kötü olimpiyat, benim 8. olimpiyatım.”","Altın madalya kürsüsüne çıkamadığımız oyunlar."],"07.08.2024 · 14.08.2024"],
+[5,"Başöğretmen: Cüneyt Koryürek","Olimpiyat derslerinin hocası.",["“Benim olimpiyat oyunlarındaki başöğretmenim, dersi bitirdi ve gitti.”","“Bilgi Faşisti” lakabı, “Olimpiyad” yazımındaki ısrarı.","100 metre tutkusunu ondan devraldınız."],"06.08.2008 · 07.03.2012"],
+[5,"“Hayalperest gazeteci”: İstanbul’a olimpiyat","Kırk yıllık hayal.",["IOC oylamaları: Monako 1993, Lozan 1997, Moskova 2001, Buenos Aires 2013.","Sinan Erdem’le yaşanan heyecan ve hüzün.","Madrid’de “ilkler asla unutulmaz” konuşması.","Davetli seyahatlere mesafe; yalnızca 5 seyahat kabul ettiniz."],"17.08.2011 · 20.03.2013 · 22.05.2024"],
+
+[6,"İspanya 82","“Futbolun masumiyetini kaybetmemiş son hali.”",["Nou Camp’ta açılış maçı (Belçika 1, Arjantin 0) ve aynı gün Beşiktaş için yazdığınız notlar.","Final hakemini bir hafta önceden doğru yazdınız.","Hıncal Abi’yle kimseye çaktırmadan kaçtığınız Placido Domingo konseri.","Almanya–Avusturya maçının sonucunu “cümle âlem” önceden biliyordu."],"20.11.2022 · 20.12.2023 · 07.07.2010 · 13.06.2014"],
+[6,"Beş Dünya Kupası","İspanya’dan sonrakiler.",["1990’da İrlanda–Romanya maçında Hagi’yi ilk görüşünüz: “Beni etkilememişti.”","2002 ve sonrası.","Hangi beş kupaya gittiğinizi kitapta tek tek sayabilirsiniz."],"22.08.2018 · 20.11.2022"],
+[6,"1971: Erken sevinç","Şampiyonluğu kutlayıp kaybeden takım.",["Fenerbahçe İnönü’de 1-0 öndeyken tribünde Galatasaray’ın yenildiği haberi yayıldı.","Başkan Faruk Ilgaz sahaya indi: “Çocuklar maçlar böyle biterse şampiyonuz!”","Gerçek skor PTT 1, Galatasaray 7’ydi. “Hayatta oluyor böyle şeyler.”"],"03.04.2019"],
+[6,"Ferguson’un “Yarın yenilebiliriz”i","Old Trafford, 1996.",["Maçtan bir gün önce Ferguson “Yarın yenilebiliriz” dedi, güldünüz.","Ertesi gün Fenerbahçe Boliç’in golüyle 1-0 kazandı; Manchester United Avrupa’da evinde ilk kez yenildi."],"18.11.2016"],
+[6,"Mümtaz Soysal’ın uğuru","Basın tribünündeki bakan.",["Dışişleri Bakanı Mümtaz Soysal basın tribününde yanınıza oturdu.","“Hocam, siz buradayken Beşiktaş sürekli puan kaybediyor!”","“Bugün protokol yok, şeytanın bacağını kıracağım!” Beşiktaş kazandı."],"13.11.2019"],
+[6,"Ayakta zıplayarak: Pota ve file","Basketbol ve voleybolun unutulmazları.",["1999’da Amerika maçının son saniyeleri, kaçan dört serbest atış, 93-92.","Filenin Sultanları’nın şıkıdım şıkıdım kazandığı final.","Beşiktaş basketbolunun şampiyonluk efsanesi."],"16.11.2022 · 15.01.2020 · 13.06.2012"],
+[6,"Hipodromda: Akkor’dan Bold Pilot’a","At yarışı sevgisi.",["Seyrettiğiniz ilk Gazi Koşusu’nu (1972) Ekrem Kurt’un bindiği Akkor kazandı.","1996’da Bold Pilot’un rekoruna tanık oldunuz.","En ölümsüz at ve binici öyküsü sizin için Mark Todd ile Charisma."],"02.01.2019"],
+
+[7,"Pele ile röportaj","Futbolun kralı siyasete girerken.",["İstanbul’da Pele’yle röportaj yaptınız; neden siyaseti seçtiğini sordunuz.","2000’de Brezilya’daki AIPS kongresinde Pele “bu hükümet Dünya Kupası düzenleyemez” diyordu."],"31.12.2022"],
+[7,"Muhammed Ali’ye bir Türk bayrağı","Bir şampiyondan çok uygarlık kahramanı.",["Los Angeles’ta tanıştınız, ona bir Türk bayrağı verdiniz: “Mutlu oldu, teşekkür etti.”","“Muhammed Ali benim için şampiyon sporcu değil, uygarlık kahramanlarından biri.”"],"05.06.2016"],
+[7,"Lefter Abi’nin affı","Kırdığınız kalp, hiç anılmayan kırgınlık.",["Yaklaşık 30 yıl önce Lefter’i eleştirip kalbini kırdınız.","Lefter bunu bir kez bile anmadı, size sarıldı.","Yıllar sonra iki aile Büyükada’daki kabrine birlikte gittiniz."],"18.01.2012 · 18.07.2018"],
+[7,"Metin Oktay’ın jübile sırrı","40 yıl bekleyen bir soru.",["1969 jübilesinden yaklaşık 150 bin lira gelir çıkmıştı.","Kırk yıl sabredip organizatör Turgan Ece’ye sordunuz; o sırrıyla öldü."],"14.08.2014"],
+[7,"Meslek hayatımın kahramanı: Mustafa Denizli","Spora geçişinizin golcüsü.",["Spora geçişinizi başlatan iki golün sahibi.","“Spor gazeteciliğine evrilen meslek hayatımın kahramanı… Mustafa oldu.”","Hıncal Abi’yle “Bizim İrlandalı” tartışması."],"03.01.2024 · 23.11.2022"],
+[7,"Fatih Terim ve küçük Merve","İki yaşında kucakladığınız meslektaş.",["Maçka Oteli’nde iki yaşındayken kucağınıza aldığınız Merve.","Yıllar sonra bir günlüğüne meslektaşınız oldu ve sizi ağlattı."],"10.09.2008"],
+[7,"Kızlarımız: Kadın sporcular","Elvan’dan Gamze’ye.",["Elvan: “Ben dans bilmem ki!”","Gamze Bulut: “Ben evde kaldım Attila Abi.” Yaşı 19’du: “Git şuradan maskara!”","Göksu Üçtaş, Çağla Büyükakçay, Filenin Sultanları.","Yakından tanıdığınız Tokyo bronzlu cimnastikçiler."],"19.08.2009 · 12.08.2015 · 22.05.2024"],
+[7,"Doping: Utandığım günler","“Bir araya toplansa roman olur.”",["Aslı Çakır’ın Londra altınıyla “hepimizi gururla ağlatması” ve sonrası.","Gamze’yi ısrarla aradınız; madalyanın gizlice iade edildiğini siz yazdınız.","“Doping üzerine o kadar çok öykü var ki, bir roman bile yazılabilir.”"],"08.05.2013 · 05.04.2017 · 24.03.2021"],
+[7,"Her sezon bir prens","Takım değil, oyuncu tutmak.",["“Takım taraftarlığını bırakıp iyi oyuncuların peşine düşmek çok daha güzeldir.”","Prensleriniz: Kerem Aktürkoğlu, Arda, Ferdi Kadıoğlu.","Muslera’ya şefkat: “camı kıran komşu çocuğu gibi.”"],"20.12.2023 · 17.03.2021"],
+
+[8,"TSYD Başkanlığı (1994–2002)","“Üstlendiğim en onurlu görevlerden biri.”",["Dört kez üst üste kongre kazandınız.","Kulüplerin boykot ettiği TSYD Kupası krizi ve kurucu büyüklere duyduğunuz mahcubiyet.","Maçka’daki TSYD havuzu."],"18.11.2016 · 21.07.2010"],
+[8,"Gazeteciyim, taraftar değil","İlkeleriniz.",["“Herkes biliyor, taraftar değil, gazeteciyim.”","“Rica ile, istekle, taleple yazı yazmam.”","“Yarım asırda ‘abi’ dediğim hiç kimse bana kazık atmadı.”","Bir genç yazara şaka yollu uyarınızın “sürek avına” dönmesi ve size destek veren genç meslektaşlar."],"18.11.2016 · 15.12.2021 · 16.12.2009"],
+[8,"Rakiplerim, kardeşlerim","Küsüp barıştığınız meslektaşlar.",["Milliyet’in Nezih ustası: hem sevdiğiniz hem korktuğunuz rakip.","İlyas Namoğlu’yla küsüp barışmalar: “Ayla’yı kızı gibi severdi.”","Şansal Büyüka: kale arkasında tanıştığınız kırk yıllık sırdaşınız."],"04.04.2022 · 19.08.2020 · 13.02.2013"],
+[8,"Düdüğün vicdanı: Hakemler","Hakemlere hep özel ilgi.",["1982 final hakemini önceden bildiniz.","Gençlik yıllarınızın hakem dostlarıyla 2026’da yeniden kucaklaştınız.","Fair Play ve Sosyal Sorumluluk Kurulu üyeliği."],"07.07.2010 · 29.11.2023"],
+[8,"Yedi darbe","“Keşke hiçbirini yaşamasaydım.”",["12 Mart 1971: Kibele’nin ilk yaş günü için uçacaktınız; uçuş iptal edildi, muhtırayı radyodan duydunuz.","12 Eylül 1980: Gece İzmir Fuarı’nda Hülya Koçyiğit ve Barış Manço konserinden sabaha karşı dönüş.","“Demokrat bir ülkenin özgür ve huzurlu sıradan bir vatandaşı olmak yeter de artardı bile!”"],"20.07.2016"],
+
+[9,"Elli kavga, bir dostluk: Hıncal Uluç","En güvendiğiniz dost ve büyük.",["“Elli yılda en az elli kez kavga ettiğim, ama en güvendiğim dostum.”","Seul’de Koreli polis ve “Bu adam benim en değerli dostum!”","Son sözleriniz: “Zahmetler oldu Hıncal Abi… Rahmetler olsun!”","Bastonu artık sizde."],"23.11.2022 · 07.01.2009 · 20.11.2026"],
+[9,"Öcal Abi: Duayen O’ydu","Tercüman’dan Kasım 2026’ya.",["İzmir’den getirtip müdürlüğü size bırakan usta.","1982 Dünya Kupası’nda birlikte yürüttüğünüz kampanya; basketbol hakem kursuna bile girmişti.","“Elveda Öcal Abi.”"],"20.11.2026"],
+[9,"Süleyman Seba’nın evinde bir kahve","Akaretler’de bir öğleden sonra.",["Kendi pişirdiği kahve.","Paris’ten “Canım Süleymanım’a” imzalı Leyla Enver fotoğrafını elleri titreyerek elinizden kaptı.","Hiç kullanmadığı 200 kredi kartı: “Benden zengin olanı var mı?”"],"14.08.2014 · 02.08.2026"],
+[9,"Vefa defteri: Diğer abiler","Ardından yazdıklarınız.",["Özhan Canaydın, Neriman Tekil, Can Bartu, Halit Kıvanç, Turgay Şeren.","Gökmen Özdenak ve “Git, Attila Bey’i sofraya getir” diyen valide hanım.","Ali Sirmen (56 yıllık dost), Ahmet Çakır, Cengiz Göllü, Yücel Seçkiner (“dünyanın en çok gülen askeri”)."],"17.06.2015 · 13.04.2019 · 26.06.2019 · 20.03.2024"],
+[9,"Takılmadan duramam","Dostlara takılmalarınız.",["Ali Kocatepe’ye: “Kırk yıldır Aysun, ille de Aysun! Senin de bir skandalın olmalı!” Aysun Hanım skandala “ruhsat” verdi.","Onur Kumbaracıbaşı’na: “Galiba 60 yıl sonra bir arkadaş buldun kendine!”","Oğuz Tongsir’e: “Sen arkadaşım değilsin, arkadaşımın oğlusun.”","Tayfur ve Giunti’ye: “Siz galiba yumurta ikizlerisiniz!”"],"16.11.2011 · 09.09.2015 · 04.11.2009 · 04.02.2009"],
+[9,"Hocalarla atışmalar","Hazırcevap teknik adamlar.",["Ahmet Suat Özyazıcı: “Bizde aldığın gibi bırakmak esastır… Duble ile alır, duble ile verirsin!”","Del Bosque: “Bana Redondo gibi bir adam bul, oynatayım!” — “Bizde yok!”","Rıdvan Dilmen’in gece yarısı telefonu."],"27.04.2011 · 01.10.2014 · 26.08.2020"],
+
+[10,"Nermin","Hayatınızın merkezi.",["Nasıl tanıştınız, düğün ve ilk kiralık ev (1969 civarı).","Kayınpederiniz Mehmet Alkan: İstiklal Madalyalı gazi.","Pandemide yan odadaki eşinize: “Seni özlemeyi özledim!”"],"13.02.2013 · 01.04.2020"],
+[10,"“When I’m 64”","Bir şarkı ve bir telefon.",["Otuz yıl önce Londra’da İsveçli öğretmeniniz Brita’dan Beatles’ın şarkısını dinlediniz.","64. yaş gününüzde telefonu açıp Nermin Hanım’a okudunuz: “Will you still need me, will you still feed me…”"],"05.11.2008"],
+[10,"Hasan Ağabey: “O bizim babamızdı”","Kore gazisi subay.",["İngilizce, Fransızca ve Rusça konuşurdu.","“Eşimin abisi değil, daha da fazlasıydı.”","2009’da Balçova’dan askeri törenle uğurlandı."],"29.07.2009"],
+[10,"Üç kız, bir damat, üç torun","“Dokuz kişilik ailem.”",["Kibele (12 Mart 1970) ve ikizleri Nisa ile Esma.","Nilüfer: Aslan Cemalettin Alkan’ın kucağında eve geldi; Hakan’la evlenince “onların bir kızı bizim bir oğlumuz oldu.” Torun Hüseyincan.","Ayla: en küçükleri, doktor; 2026’da babasını “emrine” alıp hastaneye götürdü."],"12.11.2025 · 04.04.2018 · 09.05.2018 · 14.02.2018"],
+[10,"Maçka havuzunda bir tokat","Ayla ve Alp Can.",["Beş yaşındaki Ayla, “r” diyemeyen Alp Can kendisiyle alay ediyor sandı ve tokadı çaktı.","Alp Can: “Ya valla alay etmiyoyum Aylacım… Ben de yumuyta diyemem!”","O günden sonra en yakın iki arkadaş oldular."],"31.03.2010"],
+[10,"Aile anları","Sürprizler ve tatiller.",["50. yıl gecesinin “gizli operasyonu”; trafikten spor montla gelişiniz.","Kızların sizi zorla Faralya’ya tatile götürmesi; talihsizliklerle dolu Çeşme Dalyan tatili.","Çanakkale’de torunlarla; 81. yaş günü sürprizi."],"24.12.2014 · 28.06.2017 · 19.08.2020 · 12.11.2025"],
+
+[11,"Hayatıma kadınlar yön verdi","Mor tırnaklı efe.",["“Annemden eşime, ablalarımdan kızlarıma… hayatımın akışına öncelikle kadınlar yön verdi.”","Kadına şiddete karşı sağ elinizin serçe parmağına mor oje sürdünüz; Ali Kocatepe de size katıldı."],"27.11.2019 · 04.12.2019"],
+[11,"Başıma gelenlere gülüyorum","Alçılar, düşüşler, aksilikler.",["Komşunuzun alçısına muziplikle “Oh olsun!” yazdınız; sonra Kibele’nin şoförlüğünü yaptınız; derken Van’da kendi ayağınız alçıya girdi.","Bir trafik mantarına takılıp çene üstü düştünüz; dudağınızı kızınız Dr. Ayla dikti.","Yaş ortalaması 55’in üstünde gazetecilerle 52 basamak.","“Spora başlayasım geldi… Biraz geç kaldım ama.”"],"30.07.2008 · 17.04.2019 · 21.06.2023 · 04.09.2024"],
+[11,"Ağlayan adam: Sinema, şiir, kitaplar","Duygularını saklamayan yazar.",["“Issız Adam”da ve “Babam ve Oğlum”da eşinizden saklanarak ağlamanız.","Halikarnas Balıkçısı, Attila İlhan, Bedri Rahmi’nin “Ver Lefter’e yaz deftere”si.","Radyo tiyatrosunda güldüğünüz gece."],"21.01.2009 · 23.01.2019"],
+[11,"Bedenin hikâyesi ve baston","İsteğe bağlı bir bölüm.",["TV8’de çöken koltuk, Van’daki alçı.","Avrupa Şampiyonası’nda başınıza gelen kaza.","Mayıs 2026 hastane günleri: “Yaşasın hayat!”","Hıncal Abi’den kalan baston."],"15.10.2008 · 30.07.2008"],
+[11,"Ödüller","Taşıdığınız onurlar.",["1967: İzmir Gazeteciler Cemiyeti’nden ilk ödül.","Neriman Tekil Şükran Ödülü.","Boğaziçi öğrencilerinin Yaşam Boyu Onur Ödülü."],"28.12.2011"],
+[11,"Felaket günleri ve kayıplar","“Hayat da sadece futbol değil.”",["Pandemi ve “Seni özlemeyi özledim.”","6 Şubat depremi ve sporun dayanışması.","Gökmen Özdenak’ın ölümüyle “olumsuz yıl” diye belleğinize kilitlenen 2025."],"01.04.2020 · 2023 · 2025"],
+
+[12,"Ana baba ocağına dönüş: Diyarbakır 2026","Kitabın kapanışına yakışan yolculuk.",["Ziya Gökalp İlkokulu’nun 4. sınıf öğrencisi olarak yıllar sonra döndünüz.","“Ana baba ocağımızı özlemle, göz yaşıyla anımsadım.”"],"18.11.2026"],
+[12,"Gençlere mektup","Kapanış sözü.",["Size “abi” diyen genç meslektaşlar.","Gençlere önerdiğiniz kitapların başında Ahmet Çakır’ın “Bana Derler Balatlı”sı.","Bugünden bakınca gençlere ne söylemek istersiniz?"],"18.09.2024 · 28.12.2011"]
+];
+
+// ---- başlık önerileri: yazılarından çıkan başlıklar; her karar kind "oneri" kaydında
+const OK=ON.map(([a,t,o,d,y],i)=>({i,a,t,o,d,y,id:"o-"+tr(t).normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}));
+const kayit=o=>here(o.id)?mem[o.id]:null;
+const karar=o=>kayit(o)?.karar||null;
+const KD={ekle:"Kitapta",yok:"Kullanılmayacak",sonra:"Sonra bakılacak"};
+let oi=0;
+function oneri(){
+  const n=k=>OK.filter(o=>karar(o)===k).length,bek=OK.filter(o=>!karar(o)).length;
+  $("ohint").textContent=`Köşe yazılarınızdan çıkan ${OK.length} başlık. Birine dokunun, okuyun, karar verin. `+(bek?`${bek} tanesine henüz bakmadınız.`:"Hepsine baktınız.")+(n("ekle")?` ${n("ekle")} tanesi kitapta.`:"")+(n("sonra")?` ${n("sonra")} tanesini sonraya bıraktınız.`:"");
+  $("onext").hidden=!bek&&!n("sonra");$("onext").textContent=bek?"Sıradakine bak":"Sonraya bıraktıklarıma bak";
+  $("olist").replaceChildren(...OA.flatMap((ad,a)=>{const L=OK.filter(o=>o.a===a);if(!L.length)return[];const r=el("div","rows");
+    rows(r,L.map(o=>{const k=karar(o);return[o.t,k?KD[k]:"",()=>kart(o.i)]}));
+    [...r.children].forEach((b,j)=>{const k=karar(L[j]);if(k==="yok")b.classList.add("bitti");if(k==="ekle")b.querySelector("small").className="var"});
+    return[el("h2","",ad),r]}));
+}
+function sira(i,k){for(let s=1;s<=OK.length;s++){const o=OK[(i+s)%OK.length];if(karar(o)===k)return o.i}return -1}
+function kart(i){oi=i;const o=OK[i],k=karar(o),m=kayit(o);
+  $("ksira").textContent=`${i+1} / ${OK.length}`;$("kana").textContent=OA[o.a];$("kalt").textContent=o.t;$("kozet").textContent=o.o;
+  $("kdet").replaceChildren(...o.d.map(x=>el("li","",x)));$("ktarih").textContent="Yazılarınızdan: "+o.y;
+  const s=m?.dal&&here(m.dal)?mem[m.dal]:null;
+  $("kdurum").hidden=!k;$("kdurum").className="kdurum"+(k==="ekle"?"":" yok");
+  $("kdurum").textContent=k==="ekle"?(s?"Kitapta: "+dalAdi(s):"Kitaba eklenmişti."):k==="yok"?"Bunu kullanmayacağınızı söylediniz.":k==="sonra"?"Bunu sonraya bıraktınız.":"";
+  const B=[];
+  if(k==="ekle"&&s)B.push(["Bölüme git","main",()=>{bid=s.id;show("branch")}]);
+  else B.push(["Kitaba ekle","main",()=>karar_(o,"ekle")]);
+  if(k!=="yok")B.push(["Kullanmayacağım","line",()=>karar_(o,"yok")]);
+  if(k!=="sonra")B.push(["Sonra karar veririz","line",()=>karar_(o,"sonra")]);
+  $("kbtns").replaceChildren(...B.map(([l,c,f])=>{const b=el("button",c,l);b.onclick=f;return b}));
+  show("okart");
+}
+// verilen sıradaki kardeşlerin arasına yerleştirir (r: öneri sırası)
+function yer(L,r){const a=L.filter(d=>d.rank!=null&&d.rank<r).map(d=>d.order),b=L.filter(d=>d.rank!=null&&d.rank>r).map(d=>d.order);
+  const lo=a.length?Math.max(...a):null,hi=b.length?Math.min(...b):null;
+  if(hi==null)return Math.max(0,...L.map(d=>d.order))+1;
+  if(lo==null){const u=L.filter(d=>d.order<hi).map(d=>d.order);return u.length?(Math.max(...u)+hi)/2:hi-1}
+  return(lo+hi)/2}
+function karar_(o,k){
+  const eski=karar(o),geri=[],koy=m=>{geri.push(mem[m.id]?{...mem[m.id]}:{id:m.id,yeni:1});save(m)};
+  const rec={...(kayit(o)||{id:o.id,kind:"oneri",created:Date.now()}),removed:false,karar:k};let msg;
+  if(k==="ekle"){
+    let a=tops().find(d=>tr(d.title)===tr(OA[o.a]));
+    if(!a){a={id:nid(),kind:"dal",title:OA[o.a],rank:o.a,order:yer(tops(),o.a),created:Date.now()};koy(a)}
+    let s=subs(a.id).find(d=>tr(d.title)===tr(o.t));
+    if(!s){s={id:nid(),kind:"dal",title:o.t,ust:a.id,rank:o.i,order:yer(subs(a.id),o.i),created:Date.now()};koy(s);
+      o.d.forEach((x,j)=>koy({id:nid(),kind:"not",title:x,dal:s.id,created:Date.now()+j}))}
+    rec.dal=s.id;msg="“"+o.t+"” kitaba eklendi: "+OA[o.a]+".";
+  }else{
+    const s=eski==="ekle"&&kayit(o)?.dal&&here(kayit(o).dal)?mem[kayit(o).dal]:null;
+    if(s){if(live().some(m=>m.dal===s.id))msg="Bu bölümde anılarınız var, bölüm kitapta kaldı.";
+      else{for(const n of nots().filter(m=>m.dal===s.id))koy({...n,removed:true});koy({...s,removed:true});
+        const a=here(s.ust)?mem[s.ust]:null;if(a&&a.rank!=null&&!subs(a.id).length&&!leaves(a.id).length)koy({...a,removed:true})}}
+    msg=msg||(k==="yok"?"Kullanılmayacak.":"Sonraya bırakıldı.");
+  }
+  koy(rec);
+  const n=sira(o.i,null);if(n>=0)kart(n);else{show("oneri");msg+=" Bakmadığınız öneri kalmadı."}
+  note(msg,()=>{for(const g of geri.reverse())save(g.yeni?{...mem[g.id],removed:true}:g);kart(o.i)});
+}
+$("toOneri").onclick=()=>show("oneri");
+$("olback").onclick=()=>show("map");
+$("kartback").onclick=()=>{show("oneri");const t=$("olist").querySelectorAll(".rows button")[oi];t?.scrollIntoView({block:"center"})};
+$("onext").onclick=()=>{let n=sira(oi-1,null);if(n<0)n=sira(oi-1,"sonra");if(n>=0)kart(n)};
 
 // ---- notlarım: kitaba, kopyaya ve asistana girmez
 const hats=()=>kind("hat").sort((a,b)=>(a.done?1:0)-(b.done?1:0)||a.created-b.created);
@@ -885,14 +1095,14 @@ async function sweep(){for(const p of Object.values(mem).filter(m=>m.kind==="fot
 const opened=Date.now();
 
 function pick(id){pfrom=view;pid=id;const m=mem[id];$("ptext").textContent=m.title;$("ptell").hidden=$("pdel").hidden=!m.kind;
-  rows($("prows"),[...dals().map(d=>[d.title,m.dal===d.id?"Şu an burada":"",()=>{const was=m.dal||null;save({...mem[id],dal:d.id});back();note("“"+d.title+"” bölümüne kondu.",()=>{save({...mem[id],dal:was});back()})}]),["Yeni bölüm aç","",()=>begin("Yeni bölümün adı ne olsun?","",null,{kind:"dal",item:id})]]);
+  rows($("prows"),[...ordered().map(d=>[isTop(d)?d.title:"— "+d.title,m.dal===d.id?"Şu an burada":"",()=>{const was=m.dal||null;save({...mem[id],dal:d.id});back();note("“"+d.title+"” bölümüne kondu.",()=>{save({...mem[id],dal:was});back()})}]),["Yeni bölüm aç","",()=>begin("Yeni bölümün adı ne olsun?","",null,{kind:"dal",item:id})]]);
   show("pick")}
 const back=()=>pfrom==="read"?read(pid):show(pfrom==="branch"&&!here(bid)?"map":pfrom);
 $("pback").onclick=back;
 $("rpick").onclick=()=>pick(cur);
 $("ptell").onclick=()=>{const m=mem[pid];begin(m.title,m.title.length>60?"":m.title,null,{dal:m.dal,from:m.id})};
 $("pdel").onclick=()=>{const id=pid;save({...mem[id],removed:true});back();note("Kaldırıldı.",()=>{save({...mem[id],removed:false});show(view)})};
-function bookText(){const f=m=>m.title+"\n\n"+m.text+pics().filter(p=>p.ref===m.id).map(p=>"\n\n[Fotoğraf"+(p.title?": "+p.title:"")+"]").join(""),g=[];for(const d of dals()){const v=live().filter(m=>m.dal===d.id);if(v.length)g.push(d.title.toLocaleUpperCase("tr-TR"),...v.map(f))}
+function bookText(){const f=m=>m.title+"\n\n"+m.text+pics().filter(p=>p.ref===m.id).map(p=>"\n\n[Fotoğraf"+(p.title?": "+p.title:"")+"]").join(""),g=[],has=d=>live().some(m=>m.dal===d.id);for(const d of tops()){const S=subs(d.id).filter(has);if(!has(d)&&!S.length)continue;g.push(d.title.toLocaleUpperCase("tr-TR"),...live().filter(m=>m.dal===d.id).map(f));for(const s of S)g.push("— "+s.title+" —",...live().filter(m=>m.dal===s.id).map(f))}
   const l=live().filter(m=>!m.dal||!here(m.dal));if(l.length){if(g.length)g.push("HENÜZ YERİ OLMAYANLAR");g.push(...l.map(f))}return g.join("\n\n\n")}
 
 // asistan: bölümleri tek tek önerir, her biri ayrı onay ister
@@ -938,7 +1148,7 @@ Promise.all([use("db"),use("user")]).then(async([db,user])=>{
     for(const d of s.docs){const r=d.data(),m=mem[d.id];if(!m||r.updated>m.updated)mem[d.id]={...r}}
     ls.set("ani-v1",mem);
     if(!s.metadata?.fromCache&&!synced){synced=true;const have=new Set(s.docs.map(d=>d.id));for(const k in mem)if(pending[k]||!have.has(k))push(k);sweep()}
-    ({home,list,map,notes,photos})[view]?.();
+    ({home,list,map,notes,photos,oneri})[view]?.();
   },()=>{col=null;where()});
 }).catch(()=>{});
 addEventListener("online",async()=>{for(const k in pending)push(k);for(const k in psync)if(here(k))await sendPic(k)});
