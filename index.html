@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-ZUg+juOK0pTBr0v27fvLGwx32UwqIA1xWSmBsqJYPGU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-fzZd2PSPOr1poHeVjnkrp79/966nOzYMYac5RP1dBUA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -729,9 +729,14 @@ $("rmore").onclick=()=>begin(mem[cur].title,"",cur);
 $("redit").onclick=()=>fix("ani",cur);
 // Yazıyı Sil: ikinci kez sorar; silinen yazı Çöp Kutusu'na gider, oradan geri getirilir
 $("rdel").onclick=()=>{const id=cur;panel("“"+mem[id].title+"” yazısını silmek istediğinizden emin misiniz? Çöp Kutusu’ndan geri getirebilirsiniz.",[["Evet, sil",()=>{close();save({...mem[id],removed:true,silindi:Date.now()});show(from);note("Yazı Çöp Kutusu’na kondu.",()=>{save({...mem[id],removed:false,silindi:null});show(view)})}],["Vazgeç",close]],"dslot");$("askbtns").firstChild.className="siyah"};
-const copler=()=>Object.values(mem).filter(m=>!m.kind&&m.removed&&!String(m.id).startsWith("ayar")).sort((a,b)=>(b.silindi||b.updated||0)-(a.silindi||a.updated||0));
-function cop(){const a=copler();$("chint").textContent=a.length?"Silinen yazılar burada durur. Geri getirmek için birine dokunun.":"Çöp Kutusu boş.";
-  rows($("crows"),a.map(m=>[m.title,"Silindi: "+day(m.silindi||m.updated||m.created),()=>panel("“"+m.title+"” yazısını geri getireyim mi?",[["Geri getir",()=>{close();save({...mem[m.id],removed:false,silindi:null});cop();note("Yazı geri geldi.",()=>{save({...mem[m.id],removed:true,silindi:m.silindi||Date.now()});cop()})}],["Vazgeç",close]],"cslot")]))}
+const copler=()=>Object.values(mem).filter(m=>!m.kind&&m.removed&&!m.gone&&!String(m.id).startsWith("ayar")).sort((a,b)=>(b.silindi||b.updated||0)-(a.silindi||a.updated||0));
+function cop(){const a=copler();$("chint").textContent=a.length?"Silinen yazılar burada durur. Geri getirmek ya da tamamen silmek için birine dokunun.":"Çöp Kutusu boş.";
+  rows($("crows"),a.map(m=>[m.title,"Silindi: "+day(m.silindi||m.updated||m.created),()=>copSec(m)]))}
+// Çöp Kutusu’nda bir yazı: geri getir ya da (ikinci onayla) tamamen sil. Tamamen silinen yazının içeriği
+// kayıttan atılır; yalnızca kimliği "gone" işaretiyle kalır ki öbür cihazlar da silindiğini bilsin.
+function copSec(m){panel("“"+m.title+"”",[["Geri getir",()=>{close();save({...mem[m.id],removed:false,silindi:null});cop();note("Yazı geri geldi.",()=>{save({...mem[m.id],removed:true,silindi:m.silindi||Date.now()});cop()})}],
+  ["Tamamen sil",()=>{panel("“"+m.title+"” tamamen silinecek. Bu yazı bir daha geri getirilemez. Emin misiniz?",[["Evet, tamamen sil",()=>{close();save({id:m.id,removed:true,gone:true,created:m.created});cop();note("Yazı tamamen silindi.")}],["Vazgeç",close]],"cslot");$("askbtns").firstChild.className="siyah"}],
+  ["Vazgeç",close]],"cslot");$("askbtns").children[1].className="siyah"}
 $("toCop").onclick=()=>show("cop");$("cback").onclick=()=>{close();show("map")};
 $("rorig").onclick=()=>{const m=mem[cur],now=m.text;save({...m,text:m.original,original:null});read(m.id);note("İlk hali geri geldi.",()=>{save({...mem[m.id],text:now,original:m.original});read(m.id)})};
 const sizes=[21,25,29];let si=ls.get("ani-punto",0);
