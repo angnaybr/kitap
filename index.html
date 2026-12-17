@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-ZQUypBH91uipXmQOUnSTsl9IDdaglVZ49hhmfsywmdw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-cNu0GFRZkfhk5NUhPw8+Jwj8axOQTRLybP9q5fYgUWo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -792,7 +792,7 @@ function jot(d,t){
   return()=>{for(const i of ids)save({...mem[i],removed:true});again_()}}
 // sayfa hesabı: 13,5 × 21 cm, 11 punto. Yazı alanı ≈ 9,9 × 16,8 cm: satırda ≈ 57 harf, sayfada 34 satır.
 // Her anı başlığı 3 satır, her ana bölüm yeni sayfada başlar (başlığıyla 8 satır).
-const SATIR=57,SAYFA=34,HEDEF=250;
+const SATIR=57,SAYFA=34,HEDEF=200;
 function sayfalar(){const ana=m=>{let d=m.dal&&here(m.dal)?mem[m.dal]:null;if(d&&d.ust&&here(d.ust))d=mem[d.ust];return d?d.id:"-"},G={};
   for(const m of live()){const t=(m.text||"").trim();if(!t)continue;const k=ana(m);G[k]=(G[k]||8)+3+t.split(/\n+/).reduce((n,p)=>n+Math.max(1,Math.ceil(p.trim().length/SATIR)),0)}
   return Object.values(G).reduce((n,l)=>n+Math.ceil(l/SAYFA),0)}
