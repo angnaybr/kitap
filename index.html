@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-dvo0HfO4FXQTIwkE7ruexV1Gq9WWY05UxXvoVbCVC+o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-Y1YD5yfauuXi9btK5bpWz4UlrCFKt/pySdk6gUtfRJA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1228,7 +1228,7 @@ function ilerle(){const n=sayfalar(),y=Math.min(100,Math.round(n/HEDEF*100));
   $("isayi").innerHTML=n?`Yaklaşık ${n} sayfa <span>/ ${HEDEF} sayfa hedefi</span>`:`Henüz sayfa yok <span>/ ${HEDEF} sayfa hedefi</span>`;
   $("idolu").style.width=(n?Math.max(y,1):0)+"%";$("icubuk").setAttribute("aria-valuemax",HEDEF);$("icubuk").setAttribute("aria-valuenow",n);$("icubuk").setAttribute("aria-valuetext",`Yaklaşık ${n} sayfa, hedef ${HEDEF}`);
 }
-function map(){ilerle();$("mtitle").textContent=title();
+function map(){ilerle();$("madd").textContent=full(draft)?"Devam et":"Ses Kaydı Başlat";$("mtitle").textContent=title();
   {const n=hats().filter(m=>!m.done).length;$("toNotes").textContent="Notlarım"+(n?` (${n})`:"")}
   {const n=copler().length;$("toCop").textContent="Çöp Kutusu"+(n?` (${n})`:"")}
   {const n=pics().length;$("toPics").textContent="Fotoğraflarım"+(n?` (${n})`:"")}
@@ -1279,7 +1279,8 @@ $("tform").onsubmit=e=>{e.preventDefault();const t=$("tmain").value.trim().repla
   put({title:t,sub:s});show(tfrom);if(t!==old.title||s!==old.sub)note("Başlık değişti.",()=>{put(old);show(view)})};
 const cro=new ResizeObserver(()=>{if(view==="home")coverUp();if(view==="title")pre()});cro.observe(document.body);
 document.fonts?.ready.then(()=>{if(view==="home")coverUp()});document.fonts?.addEventListener?.("loadingdone",()=>{if(view==="home")coverUp();if(view==="title")pre()});
-$("madd").onclick=()=>begin("","",null,{kind:"not"});
+// Kitabım’daki Ses Kaydı Başlat, ana sayfadakiyle aynı: yeni bir anı kaydı açar (yarım kalan varsa onu sürdürür)
+$("madd").onclick=()=>$("tell").onclick();
 $("mnew").onclick=()=>begin("Yeni bölümün adı ne olsun?","",null,{kind:"dal"});
 $("mseed").onclick=()=>{const ids=SEED.map(t=>newDal(t));icin();note("Bölümler eklendi.",()=>{for(const i of ids)save({...mem[i],removed:true});icin()})};
 
