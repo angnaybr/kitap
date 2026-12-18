@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-csH8uDM1TU/pe9xKaHps23Dl8meDA4CH5p4Rx795tg0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-pYjAC8i8zZea7bydY/6LGF0K9onKt/QMspxq2UQMIJs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -82,7 +82,7 @@ section{min-height:100%;max-width:100%}
 #toc>li+li{border-top:1px solid #c9bca666}
 #toc>li.kisim{border:0;margin:26px 0 6px;font:800 14px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);text-align:center}
 #toc>li.kisim+li{border-top:0}
-#mnew,#mseed,#msort{display:none!important}
+#mnew,#mseed,#msort,#list .stack{display:none!important}
 #toc .yuvalar{list-style:none;display:grid;gap:8px;margin:4px 0 14px;padding:0;border:0}
 .yuva{min-height:56px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;padding:4px;transition:background .15s,border-color .15s}
 .yuva.bos::after{content:"Buraya sürükleyin";color:#9a8f80;font:15px/1 var(--sans);padding-left:12px}
@@ -528,7 +528,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 
 <section id="list" class="page" hidden><div>
   <div class="top"><button id="lback">‹ Kitabım</button></div>
-  <h1 class="big">Anılarım</h1><i class="rule"></i><p class="soft" id="count" style="margin-top:8px"></p>
+  <h1 class="big">Tüm yazılar</h1><i class="rule"></i><p class="soft" id="count" style="margin-top:8px"></p>
   <ul id="items"></ul>
   <div class="stack"><button class="line" id="copy">Hepsini kopyala</button><p class="soft" id="where"></p><button class="soft" id="cikis">Bu cihazdan çık</button></div>
 </div></section>
@@ -1055,7 +1055,7 @@ $("rorig").onclick=()=>{const m=mem[cur],now=m.text;save({...m,text:m.original,o
 const sizes=[21,25,29];let si=ls.get("ani-punto",0);
 function size(){document.documentElement.style.setProperty("--size",sizes[si]+"px");$("rsize").textContent=si===2?"Yazıyı küçült":"Yazıyı büyüt"}
 $("rsize").onclick=()=>{si=(si+1)%3;ls.set("ani-punto",si);size()};size();
-function list(){const a=live();$("count").textContent=a.length?`${a.length} anı, ${a.reduce((s,m)=>s+words(m.text),0).toLocaleString("tr-TR")} kelime`:"Henüz anı yok. Ana sayfada Anlat’a basın.";
+function list(){const a=live();$("count").textContent=a.length?`${a.length} yazı · toplam ${a.reduce((s,m)=>s+words(m.text),0).toLocaleString("tr-TR")} kelime`:"Henüz anı yok. Ana sayfada Anlat’a basın.";
   $("items").replaceChildren(...a.map(m=>{const li=document.createElement("li"),b=document.createElement("button"),t=document.createElement("b"),s=document.createElement("span");t.textContent=m.title;s.textContent=day(m.created);b.append(t,s);b.onclick=()=>read(m.id);li.append(b);return li}));
   $("copy").hidden=$("items").hidden=!a.length;where()}
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(bookText());note("Kopyalandı. İstediğiniz yere yapıştırabilirsiniz.")}catch{note("Kopyalanamadı.")}};
@@ -1263,9 +1263,12 @@ function yerler(){const P={};let sayfa=1;
   const kalan=live().filter(m=>(m.text||"").trim()&&!(m.dal&&here(m.dal)));if(kalan.length)sayfa+=Math.ceil(kalan.reduce((n,m)=>n+anıSatır(m),8)/SAYFA);
   P._top=sayfa-1;return P}
 const sayfalar=()=>yerler()._top;
-function ilerle(){const n=sayfalar(),y=Math.min(100,Math.round(n/HEDEF*100));
-  $("isayi").innerHTML=n?`Yaklaşık ${n} sayfa <span>/ ${HEDEF} sayfa hedefi</span>`:`Henüz sayfa yok <span>/ ${HEDEF} sayfa hedefi</span>`;
-  $("idolu").style.width=(n?Math.max(y,1):0)+"%";$("icubuk").setAttribute("aria-valuemax",HEDEF);$("icubuk").setAttribute("aria-valuenow",n);$("icubuk").setAttribute("aria-valuetext",`Yaklaşık ${n} sayfa, hedef ${HEDEF}`);
+// ilerleme: yazılmış metnin kendisi (13,5 × 21 cm, 11 punto: satırda 57 harf, sayfada 34 satır; her başlık 3 satır).
+// Bölümleri yeni sayfadan başlatmaz, yukarı yuvarlamaz: kaç sayfa dolduğunu olduğu gibi gösterir.
+const dolu=()=>live().filter(m=>(m.text||"").trim()).reduce((n,m)=>n+anıSatır(m),0)/SAYFA;
+function ilerle(){const d=dolu(),n=d<10?Math.round(d*10)/10:Math.round(d),y=Math.min(100,d/HEDEF*100),k=live().reduce((s,m)=>s+words(m.text),0);
+  $("isayi").innerHTML=d>0?`Yaklaşık ${n.toLocaleString("tr-TR")} sayfa <span>/ ${HEDEF} sayfa hedefi · ${k.toLocaleString("tr-TR")} kelime</span>`:`Henüz sayfa yok <span>/ ${HEDEF} sayfa hedefi</span>`;
+  $("idolu").style.width=(d>0?Math.max(y,1):0)+"%";$("icubuk").setAttribute("aria-valuemax",HEDEF);$("icubuk").setAttribute("aria-valuenow",n);$("icubuk").setAttribute("aria-valuetext",`Yaklaşık ${n} sayfa, hedef ${HEDEF}`);
 }
 function map(){ilerle();$("madd").textContent=full(draft)?"Devam et":"Ses Kaydı Başlat";$("mtitle").textContent=title();
   {const n=hats().filter(m=>!m.done).length;$("toNotes").textContent="Notlarım"+(n?` (${n})`:"")}
