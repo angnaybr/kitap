@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-s2UJiTTI+eduQbUELAuaIF5JTXaxxX5XfmeZcw4LtdU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-PnW1inkv8ttsBaTGfsJVliAJerBZIF3KvlENJHtiuuQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -286,6 +286,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 .olbl{font:700 14px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px;overflow-wrap:anywhere}
 #olist h2{margin:30px 0 0}
 #onext{display:none!important}
+.sil{display:block;width:100%;margin-top:28px;min-height:52px;padding:12px;border:1px solid #a50f0c66!important;border-radius:12px;background:transparent!important;box-shadow:none!important;color:var(--red);font:700 19px/1.2 var(--sans)}
 /* yazı önerileri listesi: her öneri bir kart */
 .olist{display:grid;gap:12px;margin:6px 0 30px}
 .okart{display:grid;gap:6px;width:100%;text-align:left;padding:16px 16px 14px;background:var(--card)!important;border:1px solid var(--line)!important;border-left:4px solid var(--red)!important;border-radius:10px!important;box-shadow:0 2px 8px #4a38201a!important;margin:0!important;color:var(--ink)}
@@ -402,6 +403,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     </div>
     <button class="line" id="rorig" hidden>İlk haline dön</button>
     <button class="siyah" id="rdel">Kaydet</button>
+    <button class="sil" id="rsil">Bu yazıyı sil</button>
     <div id="dslot"></div>
   </div>
 </div></section>
@@ -1078,6 +1080,8 @@ $("rmore").onclick=()=>begin(mem[cur].title,"",cur);
 $("redit").onclick=()=>fix("ani",cur);
 // Yazıyı Sil: ikinci kez sorar; silinen yazı Çöp Kutusu'na gider, oradan geri getirilir
 $("rdel").onclick=()=>{close();show("home");note("Kaydedildi.")};
+// Bu yazıyı sil: emin misiniz diye sorar; yazı İçindekiler'deki yerinden de çıkar (Çöp Kutusu'nda durur)
+$("rsil").onclick=()=>{const id=cur,m=mem[id];if(!m)return;panel("“"+(m.title||"Bu yazı")+"” silinsin mi? Emin misiniz?",[["Evet, sil",()=>{close();save({...mem[id],removed:true,silindi:Date.now(),yuva:null});show(from==="read"||!from?"list":from);note("Yazı silindi.")}],["Hayır",close]],"dslot")};
 const copler=()=>Object.values(mem).filter(m=>!m.kind&&m.removed&&!m.gone&&!String(m.id).startsWith("ayar")).sort((a,b)=>(b.silindi||b.updated||0)-(a.silindi||a.updated||0));
 function cop(){const a=copler();$("chint").textContent=a.length?"Silinen yazılar burada durur. Geri getirmek ya da tamamen silmek için birine dokunun.":"Çöp Kutusu boş.";
   rows($("crows"),a.map(m=>[m.title,"Silindi: "+day(m.silindi||m.updated||m.created),()=>copSec(m)]))}
