@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-LRCvigkot9prDmUuriva+2YgNL0lLwfJizS9sNFnROk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-yGvgz5o8PcCkG0S0TRbXwXBY/3t2QwWTbBommXMU8Dk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1292,7 +1292,7 @@ const sayfalar=()=>yerler()._top;
 // Bölümleri yeni sayfadan başlatmaz, yukarı yuvarlamaz: kaç sayfa dolduğunu olduğu gibi gösterir.
 const dolu=()=>live().filter(m=>(m.text||"").trim()).reduce((n,m)=>n+anıSatır(m),0)/SAYFA;
 function ilerle(){const d=dolu(),n=d<10?Math.round(d*10)/10:Math.round(d),y=Math.min(100,d/HEDEF*100),k=live().reduce((s,m)=>s+words(m.text),0);
-  $("isayi").innerHTML=d>0?`Yaklaşık ${n.toLocaleString("tr-TR")} sayfa <span>/ ${HEDEF} sayfa hedefi · ${k.toLocaleString("tr-TR")} kelime</span>`:`Henüz sayfa yok <span>/ ${HEDEF} sayfa hedefi</span>`;
+  $("isayi").innerHTML=d>0?`Yaklaşık ${n.toLocaleString("tr-TR")} sayfa <span>· ${k.toLocaleString("tr-TR")} kelime</span>`:"Henüz sayfa yok";
   $("idolu").style.width=(d>0?Math.max(y,1):0)+"%";$("icubuk").setAttribute("aria-valuemax",HEDEF);$("icubuk").setAttribute("aria-valuenow",n);$("icubuk").setAttribute("aria-valuetext",`Yaklaşık ${n} sayfa, hedef ${HEDEF}`);
 }
 function map(){ilerle();$("madd").textContent=full(draft)?"Devam et":"Ses Kaydı Başlat";$("mtitle").textContent=title();
