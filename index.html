@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-PL2CWon+l1RxwOkfPzWg0H+NVm4v5yYOtPokFh/O6ZY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-csH8uDM1TU/pe9xKaHps23Dl8meDA4CH5p4Rx795tg0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -82,6 +82,23 @@ section{min-height:100%;max-width:100%}
 #toc>li+li{border-top:1px solid #c9bca666}
 #toc>li.kisim{border:0;margin:26px 0 6px;font:800 14px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);text-align:center}
 #toc>li.kisim+li{border-top:0}
+#mnew,#mseed,#msort{display:none!important}
+#toc .yuvalar{list-style:none;display:grid;gap:8px;margin:4px 0 14px;padding:0;border:0}
+.yuva{min-height:56px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;padding:4px;transition:background .15s,border-color .15s}
+.yuva.bos::after{content:"Buraya sürükleyin";color:#9a8f80;font:15px/1 var(--sans);padding-left:12px}
+.yuva.ust,#loose.ust{border-color:var(--red);background:#a50f0c12}
+#loose{border:2px dashed transparent;border-radius:12px;padding:0 4px 8px}
+.kartlar{display:grid;gap:8px;margin:12px 0 0}
+.kart{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:400 18px/1.3 var(--serif);text-align:left;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.yuva .kart{border:0}
+#toc .kart{min-height:48px;padding:10px 12px;font:400 18px/1.3 var(--serif)}
+.kart::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.kart,#toc .kart{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:8px!important;margin:0!important;background:var(--card)!important}
+.kart::after{display:none!important}
+.yuva .kart,#toc .yuva .kart{border:0!important;background:transparent!important}
+.kart.tasiniyor{opacity:.3}
+.hayalet{position:fixed;left:0;top:0;z-index:99;pointer-events:none;box-shadow:0 12px 30px #0004;opacity:.96;margin:0}
+.kart.basili{background:#efe3cf;box-shadow:0 0 0 2px var(--red)}
 #isayi{font:700 22px/1.25 var(--sans);margin:0 0 8px}
 #isayi span{font-weight:400;color:var(--soft)}
 .cubuk{height:16px;border:2px solid var(--ink);background:var(--card);border-radius:10px;overflow:hidden}
@@ -392,6 +409,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <div class="icsayfa">
     <p id="ikitap"></p>
     <h1>İçindekiler</h1>
+    <p class="soft" id="iipucu" style="text-align:center;margin:6px 0 0">Bir yazıyı basılı tutup sürükleyin, istediğiniz yere bırakın.</p>
     <ol id="toc"></ol>
     <p class="soft" id="ibos" hidden>Henüz bölüm yok. Aşağıdan ekleyebilirsiniz.</p>
   </div>
@@ -401,7 +419,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     <button class="line" id="msort" hidden>Toparlamama yardım et</button>
   </div>
   <div id="mslot" style="margin-top:20px"></div>
-  <div id="loose" style="margin:8px 0 30px"><h2>Henüz yeri olmayanlar</h2><div class="bits" id="bits"></div></div>
+  <div id="loose" style="margin:8px 0 30px"><h2>Tüm yazılar</h2><div class="kartlar" id="bits"></div><p class="soft" id="ihepsi" hidden>Bütün yazılar yerleştirildi.</p></div>
 </div></section>
 
 <section id="branch" class="page" hidden><div>
@@ -1256,23 +1274,54 @@ function map(){ilerle();$("madd").textContent=full(draft)?"Devam et":"Ses Kaydı
   {const n=OK.filter(o=>!karar(o)).length;$("toOneri").textContent="Başlık Önerileri"+(n?` (${n})`:"")}
 }
 // içindekiler: bölümler, alt başlıklar ve tahmini sayfa numaraları
+// içindekiler (2026-12): Önsöz, beş kısım (her biri 4 yuva) ve Kapanış (2 yuva). Yazılar "Tüm yazılar"dan
+// sürüklenip bir yuvaya bırakılır; anının "yuva" alanında saklanır (ör. "k2-3", "kap-0"). Numara yok, kırmızı nokta.
+const KISIMLAR=["Birinci kısım","İkinci kısım","Üçüncü kısım","Dördüncü kısım","Beşinci kısım"];
+const YUVALAR=[...KISIMLAR.map((k,i)=>({ad:k,n:4,on:"k"+(i+1)})),{ad:"Kapanış",n:2,on:"kap"}];
+const yuvaVar=k=>YUVALAR.some(Y=>k&&k.startsWith(Y.on+"-")&&+k.slice(Y.on.length+1)<Y.n);
+let sonSur=0;
+function yaziKart(m){const b=el("button","kart",m.title||"Adsız anı");b.type="button";b.dataset.id=m.id;b.onclick=()=>{if(Date.now()-sonSur>500)read(m.id)};surBagla(b,m.id);return b}
 function icin(){
-  // Henüz yeri olmayanlar: yalnız anılar (ses kayıtları); yeri olmayan düşünce notları gösterilmez (kullanıcı isteği)
-  const D=dals(),L=loose().filter(m=>!m.kind),T=tops(),P=yerler();
-  $("ikitap").textContent=title();$("ibos").hidden=T.length>0;
-  $("msort").hidden=!ask||!L.length;$("mseed").hidden=D.length>0;$("loose").hidden=!L.length;
-  $("bits").replaceChildren(...L.map(m=>{const b=el("button","",m.title);b.onclick=()=>m.kind?pick(m.id):read(m.id);return b}));
-  const satir=(d,no)=>{const b=el("button");if(no)b.append(el("span","no",no));b.append(el("span","ad",d.title),el("span","nokta"),el("span","sy",P[d.id]?String(P[d.id]):""));
-    b.setAttribute("aria-label",d.title+(P[d.id]?", sayfa "+P[d.id]:", henüz boş"));b.onclick=()=>{bid=d.id;show("branch")};return b};
-  // bölümün içindekiler: anılar (sayfa numarasıyla) ve anlatılmayı bekleyen düşünceler
-  const yap=m=>{const b=el("button",m.kind?"dus":"ani");b.append(el("span","ad",m.title),el("span","nokta"),el("span","sy",P[m.id]?String(P[m.id]):""));
-    b.setAttribute("aria-label",m.title+(P[m.id]?", sayfa "+P[m.id]:m.kind?", anlatılmayı bekliyor":""));b.onclick=()=>m.kind?pick(m.id):read(m.id);const l=el("li");l.append(b);return l};
-  const ic=id=>{const v=leaves(id);if(!v.length)return null;const o=el("ol","yap");o.append(...v.map(yap));return o};
-  let no=0,ks=null;
-  $("toc").replaceChildren(...T.flatMap(d=>{const out=[],k=d.kisim||(d.duzen?null:"Diğer bölümler");if(k&&k!==ks)out.push(el("li","kisim",k));ks=k;
-    const li=el("li");out.push(li);li.append(satir(d,d.nonum?"":String(++no)));const S=subs(d.id),a=ic(d.id);
-    if(a||S.length){const o=el("ol");if(a)o.append(...a.children);o.append(...S.map(x=>{const l=el("li");l.append(satir(x));const b=ic(x.id);if(b)l.append(b);return l}));li.append(o)}return out}));
+  const P=yerler(),T=tops(),onsoz=T.find(d=>tr(d.title)==="önsöz"),L=live();
+  const yerde=new Map(L.filter(m=>yuvaVar(m.yuva)).map(m=>[m.yuva,m]));
+  const serbest=L.filter(m=>!yuvaVar(m.yuva)&&!(onsoz&&m.dal===onsoz.id));
+  $("ikitap").textContent=title();$("ibos").hidden=true;$("loose").hidden=false;
+  $("bits").replaceChildren(...serbest.map(yaziKart));$("ihepsi").hidden=serbest.length>0;
+  const out=[];
+  if(onsoz){const li=el("li"),b=el("button");b.append(el("span","ad",onsoz.title),el("span","nokta"),el("span","sy",P[onsoz.id]?String(P[onsoz.id]):""));b.onclick=()=>{bid=onsoz.id;show("branch")};li.append(b);out.push(li)}
+  for(const Y of YUVALAR){out.push(el("li","kisim",Y.ad));const li=el("li","yuvalar");
+    for(let i=0;i<Y.n;i++){const k=Y.on+"-"+i,m=yerde.get(k),d=el("div","yuva"+(m?"":" bos"));d.dataset.y=k;if(m)d.append(yaziKart(m));li.append(d)}
+    out.push(li)}
+  $("toc").replaceChildren(...out);
 }
+// sürükle-bırak: telefonda basılı tutunca (0,3 sn) başlar, farede tutup çekince; bırakılan yuva doluysa yerler değişir
+let surBek=null,sur=null,surKay=0;
+function surBagla(n,id){
+  n.addEventListener("touchstart",e=>{if(e.touches.length>1)return;const t=e.touches[0];surBek={x:t.clientX,y:t.clientY,n,id};n.classList.add("basili");
+    surBek.zam=setTimeout(()=>{if(surBek&&surBek.n===n)surBasla(surBek.x,surBek.y)},300)},{passive:true});
+  n.addEventListener("mousedown",e=>{if(e.button)return;surBek={x:e.clientX,y:e.clientY,n,id,fare:1}});
+  n.addEventListener("contextmenu",e=>e.preventDefault());
+}
+function surBasla(x,y){const {n,id}=surBek;clearTimeout(surBek.zam);surBek=null;n.classList.remove("basili");
+  const r=n.getBoundingClientRect(),g=n.cloneNode(true);g.classList.add("hayalet");g.style.width=r.width+"px";document.body.append(g);
+  n.classList.add("tasiniyor");sur={id,n,g,dx:x-r.left,dy:y-r.top,x,y,hedef:null};navigator.vibrate?.(15);surTasi(x,y);surKaydir()}
+function surHedef(x,y){const e=document.elementFromPoint(x,y);return e&&(e.closest(".yuva")||e.closest("#loose"))}
+function surTasi(x,y){if(!sur)return;sur.x=x;sur.y=y;sur.g.style.transform=`translate(${x-sur.dx}px,${y-sur.dy}px) rotate(-1.5deg)`;
+  const h=surHedef(x,y);if(h!==sur.hedef){sur.hedef?.classList.remove("ust");h?.classList.add("ust");sur.hedef=h}}
+function surKaydir(){cancelAnimationFrame(surKay);if(!sur)return;const k=60,y=sur.y,v=y<k+40?-(k+40-y)/4:y>innerHeight-k?(y-innerHeight+k)/4:0;
+  if(v){scrollBy(0,v);surTasi(sur.x,sur.y)}surKay=requestAnimationFrame(surKaydir)}
+function surBitir(x,y){if(!sur)return;const {id,n,g}=sur,h=surHedef(x,y);sur.hedef?.classList.remove("ust");g.remove();n.classList.remove("tasiniyor");cancelAnimationFrame(surKay);sur=null;sonSur=Date.now();
+  if(h)yerlestir(id,h.classList.contains("yuva")?h.dataset.y:null)}
+function surIptal(){if(surBek){clearTimeout(surBek.zam);surBek.n.classList.remove("basili");surBek=null}}
+document.addEventListener("touchmove",e=>{const t=e.touches[0];if(sur){e.preventDefault();surTasi(t.clientX,t.clientY)}else if(surBek&&Math.hypot(t.clientX-surBek.x,t.clientY-surBek.y)>10)surIptal()},{passive:false});
+document.addEventListener("touchend",e=>{const t=e.changedTouches[0];if(sur)surBitir(t.clientX,t.clientY);surIptal()});
+document.addEventListener("touchcancel",()=>{if(sur)surBitir(-1,-1);surIptal()});
+addEventListener("mousemove",e=>{if(sur)surTasi(e.clientX,e.clientY);else if(surBek?.fare&&Math.hypot(e.clientX-surBek.x,e.clientY-surBek.y)>6)surBasla(e.clientX,e.clientY)});
+addEventListener("mouseup",e=>{if(sur)surBitir(e.clientX,e.clientY);surBek=null});
+function yerlestir(id,k){const m=mem[id];if(!m)return;const eski=yuvaVar(m.yuva)?m.yuva:null;if(k===eski)return;
+  if(k){const o=live().find(x=>x.yuva===k&&x.id!==id);if(o){const y={...o};if(eski)y.yuva=eski;else delete y.yuva;save(y)}save({...m,yuva:k})}
+  else{if(!eski)return;const y={...m};delete y.yuva;save(y)}
+  icin()}
 $("toIcin").onclick=()=>show("icin");$("iback").onclick=()=>show("map");
 const KAPAK="Ve Harfler Rakamlara Yenildi";
 // eski çalışma başlığı ve alt başlığı kayıtlıysa yok sayılır
