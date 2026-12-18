@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4dNgLSDEnsUQI3ZAHesUDs990mLzMOpV1L00pFqKu/o=' 'sha256-s22KI+KlgfWlH9tAiX+0mZIXWqjNKtY47vFfjpZcSTc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uuIjt2HQcb+SnJpkGtJMMA5DaIdRQT6NS6Wna1TAn9Y=' 'sha256-RVzfsY6RJCBmpLVkBwjlIqf3+Nh1CGza75Al4okwshQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -629,9 +629,9 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 
   // ---- ses: bir parça = Kayıt'tan Duraklat'a ya da Bitir'e kadar; süre sınırı yok (kullanıcı isteği 2026-12-19).
   // Her parça 4 saniyede bir telefona yazılır (pil biterse kurtarılır), bitince Drive'a, sonra Gemini ile yazıya gider.
-  // Yalnızca güvenlik: tek parça 30 dakikayı geçerse telefonun belleği yetsin diye ilk sessiz anda sessizce ikiye bölünür
+  // Yalnızca güvenlik: tek parça 30 dakikayı geçerse telefonun belleği yetsin diye sessizce ikiye bölünür
   // (aynı paragrafta sürer; kullanıcı fark etmez).
-  const EN_AZ = 30 * 60000, EN_COK = 32 * 60000;
+  const EN_COK = 30 * 60000;
   const db = new Promise(ok => { try { const q = indexedDB.open("ani-ses", 1); q.onupgradeneeded = () => { q.result.createObjectStore("s", { keyPath: "id" }); q.result.createObjectStore("p") }; q.onsuccess = () => ok(q.result); q.onerror = () => ok(null) } catch { ok(null) } });
   const is = async (ad, kip, f) => { const d = await db; if (!d) throw new Error("depo yok"); return new Promise((ok, no) => { const t = d.transaction(ad, kip), q = f(t.objectStore(ad)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error) }) };
   const L = new Map(), koy = s => { L.set(s.id, s); return is("s", "readwrite", o => o.put({ ...s })) };
@@ -641,7 +641,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   const SAFARI = /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent), MP4 = ["audio/mp4;codecs=mp4a.40.2", "audio/mp4"], WEBM = ["audio/webm;codecs=opus"];
   const bellek = new Map(); // Drive'a gidene kadar telefondaki ikinci kopya
   const TIP = (SAFARI ? [...MP4, ...WEBM] : [...WEBM, ...MP4]).find(t => window.MediaRecorder?.isTypeSupported(t));
-  let akis = null, kayit = null, uyanik = null, sure, ses = null, izle = () => { }, durum = () => { }, geldi = () => { }, dokVar = null, calisiyor2 = false, tekrar = false, sonT = 0;
+  let akis = null, mik = null, birakT = null, kayit = null, uyanik = null, sure, izle = () => { }, durum = () => { }, geldi = () => { }, dokVar = null, calisiyor2 = false, tekrar = false, sonT = 0;
   // yarıda kesilen (kapanan sayfa, biten pil) kayıtları kurtarır; başka sekmede süren kayda dokunmaz
   async function kurtar() {
     let acik = 0;
@@ -668,31 +668,44 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     r.start(4000); return r;
   }
   function dondur() { const e = kayit; if (!e) return; kayit = parca(e.s.grup); e.stop(); bekci() }
-  // parçayı konuşmanın ortasında değil, kısa bir sessizlikte kes
-  function bekci() {
-    clearInterval(sure); const t0 = Date.now(), v = ses && new Float32Array(ses.an.fftSize); let sessiz = 0;
-    sure = setInterval(() => {
-      const g = Date.now() - t0; if (g < EN_AZ) return;
-      if (g >= EN_COK || !ses || ses.cx.state !== "running") { if (g >= EN_COK) dondur(); return }
-      ses.an.getFloatTimeDomainData(v); let t = 0; for (const x of v) t += x * x;
-      sessiz = Math.sqrt(t / v.length) < 0.012 ? sessiz + 1 : 0; if (sessiz >= 3) dondur();
-    }, 100);
-  }
+  // (iPhone'da kayıt sırasında AudioContext açmak ses oturumunu değiştirip mikrofonu susturabildiği için kullanılmaz)
+  function bekci() { clearTimeout(sure); sure = setTimeout(dondur, EN_COK) }
+  // Mikrofon Duraklat'ta kapatılmaz: iPhone her açılışta yeniden izin sorabiliyor. Bir süre kullanılmazsa ya da sayfa
+  // arka plana geçince bırakılır.
+  const canli = m => !!m && m.getAudioTracks().some(x => x.readyState === "live");
+  function birak() { clearTimeout(birakT); birakT = null; if (kayit || !mik) return; mik.getTracks().forEach(x => { x.onended = x.onmute = x.onunmute = null; x.stop() }); mik = null }
   async function dur() {
-    clearInterval(sure); const r = kayit, a = akis; kayit = akis = null; ses?.cx.close().catch(() => { }); ses = null;
+    clearTimeout(sure); const r = kayit; kayit = akis = null;
     if (!r) return;
-    if (r.state !== "inactive") r.stop();
-    await r.bitis; a.getTracks().forEach(x => { x.onended = x.onmute = null; x.stop() }); uyanik?.release().catch(() => { }); uyanik = null;
+    try { if (r.state !== "inactive") r.stop() } catch { }
+    // bazı tarayıcılarda stop olayı gelmeyebilir: 5 sn sonra elde olanla devam edilir, ekran kilitlenmez
+    await Promise.race([r.bitis, bekle(5000).then(async () => { const s = L.get(r.s.id); if (s && !s.bitti) { const bos = !bellek.get(s.id)?.length; await koy({ ...s, bitti: 1, ...(bos && { bos: 1, tamam: 1 }) }).catch(() => { }); calis() } })]);
+    uyanik?.release().catch(() => { }); uyanik = null;
+    clearTimeout(birakT); birakT = setTimeout(birak, 90000);
   }
   const kesildi = () => { if (kayit) { dur(); durum({ state: "idle", reason: "kesildi" }) } };
+  // telefon çalarsa ya da mikrofon gerçekten kapanırsa olduğu yerde durur; anlık susturmalarda (iOS) durmaz
+  let susT = null;
+  const izleMik = m => { for (const x of m.getAudioTracks()) { x.onended = () => { mik = null; kesildi() }; x.onmute = () => { clearTimeout(susT); susT = setTimeout(() => { if (x.muted) kesildi() }, 3000) }; x.onunmute = () => clearTimeout(susT) } };
+  document.addEventListener("visibilitychange", () => { if (document.hidden && !kayit) birak() });
+  addEventListener("pagehide", () => { if (kayit) kesildi(); birak() });
   const dikte = TIP && navigator.mediaDevices?.getUserMedia ? {
     async start(grup) {
-      if (!await db) throw { code: "unavailable" };
-      let a; try { a = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, noiseSuppression: true, autoGainControl: true } }) } catch (e) { throw { code: e.name === "NotAllowedError" ? "not_granted" : "unavailable" } }
-      akis = a; for (const x of a.getTracks()) x.onended = x.onmute = kesildi; // telefon çalarsa olduğu yerde durur
-      try { const cx = new AudioContext(), an = cx.createAnalyser(); an.fftSize = 2048; cx.createMediaStreamSource(a).connect(an); cx.resume().catch(() => { }); ses = { cx, an } } catch { ses = null }
-      kayit = parca(grup, 1); bekci(); durum({ state: "listening" });
-      const k0 = kayit; setTimeout(() => { if (kayit === k0 && !bellek.get(k0.s.id).length) kesildi() }, 10000); // ses gelmiyorsa sürdürme
+      if (kayit) return;
+      clearTimeout(birakT); birakT = null;
+      if (!canli(mik)) {
+        mik = null;
+        try { mik = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, noiseSuppression: true, autoGainControl: true } }) }
+        catch (e) { throw { code: e.name === "NotAllowedError" || e.name === "SecurityError" ? "not_granted" : "unavailable" } }
+        izleMik(mik);
+      }
+      // mikrofon isteği dokunuşun hemen ardından gitsin diye depo kontrolü ondan sonra
+      if (!await db) { birak(); throw { code: "unavailable" } }
+      akis = mik;
+      try { kayit = parca(grup, 1) } catch { birak(); throw { code: "unavailable" } }
+      bekci(); durum({ state: "listening" });
+      // mikrofon 10 sn içinde gerçekten çalışmıyorsa sürdürme (veri gelmemesine bakılmaz: Safari parçaları geç verebilir)
+      const k0 = kayit; setTimeout(() => { if (kayit === k0 && (!canli(mik) || k0.state !== "recording")) kesildi() }, 10000);
       navigator.wakeLock?.request("screen").then(k => kayit ? uyanik = k : k.release()).catch(() => { });
     },
     stop: dur, onPartial() { }, onFinal() { }, onState: f => durum = f
@@ -839,10 +852,11 @@ function park(){const d=draft;if(!full(d))return;const t=d.text.trim(),m=d.into&
 function begin(q,title,into,more){park();draft={...more,q,title,into:into||null,text:"",start:Date.now()};keep();open_()}
 function open_(){lson=null;if(draft?.asama){if(draft.asama==="sayim"&&draft.title){}else delete draft.title;delete draft.asama;delete draft.baslik;keep()}seen(draft.foto||(draft.kind==="yazi"?draft.into:null));$("lq").textContent=$("wq").textContent=draft.q;$("lq").hidden=$("wq").hidden=!draft.q;dict?(partial="",show("listen"),face(false)):type()}
 // klavye yok: mikrofon açılamazsa ne yapılacağı söylenir
-function type(){show("listen");face(false);$("lstate").textContent="Mikrofon gerekli";$("lnote").textContent="Bu defter sesle çalışır. Telefonun ayarlarından bu sayfaya mikrofon izni verip Kayıt’a basın."}
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;
+function type(){show("listen");face(false);$("lstate").textContent="Mikrofon izni gerekli";$("lnote").textContent=IOS?"iPhone’da: Ayarlar › Uygulamalar › Safari › Mikrofon › İzin Ver. Sonra buraya dönüp Kayıt’a basın.":"Adres çubuğundaki kilit simgesine dokunun, Mikrofon’a izin verin. Sonra Kayıt’a basın."}
 function listen(){
   face(true);$("listen").classList.remove("on");$("lstate").textContent="Bir saniye…";$("lnote").textContent="Mikrofon açılıyor.";partial="";
-  try{if(window.aniSes){draft.rec||=nid();keep()}Promise.resolve(dict.start(draft.rec)).catch(e=>{listening=false;if(e&&e.code==="not_granted")dict=null;if(view==="listen")e&&e.code==="dismissed"?face(false):type()})}catch{type()}
+  try{if(window.aniSes){draft.rec||=nid();keep()}Promise.resolve(dict.start(draft.rec)).catch(e=>{listening=false;if(view==="listen")e&&e.code==="dismissed"?face(false):type()})}catch{type()}
 }
 // söylenenler: yeni kısım belirerek eklenir, eskiler yavaşça yukarı kayar
 let lson=null;
@@ -860,7 +874,7 @@ const sd=()=>draft?.asama&&window.aniSes&&window.aniCanli?aniCanli:dict;
 const temiz=t=>{t=(t||"").replace(/\s+/g," ").replace(/[\s,.;:!…-]*\btamam\b[\s.!…]*$/i,"").replace(/^[\s"“”'.,-]+|[\s"“”'.,;:-]+$/g,"").trim();return t?t.charAt(0).toLocaleUpperCase("tr-TR")+t.slice(1):""};
 function kayitBas(){if(basIster(draft)&&draft.asama!=="sayim")return baslikAl();listen()}
 function baslikAl(){draft.asama="baslik";draft.baslik="";keep();partial="";lson=null;face(true);$("listen").classList.remove("on");$("lstate").textContent="Bir saniye…";$("lnote").textContent="Mikrofon açılıyor.";
-  try{Promise.resolve(sd().start()).catch(e=>{listening=false;if(e&&e.code==="not_granted")dict=null;if(view==="listen")e&&e.code==="dismissed"?face(false):type()})}catch{type()}}
+  try{Promise.resolve(sd().start()).catch(e=>{listening=false;if(view==="listen")e&&e.code==="dismissed"?face(false):type()})}catch{type()}}
 function baslikYuz(on){listening=on;const b=temiz(draft.baslik);$("listen").classList.remove("on");$("lyazi").classList.add("bas");
   $("lrec").disabled=on;$("ltamam").disabled=!b&&!partial;
   $("lstate").textContent=on?"Başlığı söyleyin":b?"Başlık hazır":"Başlık";
