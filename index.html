@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-CVKC4/NYCLkT3P+OXVS44yP5EkC6RRxYFO862J5Ov4M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-Gaa8m23+YheB56+xqNg1GJmAJG908NPINOPcwPJYTvI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -531,9 +531,11 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <div class="stack">
     <button class="main" id="odone"></button>
     <button class="line" id="ogo"></button>
-    <button class="line" id="otell">Bunu anlat</button>
+    <button class="line" id="ogen">Notu genişlet</button>
+    <button class="line" id="otell" hidden>Bunu anlat</button>
     <button class="line" id="oedit" hidden>Düzelt</button>
-    <button class="soft" id="odel">Notu kaldır</button>
+    <button class="siyah" id="odel" style="margin-top:22px">Notu sil</button>
+    <div id="oslot"></div>
   </div>
 </div></section>
 
@@ -969,6 +971,8 @@ async function finish(){
 }
 function commit(){
   full(draft);const t=draft.text.trim(),d=draft;
+  // notu genişlet: söylenen, notun sonuna eklenir; not sayfasına dönülür
+  if(d.genislet){draft=null;keep();const n=mem[d.genislet];if(t&&n){save({...n,title:(n.title||"").trimEnd()+(/[.!?…]$/.test((n.title||"").trim())?" ":". ")+t});note("Not genişletildi.")}return n?memo(n.id):show("notes")}
   if(d.kind&&t){draft=null;keep();const undoIt=jot(d,t);land(d);return note(d.kind==="yazi"?"Yazı eklendi.":d.kind==="hat"?"Not kaydedildi.":d.kind==="dal"?"Bölüm kaydedildi.":"Haritaya eklendi.",undoIt)}
   if(d.kind){draft=null;keep();return land(d)}
   if(d.edit){const m=mem[d.into];if(t&&m&&t!==m.text){const old=m.text;save({...m,text:t});note("Düzeltildi.",()=>{save({...mem[m.id],text:old});if(view==="read")read(m.id)})}draft=null;keep();return m?read(m.id):show("home")}
@@ -1644,7 +1648,9 @@ $("odone").onclick=()=>{save({...mem[oid],done:!mem[oid].done});oback()};
 $("ogo").onclick=$("oyazi").onclick=()=>read(mem[oid].ref);
 $("oedit").onclick=()=>fix("hat",oid);
 $("otell").onclick=()=>{const m=mem[oid];m.ref&&here(m.ref)?begin(m.title,"",m.ref,{ayrac:1}):begin(m.title,m.title.length>60?"":m.title,null,{from:m.id})};
-$("odel").onclick=()=>{const id=oid;save({...mem[id],removed:true});oback();note("Not kaldırıldı.",()=>{save({...mem[id],removed:false});again_()})};
+$("ogen").onclick=()=>{const m=mem[oid];begin("Nota eklemek istediğinizi söyleyin.","",null,{kind:"hat",genislet:m.id,ref:m.ref||null})};
+// notu sil: ikinci kez sorulur
+$("odel").onclick=()=>{const id=oid;panel("Bu notu silmek istediğinizden emin misiniz?",[["Evet, sil",()=>{close();save({...mem[id],removed:true});oback();note("Not silindi.")}],["Vazgeç",close]],"oslot")};
 
 // ---- fotoğraflar: bilgisi anılarla, görüntüsü ayrı ve kişiye özel durur
 const pics=()=>kind("foto").sort((a,b)=>a.created-b.created);
