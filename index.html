@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Eot99RM2EaRaTF0bMH/OmiBemsA7ST4ENCsqEB/bu0Y=' 'sha256-Brbmxu5PZcMXqLWawc3yz4Ad6Yre5V0D2YTWZUrAxiE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-dvo0HfO4FXQTIwkE7ruexV1Gq9WWY05UxXvoVbCVC+o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -143,7 +143,8 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #dyazi{border-top:2px solid var(--ink);padding-top:18px;margin-top:6px}
 #dbas{font:700 26px/1.25 var(--serif);margin:0 0 12px;overflow-wrap:anywhere}
 /* şimdilik kapalı (kullanıcı isteği 2026-12): Bana bir soru sor, Yazımı toparla, İlk haline dön */
-#ai,#rorig,#bask,#bdown,#bup{display:none!important}
+#ai,#rorig,#bask,#bdown,#bup,#redit,#rpick{display:none!important}
+.etiket{margin:0 0 4px;font:800 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .siyah{background:linear-gradient(#2c2925,#151311);color:#f6eee0;width:100%;min-height:60px;font-size:21px;font-weight:800;font-stretch:90%;margin-top:22px;box-shadow:inset 0 1px #ffffff26,0 4px #000,0 8px 16px #0004}
 .siyah:active{transform:translateY(3px);box-shadow:inset 0 1px #ffffff26,0 1px #000}
 #askbtns .siyah{margin-top:0}
@@ -324,7 +325,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 
 <section id="read" class="page" hidden><div>
   <div class="top"><button id="rback">‹ Geri</button><button id="rsize">Yazıyı büyüt</button></div>
-  <h1 id="rtitle"></h1><p class="soft" id="rdate" style="margin-top:8px"></p>
+  <p class="etiket">Başlık</p><h1 id="rtitle"></h1><p class="soft" id="rdate" style="margin-top:8px"></p>
   <div class="ask" id="rsoru" style="margin-top:18px" hidden><p class="text" id="rsorut" style="margin:0"></p><button class="main" id="rsorub">Bakalım</button></div>
   <p class="text" id="rtext"></p>
   <p class="soft" id="rduz" style="margin:0 0 20px" hidden>Yazınız toparlanıyor; birazdan burada düzgün haliyle görünecek.</p>
@@ -344,7 +345,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
       <button class="line" id="ait">Yazımı toparla</button>
     </div>
     <button class="line" id="rorig" hidden>İlk haline dön</button>
-    <button class="siyah" id="rdel">Yazıyı Sil</button>
+    <button class="siyah" id="rdel">Kaydet</button>
     <div id="dslot"></div>
   </div>
 </div></section>
@@ -451,6 +452,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <div class="top"><button id="fback">‹ Kitabım</button></div>
   <h1 class="big">Fotoğraflarım</h1><i class="rule"></i>
   <p class="soft" id="fhint" style="margin:10px 0 20px"></p>
+  <div id="fslot"></div>
   <button class="main" id="fadd">Fotoğraf ekle</button>
   <div id="grid"></div>
   <p class="soft" id="fwhere"></p>
@@ -687,8 +689,10 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   const kesildi = () => { if (kayit) { dur(); durum({ state: "idle", reason: "kesildi" }) } };
   // telefon çalarsa ya da mikrofon gerçekten kapanırsa olduğu yerde durur; anlık susturmalarda (iOS) durmaz
   let susT = null;
-  const izleMik = m => { for (const x of m.getAudioTracks()) { x.onended = () => { mik = null; kesildi() }; x.onmute = () => { clearTimeout(susT); susT = setTimeout(() => { if (x.muted) kesildi() }, 3000) }; x.onunmute = () => clearTimeout(susT) } };
-  document.addEventListener("visibilitychange", () => { if (document.hidden && !kayit) birak() });
+  const izleMik = m => { for (const x of m.getAudioTracks()) { x.onended = () => { mik = null; kesildi() }; x.onmute = () => { clearTimeout(susT); susT = setTimeout(() => { if (x.muted) kesildi() }, 1000) }; x.onunmute = () => clearTimeout(susT) } };
+  // telefon gelirse ya da başka uygulamaya geçilirse kayıt kendiliğinden duraklar (ses karışmasın);
+  // geri dönünce "Duraklatıldı" görünür, Kayıt'a basınca kaldığı yerden sürer
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) return; if (kayit) kesildi(); else birak() });
   addEventListener("pagehide", () => { if (kayit) kesildi(); birak() });
   const dikte = TIP && navigator.mediaDevices?.getUserMedia ? {
     async start(grup) {
@@ -798,7 +802,6 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     bekleyen: () => sirali().filter(s => !s.gitti && !s.bos).length,
     // kayıt bitince: Gemini Helium yazıyı düzenler, başlık önerir, Drive'a anı belgesi yazılır
     son: q => cagir("son", q, { deneme: 2 }).then(c => c),
-    yer: q => cagir("yer", q, { deneme: 1 }).then(c => c),
     // kayıt sürerken ekranda gösterilecek yazı (kaydedilmez; anıya Gemini yazısı teslim edilince eklenir)
     canli: g => sirali().filter(s => s.grup === g && s.metin).map(s => s.metin).join(" "),
     izle: f => { izle = f },
@@ -947,23 +950,10 @@ function sonKontrol(id){const m=mem[id];if(!m?.son||sonda[id]||!window.aniSes?.s
     const m2=mem[id];if(!m2)return;const t2=(m2.text||"").trim(),y={...m2};
     if(c.metin&&t2.startsWith(taban)&&t2.slice(taban.length).trim()===ham){y.text=taban?taban+"\n\n"+c.metin:c.metin;if(c.metin!==ham)y.original=m2.original||t2}
     if(baslik&&c.baslik){y.title=c.baslik;delete y.auto}
-    delete y.son;save(y);sonda[id]=0;yenile(id);yerle()
+    delete y.son;save(y);sonda[id]=0;yenile(id)
   }).catch(()=>{sonda[id]=0;setTimeout(()=>sonKontrol(id),60000)})}
 function yenile(id){if(view==="done"&&cur===id)doneV();else if(view==="read"&&cur===id&&$("ask").hidden){const y=scrollY,f=from;read(id);from=f;scrollTo(0,y)}else if(view==="list")list();else if(view==="icin")icin()}
-const sonlar=()=>{for(const m of Object.values(mem))if(m.son&&!m.removed)sonKontrol(m.id);yerle()};
-// yeri olmayan anıyı Gemini kitabın uygun bölümüne yerleştirir (İçindekiler'deki yapıyı görerek); her anı için bir kez.
-// Uygun yer yoksa "Henüz yeri olmayanlar"da kalır. Elle yerleştirilen ya da taşınan anıya dokunulmaz.
-let yerde=false;const yerDenendi=new Set();
-async function yerle(){if(yerde||!window.aniSes?.yer||!navigator.onLine)return;yerde=true;
-  try{for(;;){
-    const m=live().find(m=>(!m.dal||!here(m.dal))&&!m.son&&!m.yer&&(m.text||"").trim()&&!yerDenendi.has(m.id));if(!m)break;
-    yerDenendi.add(m.id);
-    const B=ordered().map(d=>{const k=OK.find(o=>tr(o.t)===tr(d.title));return{id:d.id,ad:(d.kisim&&isTop(d)?d.kisim+" › ":"")+dalAdi(d),ozet:k?.o||""}});
-    let c;try{c=await aniSes.yer({metin:m.text,baslik:m.title||"",bolumler:B})}catch{continue}
-    const m2=mem[m.id];if(!m2||m2.removed||(m2.dal&&here(m2.dal)))continue;
-    const d=c?.bolum&&c.bolum!=="yok"&&here(c.bolum)&&mem[c.bolum].kind==="dal"?c.bolum:null;
-    save({...m2,yer:1,...(d&&{dal:d})});yenile(m.id)}}
-  finally{yerde=false}}
+const sonlar=()=>{for(const m of Object.values(mem))if(m.son&&!m.removed)sonKontrol(m.id)};
 addEventListener("online",sonlar);
 // ses parçasının yazısı hazır olunca, sırası geldiğinde anının sonuna eklenir
 function sesGeldi(id,sid,t){
@@ -1000,7 +990,7 @@ $("lrec").onclick=kayitBas;$("ltamam").onclick=tamam;$("lpause").onclick=hush;
 $("box").oninput=()=>{if(draft){draft.text=$("box").value;keep()}};
 
 // ---- okuma
-function read(id){cur=id;if(view==="list"||view==="icin"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="map";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rtitle").textContent=m.title;$("rdate").textContent=day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);metin($("rtext"),m.text);$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!m.son&&(!ask||!m.duz?.length);{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
+function read(id){cur=id;if(view==="list"||view==="icin"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="map";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rtitle").textContent=m.title;$("rdate").textContent="Tarih: "+day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);metin($("rtext"),m.text);$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!m.son&&(!ask||!m.duz?.length);{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
 let calan=null;
 function sound(m){if(calan===m.id)return;calan=m.id;$("raud").pause();$("raud").hidden=true;$("rinfo").textContent="";$("rplay").hidden=false;$("rses").hidden=!window.aniSes||!m.ses?.length;$("rses").style.marginBottom="28px"}
 $("rplay").onclick=async()=>{const id=cur,A=$("raud");let i=0;
@@ -1008,11 +998,11 @@ $("rplay").onclick=async()=>{const id=cur,A=$("raud");let i=0;
     const u=await aniSes.dinle(s);if(calan!==id)return;if(!u){$("rplay").hidden=false;$("rinfo").textContent="Ses şu an getirilemedi.";return}
     if(A.src)URL.revokeObjectURL(A.src);A.src=u;A.hidden=false;$("rinfo").textContent=L.length>1?`Kayıt ${i+1} / ${L.length}`:"";A.play().catch(()=>{})};
   A.onended=()=>{if(++i<mem[id].ses.length)cal()};$("rplay").hidden=true;cal()};
-$("rnote").onclick=()=>begin("Bu anı için neyi unutmayalım?","",null,{kind:"hat",ref:cur});
+$("rnote").onclick=()=>begin("Bu kayıt için, kaydın dışında eklemek istediğiniz notları buraya kaydedebilirsiniz.","",null,{kind:"hat",ref:cur});
 $("rmore").onclick=()=>begin(mem[cur].title,"",cur);
 $("redit").onclick=()=>fix("ani",cur);
 // Yazıyı Sil: ikinci kez sorar; silinen yazı Çöp Kutusu'na gider, oradan geri getirilir
-$("rdel").onclick=()=>{const id=cur;panel("“"+mem[id].title+"” yazısını silmek istediğinizden emin misiniz? Çöp Kutusu’ndan geri getirebilirsiniz.",[["Evet, sil",()=>{close();save({...mem[id],removed:true,silindi:Date.now()});show(from);note("Yazı Çöp Kutusu’na kondu.",()=>{save({...mem[id],removed:false,silindi:null});show(view)})}],["Vazgeç",close]],"dslot");$("askbtns").firstChild.className="siyah"};
+$("rdel").onclick=()=>{close();show("home");note("Kaydedildi.")};
 const copler=()=>Object.values(mem).filter(m=>!m.kind&&m.removed&&!m.gone&&!String(m.id).startsWith("ayar")).sort((a,b)=>(b.silindi||b.updated||0)-(a.silindi||a.updated||0));
 function cop(){const a=copler();$("chint").textContent=a.length?"Silinen yazılar burada durur. Geri getirmek ya da tamamen silmek için birine dokunun.":"Çöp Kutusu boş.";
   rows($("crows"),a.map(m=>[m.title,"Silindi: "+day(m.silindi||m.updated||m.created),()=>copSec(m)]))}
@@ -1581,8 +1571,10 @@ async function shrink(file){
       const data=c.toDataURL("image/jpeg",q);if(data.length<4500000&&data.startsWith("data:image/jpeg"))return{data,w:c.width,h:c.height};
       if(q>.62)q-=.08;else k*=.85}
     throw 0}finally{URL.revokeObjectURL(url)}}
-$("fadd").onclick=()=>{fref=null;$("file").click()};
-$("radd").onclick=()=>{fref=cur;$("file").click()};
+$("fadd").onclick=()=>{fref=null;fotoSec("fslot")};
+// fotoğraf: önce kamera mı galeri mi diye sorar
+function fotoSec(slot){panel("Fotoğrafı nereden ekleyelim?",[["Kamerayla çek",()=>{close();const f=$("file");f.setAttribute("capture","environment");f.click()}],["Galeriden seç",()=>{close();const f=$("file");f.removeAttribute("capture");f.click()}],["Vazgeç",close]],slot)}
+$("radd").onclick=()=>{fref=cur;fotoSec()};
 $("file").onchange=async()=>{
   const files=[...$("file").files],ref=fref,at=view;$("file").value="";if(!files.length)return;
   const done=[];let miss=0;$("fadd").disabled=$("radd").disabled=true;
