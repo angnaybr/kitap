@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZXpiHpeGPHsAe1yqfWTSI3N+xLlYmHFMuLLfIve1Gpk=' 'sha256-s22KI+KlgfWlH9tAiX+0mZIXWqjNKtY47vFfjpZcSTc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4dNgLSDEnsUQI3ZAHesUDs990mLzMOpV1L00pFqKu/o=' 'sha256-s22KI+KlgfWlH9tAiX+0mZIXWqjNKtY47vFfjpZcSTc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -727,7 +727,8 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
         if (!b) { if (s.metin == null || !s.gitti) console.warn("ses bulunamadı", id); else teslim(); continue }
         try {
           if (!s.gitti) { await cagir("sesYaz", { id, t: s.t, tip: s.tip, data: await b64(b) }); await koy(Object.assign(L.get(id), { gitti: 1 })) }
-          if (s.metin == null && dokVar) {
+          // yazıya dökme kayıt bitince (Bitir) başlar; Duraklat'ta ses yalnızca Drive'a gider
+          if (s.metin == null && dokVar && ((s.hedef && s.hedef !== "-") || istek.has(s.grup))) {
             const w = await bol(b).catch(() => null), p = s.ara || [];
             if (w) for (let i = p.length; i < w.length; i++) { p.push((await cagir("dok", { data: await b64(w[i]) }, { deneme: 2 })).metin); await koy(Object.assign(L.get(id), { ara: p })) }
             await koy(Object.assign(L.get(id), { metin: p.filter(Boolean).join(" ") })); // çözülemeyen kayıt Drive'da durur
@@ -749,6 +750,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
       koy(Object.assign(s, { tamam: 1 })).then(() => is("p", "readwrite", o => o.delete(aralik(s.id)))).then(() => is("s", "readwrite", o => o.delete(s.id))).then(() => { L.delete(s.id); bellek.delete(s.id) }).catch(() => { });
     }
   }
+  const istek = new Set(); // kısa notlar ve düzeltmeler hemen dökülür
   addEventListener("online", () => calis());
 
   // ---- başlık: kayıttan önce telefonun kendi konuşma tanımasıyla, anında (ses kaydedilmez)
@@ -777,7 +779,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     parcalar: g => sirali().filter(s => s.grup === g && !s.bos).map(s => ({ id: s.id, t: s.t, g, ...(s.yeni && { y: 1 }) })),
     bagla(g, hedef) { for (const s of sirali()) if (s.grup === g) koy(Object.assign(s, { hedef })); calis() },
     // kısa notlar: yazıyı bekler, gelmezse boş döner
-    async yazi(g) { calis(); for (let i = 0; i < 180; i++) { const s = sirali().filter(s => s.grup === g && !s.bos); if (s.every(x => x.metin != null)) { const t = s.map(x => x.metin).filter(Boolean).join(" "); this.birak(g); return t } if (dokVar === false && s.every(x => x.gitti)) break; await bekle(500) } this.birak(g); return "" },
+    async yazi(g) { istek.add(g); calis(); for (let i = 0; i < 180; i++) { const s = sirali().filter(s => s.grup === g && !s.bos); if (s.every(x => x.metin != null)) { const t = s.map(x => x.metin).filter(Boolean).join(" "); this.birak(g); return t } if (dokVar === false && s.every(x => x.gitti)) break; await bekle(500) } this.birak(g); return "" },
     birak(g) { for (const s of sirali()) if (s.grup === g) koy(Object.assign(s, { hedef: "-" })); teslim() },
     bekleyen: () => sirali().filter(s => !s.gitti && !s.bos).length,
     // kayıt bitince: Gemini Helium yazıyı düzenler, başlık önerir, Drive'a anı belgesi yazılır
