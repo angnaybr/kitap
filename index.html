@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-yGvgz5o8PcCkG0S0TRbXwXBY/3t2QwWTbBommXMU8Dk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-sbZ4m18eEN5uCepo9oCyWAka3SkGEfsRkbeIRDW2mo0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1305,8 +1305,9 @@ function map(){ilerle();$("madd").textContent=full(draft)?"Devam et":"Ses Kaydı
 // içindekiler (2026-12): Önsöz, beş kısım (her biri 4 yuva) ve Kapanış (2 yuva). Yazılar "Tüm yazılar"dan
 // sürüklenip bir yuvaya bırakılır; anının "yuva" alanında saklanır (ör. "k2-3", "kap-0"). Numara yok, kırmızı nokta.
 const KISIMLAR=["Birinci kısım","İkinci kısım","Üçüncü kısım","Dördüncü kısım","Beşinci kısım"];
-const YUVALAR=[...KISIMLAR.map((k,i)=>({ad:k,n:4,on:"k"+(i+1)})),{ad:"Kapanış",n:2,on:"kap"}];
-const yuvaVar=k=>YUVALAR.some(Y=>k&&k.startsWith(Y.on+"-")&&+k.slice(Y.on.length+1)<Y.n);
+// kısımlar en az 4 yuvayla başlar ve hep en az 2 boş yuva kalacak şekilde uzar; Kapanış sabit 2 yuva
+const YUVALAR=[...KISIMLAR.map((k,i)=>({ad:k,n:4,on:"k"+(i+1),uzar:1})),{ad:"Kapanış",n:2,on:"kap"}];
+const yuvaVar=k=>YUVALAR.some(Y=>{if(!k||!k.startsWith(Y.on+"-"))return false;const i=k.slice(Y.on.length+1);return/^\d+$/.test(i)&&(Y.uzar||+i<Y.n)});
 let sonSur=0;
 function yaziKart(m){const b=el("button","kart",m.title||"Adsız anı");b.type="button";b.dataset.id=m.id;b.onclick=()=>{if(Date.now()-sonSur>500)read(m.id)};surBagla(b,m.id);return b}
 function icin(){
@@ -1318,7 +1319,8 @@ function icin(){
   const out=[];
   if(onsoz){const li=el("li"),b=el("button");b.append(el("span","ad",onsoz.title),el("span","nokta"),el("span","sy",P[onsoz.id]?String(P[onsoz.id]):""));b.onclick=()=>{bid=onsoz.id;show("branch")};li.append(b);out.push(li)}
   for(const Y of YUVALAR){out.push(el("li","kisim",Y.ad));const li=el("li","yuvalar");
-    for(let i=0;i<Y.n;i++){const k=Y.on+"-"+i,m=yerde.get(k),d=el("div","yuva"+(m?"":" bos"));d.dataset.y=k;if(m)d.append(yaziKart(m));li.append(d)}
+    let n=Y.n;if(Y.uzar){const I=[...yerde.keys()].filter(k=>k.startsWith(Y.on+"-")).map(k=>+k.slice(Y.on.length+1));n=Math.max(Y.n,I.length+2,I.length?Math.max(...I)+1:0)}
+    for(let i=0;i<n;i++){const k=Y.on+"-"+i,m=yerde.get(k),d=el("div","yuva"+(m?"":" bos"));d.dataset.y=k;if(m)d.append(yaziKart(m));li.append(d)}
     out.push(li)}
   $("toc").replaceChildren(...out);
 }
