@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uuIjt2HQcb+SnJpkGtJMMA5DaIdRQT6NS6Wna1TAn9Y=' 'sha256-RVzfsY6RJCBmpLVkBwjlIqf3+Nh1CGza75Al4okwshQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uuIjt2HQcb+SnJpkGtJMMA5DaIdRQT6NS6Wna1TAn9Y=' 'sha256-2kIg8UJwHYhG2Xy5PCJJVHaDeNVdZb+N3nWHeAPLZHI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -842,7 +842,9 @@ const VIEWS=[["izmir1.jpg","0%",0,"0%"],["izmir2.jpg","0%",1,"78%"],["izmir3.jpg
 function nextView(){const n=(ls.get("ani-arka",-1)+1)%VIEWS.length,[src,x,sol,mx]=VIEWS[n];ls.set("ani-arka",n);$("view").src=src;$("view").style.setProperty("--x",x);$("view").style.setProperty("--mx",mx);$("stage").classList.toggle("sol",!!sol)}
 let left=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)left=Date.now();else if(Date.now()-left>60000)nextView()});
 nextView();
-function note(t,fn){clearTimeout(noteT);$("ntext").textContent=t;undo=fn||null;$("nundo").hidden=!fn;$("note").hidden=false;noteT=setTimeout(()=>$("note").hidden=true,fn?12000:5000)}
+function note(t,fn){clearTimeout(noteT);$("ntext").textContent=t;undo=fn||null;$("nundo").hidden=!fn;$("note").hidden=false;noteT=setTimeout(()=>$("note").hidden=true,fn?6000:Math.min(6000,2000+t.length*40))}
+// kutuya dokununca hemen kapanır (Geri al düğmesi kendi işini yapar)
+document.addEventListener("DOMContentLoaded",()=>$("note")?.addEventListener("click",e=>{if(e.target.closest("#nundo"))return;clearTimeout(noteT);$("note").hidden=true}));
 $("nundo").onclick=()=>{undo&&undo();$("note").hidden=true};
 
 // ---- anlatma
