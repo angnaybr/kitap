@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7D3jWLzL7K0/9il1U2lZqo368QVKWMQB0YzMxDKriwk=' 'sha256-s22KI+KlgfWlH9tAiX+0mZIXWqjNKtY47vFfjpZcSTc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZXpiHpeGPHsAe1yqfWTSI3N+xLlYmHFMuLLfIve1Gpk=' 'sha256-s22KI+KlgfWlH9tAiX+0mZIXWqjNKtY47vFfjpZcSTc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -627,9 +627,11 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     }
   };
 
-  // ---- ses: her Kayıt–Duraklat arası 4–5 dakikalık parçalar (sessiz bir anda kesilir).
+  // ---- ses: bir parça = Kayıt'tan Duraklat'a ya da Bitir'e kadar; süre sınırı yok (kullanıcı isteği 2026-12-19).
   // Her parça 4 saniyede bir telefona yazılır (pil biterse kurtarılır), bitince Drive'a, sonra Gemini ile yazıya gider.
-  const EN_AZ = 4 * 60000, EN_COK = 5 * 60000;
+  // Yalnızca güvenlik: tek parça 30 dakikayı geçerse telefonun belleği yetsin diye ilk sessiz anda sessizce ikiye bölünür
+  // (aynı paragrafta sürer; kullanıcı fark etmez).
+  const EN_AZ = 30 * 60000, EN_COK = 32 * 60000;
   const db = new Promise(ok => { try { const q = indexedDB.open("ani-ses", 1); q.onupgradeneeded = () => { q.result.createObjectStore("s", { keyPath: "id" }); q.result.createObjectStore("p") }; q.onsuccess = () => ok(q.result); q.onerror = () => ok(null) } catch { ok(null) } });
   const is = async (ad, kip, f) => { const d = await db; if (!d) throw new Error("depo yok"); return new Promise((ok, no) => { const t = d.transaction(ad, kip), q = f(t.objectStore(ad)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error) }) };
   const L = new Map(), koy = s => { L.set(s.id, s); return is("s", "readwrite", o => o.put({ ...s })) };
