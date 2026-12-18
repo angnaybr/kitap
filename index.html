@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-fzZd2PSPOr1poHeVjnkrp79/966nOzYMYac5RP1dBUA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-UOEzHwN1yZ21owla/+Lyn1XBzvSXtDc35c/V5hDlGNs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -623,18 +623,19 @@ function listen(){
 // söylenenler: yeni kısım belirerek eklenir, eskiler yavaşça yukarı kayar
 let lson=null;
 function lyaz(){const K=$("lyazi")?.firstChild;if(!K)return;
-  if(draft?.asama){const b=draft.asama==="sayim"?draft.title:(draft.baslik||"").trim(),p=draft.asama==="baslik"?(partial||"").trim():"";K.style.transform="";K.replaceChildren(document.createTextNode(b),el("span","ara",p?(b?" ":"")+p:""));lson=null;if(draft.asama==="baslik")$("ltamam").disabled=!temiz(b+" "+p);return}const t=(draft?.text||"").replace(/\s+/g," ").trim(),p=(partial||"").trim(),h0=K.offsetHeight;
+  if(draft?.asama){const b=draft.asama==="sayim"?draft.title:(draft.baslik||"").trim(),p=draft.asama==="baslik"?(partial||"").trim():"";K.style.transform="";K.replaceChildren(document.createTextNode(b),el("span","ara",p?(b?" ":"")+p:""));lson=null;if(draft.asama==="baslik")$("ltamam").disabled=!temiz(b+" "+p);return}const t=((draft?.text||"")+(window.aniSes&&draft?.rec?" "+aniSes.canli(draft.rec):"")).replace(/\s+/g," ").trim(),p=(partial||"").trim(),h0=K.offsetHeight;
   let ara=K.querySelector(".ara");
   if(lson===null||!t.startsWith(lson)||K.childElementCount>80){const u=t.length>900?"… "+t.slice(t.indexOf(" ",t.length-900)+1):t;K.replaceChildren(document.createTextNode(u));lson=t;ara=null}
   else if(t.length>lson.length){const g=el("span","gir",(lson&&!/^ /.test(t.slice(lson.length))?" ":"")+t.slice(lson.length).replace(/^ /," "));ara?K.insertBefore(g,ara):K.append(g);lson=t}
   if(!ara){ara=el("span","ara");K.append(ara)}ara.textContent=p?(t?" ":"")+p:"";
   const h1=K.offsetHeight;if(h1>h0&&h0&&!matchMedia("(prefers-reduced-motion:reduce)").matches){K.style.transition="none";K.style.transform=`translateY(${h1-h0}px)`;K.offsetHeight;K.style.transition="transform 1.2s cubic-bezier(.25,.6,.3,1)";K.style.transform=""}}
 // başlık önce sesle alınır: yalnız yeni bir anıda ve canlı dikte varken
-const basIster=d=>d&&!d.kind&&!d.edit&&!d.into&&!d.title&&!window.aniSes&&!full(d);
+const basIster=d=>d&&!d.kind&&!d.edit&&!d.into&&!d.title&&(!window.aniSes||!!window.aniCanli)&&!full(d);
+const sd=()=>draft?.asama&&window.aniSes&&window.aniCanli?aniCanli:dict;
 const temiz=t=>{t=(t||"").replace(/\s+/g," ").replace(/[\s,.;:!…-]*\btamam\b[\s.!…]*$/i,"").replace(/^[\s"“”'.,-]+|[\s"“”'.,;:-]+$/g,"").trim();return t?t.charAt(0).toLocaleUpperCase("tr-TR")+t.slice(1):""};
 function kayitBas(){if(basIster(draft)&&draft.asama!=="sayim")return baslikAl();listen()}
 function baslikAl(){draft.asama="baslik";draft.baslik="";keep();partial="";lson=null;face(true);$("listen").classList.remove("on");$("lstate").textContent="Bir saniye…";$("lnote").textContent="Mikrofon açılıyor.";
-  try{Promise.resolve(dict.start()).catch(e=>{listening=false;if(e&&e.code==="not_granted")dict=null;if(view==="listen")e&&e.code==="dismissed"?face(false):type()})}catch{type()}}
+  try{Promise.resolve(sd().start()).catch(e=>{listening=false;if(e&&e.code==="not_granted")dict=null;if(view==="listen")e&&e.code==="dismissed"?face(false):type()})}catch{type()}}
 function baslikYuz(on){listening=on;const b=temiz(draft.baslik);$("listen").classList.remove("on");$("lyazi").classList.add("bas");
   $("lrec").disabled=on;$("ltamam").disabled=!b&&!partial;
   $("lstate").textContent=on?"Başlığı söyleyin":b?"Başlık hazır":"Başlık";
@@ -643,17 +644,17 @@ async function tamam(){const d=draft;if(!d||d.asama!=="baslik")return;
   if(partial){d.baslik=(d.baslik+" "+partial).trim();partial=""}
   const b=temiz(d.baslik);if(!b){$("lnote").textContent="Başlığı duyamadım. Kayıt’a basıp yeniden söyleyin.";return}
   d.asama="sayim";d.title=b;keep();
-  if(listening&&dict)try{await dict.stop()}catch{}
+  if(listening&&dict)try{await sd().stop()}catch{}
   listening=false;$("listen").classList.add("sayim");$("lrec").disabled=$("ltamam").disabled=true;$("lnote").textContent="“"+b+"” · Anlatmaya hazırlanın.";lyaz();
   for(const n of ["3","2","1"]){if(draft!==d||view!=="listen")return $("listen").classList.remove("sayim");$("lstate").textContent=n;await new Promise(r=>setTimeout(r,1000))}
   $("listen").classList.remove("sayim");if(draft!==d||view!=="listen")return;
   delete d.asama;delete d.baslik;keep();lson=null;$("lyazi").classList.remove("bas");listen()}
 function deste(){const a=draft?.asama;$("ltamam").hidden=!a;$("lpause").hidden=$("lend").hidden=!!a;document.querySelector(".deck").classList.toggle("iki",!!a)}
 function face(on){deste();if(draft?.asama==="sayim"){listening=on;return}if(draft?.asama==="baslik"){lyaz();return baslikYuz(on)}$("lyazi").classList.remove("bas");lyaz();listening=on;const some=full(draft);$("listen").classList.toggle("on",on);$("lrec").disabled=on;$("lpause").disabled=!on;
-  $("lstate").textContent=on?"Kaydediyorum":some?"Duraklatıldı":"Hazır";$("lnote").textContent=on?"Acele yok. Susup düşünebilirsiniz.":some?"Anlattıklarınız duruyor. Sürdürmek için Kayıt’a basın.":"Kayıt’a basın ve anlatın."}
+  $("lstate").textContent=on?"Kaydediyorum":some?"Duraklatıldı":"Hazır";$("lnote").textContent=on?(window.aniSes?"Acele yok. Yazı birkaç saniye arkadan gelir.":"Acele yok. Susup düşünebilirsiniz."):some?"Anlattıklarınız duruyor. Sürdürmek için Kayıt’a basın.":"Kayıt’a basın ve anlatın."}
 function add(t){t=(t||"").trim();if(!t||!draft)return;
   if(draft.asama){if(draft.asama==="baslik"){draft.baslik=(draft.baslik+" "+t).trim();keep();lyaz();if(/\btamam[\s.!…]*$/i.test(t))tamam()}return}queueMicrotask(lyaz);draft.text+=(draft.text&&!/\s$/.test(draft.text)?(draft.kind?"\n":" "):"")+t;keep()}
-async function hush(){if(dict&&listening)try{await dict.stop()}catch{}if(partial){add(partial);partial=""}face(false)}
+async function hush(){if(dict&&listening)try{await sd().stop()}catch{}if(partial){add(partial);partial=""}face(false)}
 async function finish(){
   for(const b of ["lend","wend"])$(b).disabled=true;
   if(view==="listen")await hush();else draft.text=$("box").value;
@@ -689,17 +690,19 @@ const name5=t=>{const s=t.trim().split(/(?<=[.!?…])\s+/)[0].replace(/\.$/,"");
 // ses parçasının yazısı hazır olunca, sırası geldiğinde anının sonuna eklenir
 function sesGeldi(id,sid,t){
   const m=mem[id];if(!m||!m.ses?.some(s=>s.id===sid&&!s.ok))return;
-  const ek=s=>/\* \* \*$/.test(s.trim())?s.trimEnd()+"\n\n"+t:[s.trim(),t].filter(Boolean).join("\n\n"),yeni={...m,text:t?ek(m.text):m.text,ses:m.ses.map(s=>s.id===sid?{...s,ok:1}:s)};
+  // aynı kaydın kısa parçaları aynı paragrafta sürer; Duraklat’tan sonra ya da yeni kayıtta yeni paragraf
+  const i=m.ses.findIndex(s=>s.id===sid),o=i>0&&m.ses[i-1],bitisik=o&&o.g&&o.g===m.ses[i].g&&o.ok&&!m.ses[i].y;
+  const ek=s=>/\* \* \*$/.test(s.trim())?s.trimEnd()+"\n\n"+t:[s.trim(),t].filter(Boolean).join(bitisik&&s.trim()?" ":"\n\n"),yeni={...m,text:t?ek(m.text):m.text,ses:m.ses.map(s=>s.id===sid?{...s,ok:1}:s)};
   if(t&&m.auto){yeni.title=name5(t);delete yeni.auto}
   if(t&&draft?.edit&&draft.into===id){draft.text=ek(draft.text);keep();if(view==="write"){const b=$("box"),a=b.selectionStart,y=b.scrollTop;b.value=draft.text;b.setSelectionRange(a,a);b.scrollTop=y}}
-  save(yeni);if(t)toparla(id,t);if(view==="read"&&cur===id&&$("ask").hidden){const y=scrollY,f=from;read(id);from=f;scrollTo(0,y)}else if(view==="list")list()
+  save(yeni);if(t)toparla(id,t);if(view==="done"&&cur===id)doneV();if(view==="read"&&cur===id&&$("ask").hidden){const y=scrollY,f=from;read(id);from=f;scrollTo(0,y)}else if(view==="list")list()
 }
 $("tell").onclick=()=>full(draft)?open_():begin("","");
 $("toList").onclick=()=>show("list");$("rback").onclick=()=>show(from);
 $("toMap").onclick=$("lback").onclick=()=>show("map");
 $("mback").onclick=$("dhome").onclick=()=>show("home");
 $("dread").onclick=()=>read(cur);
-function doneV(){const m=here(cur)&&mem[cur];if(!m)return;$("dbas").textContent=m.title;metin($("dtext"),m.text||"");$("dduz").hidden=!m.duz?.length||!ask;$("dyazi").hidden=!m.text}
+function doneV(){const m=here(cur)&&mem[cur];if(!m)return;if(m.ses?.length&&m.ses.every(s=>s.ok))$("dinfo").textContent="Sesiniz yazıya döküldü. Defterinizde "+live().length+" anı var.";$("dbas").textContent=m.title;metin($("dtext"),m.text||"");$("dduz").hidden=!m.duz?.length||!ask;$("dyazi").hidden=!m.text}
 $("lend").onclick=$("wend").onclick=finish;
 // tuş sesi: kasetçalar tuşunun mekanik "klak"ı, dosyasız üretilir
 let sesK=null;
@@ -1371,10 +1374,13 @@ show("home");
 // ---- hesap, dikte, yardım: varsa sessizce açılır
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 if(window.aniSes){aniSes.geldi(sesGeldi);aniSes.yuklendi.then(()=>view==="home"&&home())}
-use("dictation").then(d=>{if(!d)return;dict=d;
+// Drive sürümünde başlık telefonun canlı tanımasıyla alınır (aniCanli); anlatım sesi kaydedilip Gemini ile yazıya dökülür
+const tel=d=>{
   d.onPartial(e=>{partial=e.text||"";if(view==="fix")xlive();else if(view==="listen")lyaz()});
   d.onFinal(e=>{partial="";if(view==="fix"){xheard+=" "+(e.text||"");xlive()}else add(e.text)});
-  d.onState(e=>{if(view==="fix"){if(e.state==="listening")xlive();else if(e.state==="idle"&&xon&&!xdur)xstop();return}if(e.reason==="bos")note("Bu bölüm kaydedilemedi. Kayıt’a basıp yeniden anlatın.");if(e.state==="listening"&&view==="listen")face(true);if(e.state==="idle"&&view==="listen"&&listening){if(partial){add(partial);partial=""}face(false)}})});
+  d.onState(e=>{if(view==="fix"){if(e.state==="listening")xlive();else if(e.state==="idle"&&xon&&!xdur)xstop();return}if(e.reason==="bos")note("Bu bölüm kaydedilemedi. Kayıt’a basıp yeniden anlatın.");if(e.state==="listening"&&view==="listen")face(true);if(e.state==="idle"&&view==="listen"&&listening){if(partial){add(partial);partial=""}face(false)}})};
+use("dictation").then(d=>{if(!d)return;dict=d;tel(d);if(window.aniSes&&window.aniCanli)tel(aniCanli)});
+if(window.aniSes)aniSes.izle(g=>{if(view==="listen"&&draft?.rec===g)lyaz()});
 addEventListener("online",()=>duzle());
 use("sample").then(s=>{if(s){ask=s;duzle();$("bask").hidden=false;if(view==="read")$("ai").hidden=!mem[cur].text;if(view==="icin")icin()}});
 Promise.all([use("db"),use("user")]).then(async([db,user])=>{
