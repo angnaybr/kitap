@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-IaFzAXFxT3sPjAGuvv4OiLDbhUGwCka0+rPF3LS0nXE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-6wAA6YuCDYqb8CRoanIRSWbOq3ezMaswIpUXOw3smTY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -143,10 +143,11 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #dyazi{border-top:2px solid var(--ink);padding-top:18px;margin-top:6px}
 #dbas{font:800 26px/1.25 var(--serif);margin:0;overflow-wrap:anywhere;flex:1}
 .dbasr{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px}
-#dbasi{flex:1;font:800 24px/1.25 var(--serif);padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
-#dbasd{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);display:grid;place-items:center;padding:0}
-#dbasd svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-#done.acik #dust{display:none}#done.acik #dsky{margin-top:0;padding-top:24px}#done.acik #dyazi{border-top:0;padding-top:0;margin-top:0}
+#rtitle{flex:1;margin:0;cursor:text}
+#rbasi{flex:1;min-width:0;font:800 24px/1.25 var(--serif);padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
+#rbasd{flex:none;margin-top:2px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);display:grid;place-items:center;padding:0}
+#rbasd svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+
 .yukle{height:8px;margin-top:30px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
 .yukle::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;border-radius:4px;background:var(--red);animation:yukle 1.6s ease-in-out infinite}
 @keyframes yukle{from{transform:translateX(-105%)}to{transform:translateX(270%)}}
@@ -325,17 +326,17 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 
 <section id="done" class="bay" hidden>
   <div class="sky" id="dsky"><div id="dust"><h1 class="big" id="dh">Ses kaydı tamamlandı</h1><i class="rule"></i><p id="dinfo"></p><div class="yukle" id="dyuk" role="progressbar" aria-label="Yazıya dökülüyor"></div></div>
-    <article id="dyazi"><div class="dbasr"><h2 id="dbas"></h2><input id="dbasi" type="text" enterkeyhint="done" autocomplete="off" aria-label="Başlık" hidden><button id="dbasd" type="button" aria-label="Başlığı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div><p class="soft" id="dduz" hidden>Yazınız toparlanıyor; birazdan burada düzgün hâliyle görünecek.</p><p id="dtext"></p></article></div>
-  <div class="sea"><div>
+    <article id="dyazi" hidden><h2 id="dbas"></h2><p class="soft" id="dduz" hidden>Yazınız toparlanıyor; birazdan burada düzgün hâliyle görünecek.</p><p id="dtext"></p></article></div>
+  <div class="sea" id="dsea"><div>
     <button class="main" id="dgoster" hidden>Yazıyı Göster</button>
-    <button class="main" id="dread">Oku</button>
-    <button class="line" id="dhome">Bugünlük bu kadar</button>
+    <button class="main" id="dread" hidden>Oku</button>
+    <button class="line" id="dhome" hidden>Bugünlük bu kadar</button>
   </div></div>
 </section>
 
 <section id="read" class="page" hidden><div>
   <div class="top"><button id="rback">‹ Geri</button><button id="rsize">Yazıyı büyüt</button></div>
-  <p class="etiket">Başlık</p><h1 id="rtitle"></h1><p class="soft" id="rdate" style="margin-top:8px"></p>
+  <p class="etiket">Başlık</p><div class="dbasr"><h1 id="rtitle"></h1><input id="rbasi" type="text" enterkeyhint="done" autocomplete="off" aria-label="Başlık" hidden><button id="rbasd" type="button" aria-label="Başlığı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div><p class="soft" id="rdate" style="margin-top:8px"></p>
   <div class="ask" id="rsoru" style="margin-top:18px" hidden><p class="text" id="rsorut" style="margin:0"></p><button class="main" id="rsorub">Bakalım</button></div>
   <p class="text" id="rtext"></p>
   <p class="soft" id="rduz" style="margin:0 0 20px" hidden>Yazınız toparlanıyor; birazdan burada düzgün haliyle görünecek.</p>
@@ -936,7 +937,7 @@ function commit(){
   draft=null;keep();
   if(!t&&!d.rec){show("home");return note("Bir şey kaydedilmedi. Ne zaman isterseniz.")}
   cur=store(d,t);if(d.foto&&here(d.foto))save({...mem[d.foto],ref:cur});if(t)toparla(cur,t);
-  dAcik=null;show("done");doneV();
+  show("done");doneV();
 }
 // sonradan eklenen bölümü ayıran işaret: kitaplardaki sahne arası gibi
 const AYRAC="\n\n* * *\n\n";
@@ -980,22 +981,20 @@ $("toList").onclick=()=>show("list");$("rback").onclick=()=>show(from);
 $("toMap").onclick=$("lback").onclick=()=>show("map");
 $("mback").onclick=$("dhome").onclick=()=>show("home");
 $("dread").onclick=()=>read(cur);
-// kayıt bitince: 1) yazıya dökülürken bekleme + ilerleme çubuğu, 2) "Tamamlandı" + Yazıyı Göster, 3) yalnız başlık (kalemle değişir) ve yazı
-let dAcik=null;
-function doneV(){const m=here(cur)&&mem[cur];if(!m)return;const bek=!!m.son||(m.ses||[]).some(s=>!s.ok),acik=!bek&&dAcik===cur;
-  $("done").classList.toggle("acik",acik);
+// kayıt bitince: 1) yazıya dökülürken bekleme + ilerleme çubuğu, 2) "Tamamlandı" + Yazıyı Göster → Oku sayfası
+function doneV(){const m=here(cur)&&mem[cur];if(!m)return;const bek=!!m.son||(m.ses||[]).some(s=>!s.ok);
   $("dh").textContent=bek?"Ses kaydı tamamlandı":"Tamamlandı";
   $("dinfo").textContent=bek?"Lütfen ses kaydınız yazı haline getirilirken bekleyin.":"Yazınız hazır.";
-  $("dyuk").hidden=!bek;$("dgoster").hidden=bek||acik;$("dread").hidden=!acik;$("dyazi").hidden=!acik;$("dduz").hidden=true;
-  if(acik){if($("dbasi").hidden)$("dbas").textContent=m.title||"Adsız anı";metin($("dtext"),m.text||"")}}
-$("dgoster").onclick=()=>{dAcik=cur;doneV();scrollTo(0,0);$("dsky").scrollTop=0};
-function basAc(){const m=mem[cur];if(!m)return;const i=$("dbasi");i.value=m.title||"";i.hidden=false;$("dbas").hidden=true;$("dbasd").hidden=true;i.focus();i.select()}
-function basKapat(kaydet){const i=$("dbasi"),m=mem[cur];if(i.hidden)return;const t=i.value.replace(/\s+/g," ").trim();
-  i.hidden=true;$("dbas").hidden=false;$("dbasd").hidden=false;
-  if(kaydet&&m&&t&&t!==m.title){const y={...m,title:t};delete y.auto;save(y);note("Başlık değişti.")}doneV()}
-$("dbasd").onclick=basAc;$("dbas").onclick=basAc;
-$("dbasi").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();basKapat(true)}else if(e.key==="Escape"){basKapat(false)}};
-$("dbasi").onblur=()=>basKapat(true);
+  $("dyuk").hidden=!bek;$("dgoster").hidden=bek;$("dsea").hidden=bek}
+$("dgoster").onclick=()=>read(cur);
+// Oku sayfasında başlık: kaleme ya da başlığa dokununca klavyeyle değişir
+function basAc(){const m=mem[cur];if(!m)return;const i=$("rbasi");i.value=m.title||"";i.hidden=false;$("rtitle").hidden=true;$("rbasd").hidden=true;i.focus();i.select()}
+function basKapat(kaydet){const i=$("rbasi"),m=mem[cur];if(i.hidden)return;const t=i.value.replace(/\s+/g," ").trim();
+  i.hidden=true;$("rtitle").hidden=false;$("rbasd").hidden=false;
+  if(kaydet&&m&&t&&t!==m.title){const y={...m,title:t};delete y.auto;save(y);$("rtitle").textContent=t;note("Başlık değişti.")}}
+$("rbasd").onclick=basAc;$("rtitle").onclick=basAc;
+$("rbasi").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();basKapat(true)}else if(e.key==="Escape")basKapat(false)};
+$("rbasi").onblur=()=>basKapat(true);
 $("lend").onclick=$("wend").onclick=finish;
 // tuş sesi: kasetçalar tuşunun mekanik "klak"ı, dosyasız üretilir
 let sesK=null;
@@ -1012,7 +1011,7 @@ $("lrec").onclick=kayitBas;$("ltamam").onclick=tamam;$("lpause").onclick=hush;
 $("box").oninput=()=>{if(draft){draft.text=$("box").value;keep()}};
 
 // ---- okuma
-function read(id){cur=id;if(view==="list"||view==="icin"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="map";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rtitle").textContent=m.title;$("rdate").textContent="Tarih: "+day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);metin($("rtext"),m.text);$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!m.son&&(!ask||!m.duz?.length);{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
+function read(id){cur=id;if(view==="list"||view==="icin"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="home";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rbasi").hidden=true;$("rtitle").hidden=false;$("rbasd").hidden=false;$("rtitle").textContent=m.title;$("rdate").textContent="Tarih: "+day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);metin($("rtext"),m.text);$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!m.son&&(!ask||!m.duz?.length);{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
 let calan=null;
 function sound(m){if(calan===m.id)return;calan=m.id;$("raud").pause();$("raud").hidden=true;$("rinfo").textContent="";$("rplay").hidden=false;$("rses").hidden=!window.aniSes||!m.ses?.length;$("rses").style.marginBottom="28px"}
 $("rplay").onclick=async()=>{const id=cur,A=$("raud");let i=0;
