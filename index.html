@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F3wOB7KhhO+QN5BlzyQwxM2MFiqbqy99sl0eRPCr4F4=' 'sha256-q3rYajZMn1hub2RQNj7NA1s6DNE/JJ1d3tlgb9S0OeI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7D3jWLzL7K0/9il1U2lZqo368QVKWMQB0YzMxDKriwk=' 'sha256-s22KI+KlgfWlH9tAiX+0mZIXWqjNKtY47vFfjpZcSTc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -112,6 +112,8 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* kayıt sayfası: cihaz üstte, söylenenler aşağıdan yukarı akar */
 #listen .sky{margin-block:0;align-content:start;grid-template-rows:auto auto auto auto minmax(130px,1fr);gap:12px;padding-top:18px;padding-bottom:12px}
 #listen #lstate{margin-top:4px}
+#lsure{margin:6px 0 0;text-align:center;font:800 64px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--ink)}
+#listen.on #lsure{color:var(--red)}
 #lyazi{position:relative;overflow:hidden;min-height:130px;-webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%)}
 #lyazi .ic{position:absolute;left:0;right:0;bottom:0;margin:0;font:400 21px/1.5 var(--serif);color:var(--ink);text-align:center;will-change:transform}
 #lyazi .gir{animation:gir 1.1s ease-out both}
@@ -296,6 +298,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     <svg id="lsun" class="teyp" viewBox="0 0 280 172" role="img" aria-label="Eski bir kasetli ses kayıt cihazı" style="width:min(84%,320px);margin:auto"><path d="M74 32V18a8 8 0 0 1 8-8h116a8 8 0 0 1 8 8v14" fill="none" stroke="#1b1917" stroke-width="7" stroke-linecap="round"/><rect x="12" y="28" width="256" height="136" rx="14" fill="#2b2622"/><rect x="12" y="28" width="256" height="10" rx="5" fill="#3d3631"/><rect x="24" y="42" width="232" height="80" rx="6" fill="#e9dfcc"/><rect x="34" y="48" width="82" height="66" rx="4" fill="#d8ccb6"/><g fill="#3a332d"><circle cx="45" cy="57" r="2.7"/><circle cx="45" cy="69" r="2.7"/><circle cx="45" cy="81" r="2.7"/><circle cx="45" cy="93" r="2.7"/><circle cx="45" cy="105" r="2.7"/><circle cx="57" cy="57" r="2.7"/><circle cx="57" cy="69" r="2.7"/><circle cx="57" cy="81" r="2.7"/><circle cx="57" cy="93" r="2.7"/><circle cx="57" cy="105" r="2.7"/><circle cx="69" cy="57" r="2.7"/><circle cx="69" cy="69" r="2.7"/><circle cx="69" cy="81" r="2.7"/><circle cx="69" cy="93" r="2.7"/><circle cx="69" cy="105" r="2.7"/><circle cx="81" cy="57" r="2.7"/><circle cx="81" cy="69" r="2.7"/><circle cx="81" cy="81" r="2.7"/><circle cx="81" cy="93" r="2.7"/><circle cx="81" cy="105" r="2.7"/><circle cx="93" cy="57" r="2.7"/><circle cx="93" cy="69" r="2.7"/><circle cx="93" cy="81" r="2.7"/><circle cx="93" cy="93" r="2.7"/><circle cx="93" cy="105" r="2.7"/><circle cx="105" cy="57" r="2.7"/><circle cx="105" cy="69" r="2.7"/><circle cx="105" cy="81" r="2.7"/><circle cx="105" cy="93" r="2.7"/><circle cx="105" cy="105" r="2.7"/></g><rect x="126" y="48" width="120" height="66" rx="4" fill="#1b1917"/><rect x="132" y="53" width="108" height="56" rx="3" fill="#bdb19c"/><rect x="138" y="57" width="96" height="11" rx="1.5" fill="#f6efe2"/><path d="M142 64h60" stroke="#a50f0c" stroke-width="1.6"/><rect x="148" y="72" width="76" height="27" rx="4" fill="#3a332d"/><path d="M158 85h56" stroke="#5a4e44" stroke-width="7"/><g class="makara"><circle cx="166" cy="85" r="11" fill="#f6efe2"/><circle cx="166" cy="85" r="4.5" fill="#2b2622"/><path d="M166 76.5v4M158.6 89.3l3.4-2M173.4 89.3l-3.4-2" stroke="#2b2622" stroke-width="2.4" stroke-linecap="round"/></g><g class="makara"><circle cx="206" cy="85" r="11" fill="#f6efe2"/><circle cx="206" cy="85" r="4.5" fill="#2b2622"/><path d="M206 76.5v4M198.6 89.3l3.4-2M213.4 89.3l-3.4-2" stroke="#2b2622" stroke-width="2.4" stroke-linecap="round"/></g><path d="M150 109l6-6h60l6 6" fill="#a99d88"/><rect x="32" y="131" width="32" height="18" rx="3" fill="#a50f0c" class="rec"/><circle cx="48" cy="140" r="3.5" fill="#f6efe2" class="rec"/><rect x="68" y="131" width="32" height="18" rx="3" fill="#d8ccb6"/><rect x="68" y="131" width="32" height="5" rx="2" fill="#f1e8d8"/><rect x="104" y="131" width="32" height="18" rx="3" fill="#d8ccb6"/><rect x="104" y="131" width="32" height="5" rx="2" fill="#f1e8d8"/><rect x="140" y="131" width="32" height="18" rx="3" fill="#d8ccb6"/><rect x="140" y="131" width="32" height="5" rx="2" fill="#f1e8d8"/><rect x="176" y="131" width="32" height="18" rx="3" fill="#d8ccb6"/><rect x="176" y="131" width="32" height="5" rx="2" fill="#f1e8d8"/><circle cx="190" cy="140" r="11" fill="#3d3631"/><circle cx="190" cy="140" r="7" fill="#d8ccb6"/><path d="M190 133.5v5" stroke="#2b2622" stroke-width="2.2" stroke-linecap="round"/><circle class="isik" cx="234" cy="140" r="5" fill="#e0261f"/><circle class="glow" cx="234" cy="140" r="11" fill="#e0261f" opacity=".25"/><rect x="226" y="152" width="16" height="2" rx="1" fill="#6e635a"/></svg>
     <h1 id="lstate" role="status" style="text-align:center">Dinliyorum</h1>
     <p id="lnote" style="text-align:center">Acele yok. Susup düşünebilirsiniz.</p>
+    <p id="lsure" aria-live="off" hidden>00:00</p>
     <div id="lyazi" aria-hidden="true"><p class="ic"></p></div></div>
   <div class="sea"><div>
     <div class="deck"><button class="main" id="lrec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>Kayıt</button><button class="line" id="lpause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Duraklat</button><button class="main" id="ltamam" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Tamam</button><button class="line" id="lend"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.500"/></svg>Bitir</button></div>
@@ -624,9 +627,9 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     }
   };
 
-  // ---- ses: her Kayıt–Duraklat arası kısa parçalar (25–45 sn, sessiz bir anda kesilir).
-  // Önce telefona, sonra Drive'a, sonra Gemini ile yazıya; yazı kayıt sürerken birkaç saniye arkadan ekranda belirir.
-  const EN_AZ = 25000, EN_COK = 45000;
+  // ---- ses: her Kayıt–Duraklat arası 4–5 dakikalık parçalar (sessiz bir anda kesilir).
+  // Her parça 4 saniyede bir telefona yazılır (pil biterse kurtarılır), bitince Drive'a, sonra Gemini ile yazıya gider.
+  const EN_AZ = 4 * 60000, EN_COK = 5 * 60000;
   const db = new Promise(ok => { try { const q = indexedDB.open("ani-ses", 1); q.onupgradeneeded = () => { q.result.createObjectStore("s", { keyPath: "id" }); q.result.createObjectStore("p") }; q.onsuccess = () => ok(q.result); q.onerror = () => ok(null) } catch { ok(null) } });
   const is = async (ad, kip, f) => { const d = await db; if (!d) throw new Error("depo yok"); return new Promise((ok, no) => { const t = d.transaction(ad, kip), q = f(t.objectStore(ad)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error) }) };
   const L = new Map(), koy = s => { L.set(s.id, s); return is("s", "readwrite", o => o.put({ ...s })) };
@@ -668,7 +671,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     clearInterval(sure); const t0 = Date.now(), v = ses && new Float32Array(ses.an.fftSize); let sessiz = 0;
     sure = setInterval(() => {
       const g = Date.now() - t0; if (g < EN_AZ) return;
-      if (g >= EN_COK || !ses || ses.cx.state !== "running") { if (g >= (ses && ses.cx.state === "running" ? EN_COK : 30000)) dondur(); return }
+      if (g >= EN_COK || !ses || ses.cx.state !== "running") { if (g >= EN_COK) dondur(); return }
       ses.an.getFloatTimeDomainData(v); let t = 0; for (const x of v) t += x * x;
       sessiz = Math.sqrt(t / v.length) < 0.012 ? sessiz + 1 : 0; if (sessiz >= 3) dondur();
     }, 100);
@@ -775,6 +778,8 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     async yazi(g) { calis(); for (let i = 0; i < 180; i++) { const s = sirali().filter(s => s.grup === g && !s.bos); if (s.every(x => x.metin != null)) { const t = s.map(x => x.metin).filter(Boolean).join(" "); this.birak(g); return t } if (dokVar === false && s.every(x => x.gitti)) break; await bekle(500) } this.birak(g); return "" },
     birak(g) { for (const s of sirali()) if (s.grup === g) koy(Object.assign(s, { hedef: "-" })); teslim() },
     bekleyen: () => sirali().filter(s => !s.gitti && !s.bos).length,
+    // kayıt bitince: Gemini Helium yazıyı düzenler, başlık önerir, Drive'a anı belgesi yazılır
+    son: q => cagir("son", q, { deneme: 2 }).then(c => c),
     // kayıt sürerken ekranda gösterilecek yazı (kaydedilmez; anıya Gemini yazısı teslim edilince eklenir)
     canli: g => sirali().filter(s => s.grup === g && s.metin).map(s => s.metin).join(" "),
     izle: f => { izle = f },
@@ -838,14 +843,15 @@ function listen(){
 // söylenenler: yeni kısım belirerek eklenir, eskiler yavaşça yukarı kayar
 let lson=null;
 function lyaz(){const K=$("lyazi")?.firstChild;if(!K)return;
-  if(draft?.asama){const b=draft.asama==="sayim"?draft.title:(draft.baslik||"").trim(),p=draft.asama==="baslik"?(partial||"").trim():"";K.style.transform="";K.replaceChildren(document.createTextNode(b),el("span","ara",p?(b?" ":"")+p:""));lson=null;if(draft.asama==="baslik")$("ltamam").disabled=!temiz(b+" "+p);return}const t=((draft?.text||"")+(window.aniSes&&draft?.rec?" "+aniSes.canli(draft.rec):"")).replace(/\s+/g," ").trim(),p=(partial||"").trim(),h0=K.offsetHeight;
+  if(draft?.asama){const b=draft.asama==="sayim"?draft.title:(draft.baslik||"").trim(),p=draft.asama==="baslik"?(partial||"").trim():"";K.style.transform="";K.replaceChildren(document.createTextNode(b),el("span","ara",p?(b?" ":"")+p:""));lson=null;if(draft.asama==="baslik")$("ltamam").disabled=!temiz(b+" "+p);return}const t=(draft?.text||"").replace(/\s+/g," ").trim(),p=(partial||"").trim(),h0=K.offsetHeight;
   let ara=K.querySelector(".ara");
   if(lson===null||!t.startsWith(lson)||K.childElementCount>80){const u=t.length>900?"… "+t.slice(t.indexOf(" ",t.length-900)+1):t;K.replaceChildren(document.createTextNode(u));lson=t;ara=null}
   else if(t.length>lson.length){const g=el("span","gir",(lson&&!/^ /.test(t.slice(lson.length))?" ":"")+t.slice(lson.length).replace(/^ /," "));ara?K.insertBefore(g,ara):K.append(g);lson=t}
   if(!ara){ara=el("span","ara");K.append(ara)}ara.textContent=p?(t?" ":"")+p:"";
   const h1=K.offsetHeight;if(h1>h0&&h0&&!matchMedia("(prefers-reduced-motion:reduce)").matches){K.style.transition="none";K.style.transform=`translateY(${h1-h0}px)`;K.offsetHeight;K.style.transition="transform 1.2s cubic-bezier(.25,.6,.3,1)";K.style.transform=""}}
 // başlık önce sesle alınır: yalnız yeni bir anıda ve canlı dikte varken
-const basIster=d=>d&&!d.kind&&!d.edit&&!d.into&&!d.title&&(!window.aniSes||!!window.aniCanli)&&!full(d);
+// başlık artık kayıttan önce sorulmuyor (kullanıcı isteği 2026-12-19): yazı bitince Gemini başlık önerir
+const basIster=()=>false;
 const sd=()=>draft?.asama&&window.aniSes&&window.aniCanli?aniCanli:dict;
 const temiz=t=>{t=(t||"").replace(/\s+/g," ").replace(/[\s,.;:!…-]*\btamam\b[\s.!…]*$/i,"").replace(/^[\s"“”'.,-]+|[\s"“”'.,;:-]+$/g,"").trim();return t?t.charAt(0).toLocaleUpperCase("tr-TR")+t.slice(1):""};
 function kayitBas(){if(basIster(draft)&&draft.asama!=="sayim")return baslikAl();listen()}
@@ -865,8 +871,14 @@ async function tamam(){const d=draft;if(!d||d.asama!=="baslik")return;
   $("listen").classList.remove("sayim");if(draft!==d||view!=="listen")return;
   delete d.asama;delete d.baslik;keep();lson=null;$("lyazi").classList.remove("bas");listen()}
 function deste(){const a=draft?.asama;$("ltamam").hidden=!a;$("lpause").hidden=$("lend").hidden=!!a;document.querySelector(".deck").classList.toggle("iki",!!a)}
+// Drive sürümünde kayıt sırasında yazı görünmez; kaydın süresi görünür
+let lbas=0,lsay=null;
+function sure(on){const D=!!window.aniSes;$("lsure").hidden=!D;$("lyazi").hidden=D;if(!D||!draft)return;
+  if(on&&!lbas){lbas=Date.now();clearInterval(lsay);lsay=setInterval(sureYaz,500)}
+  if(!on&&lbas){draft.sure=(draft.sure||0)+Date.now()-lbas;lbas=0;clearInterval(lsay);keep()}sureYaz()}
+function sureYaz(){const t=Math.floor(((draft?.sure||0)+(lbas?Date.now()-lbas:0))/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,z=String(t%60).padStart(2,"0");$("lsure").textContent=(h?h+":"+String(m).padStart(2,"0"):String(m).padStart(2,"0"))+":"+z}
 function face(on){deste();if(draft?.asama==="sayim"){listening=on;return}if(draft?.asama==="baslik"){lyaz();return baslikYuz(on)}$("lyazi").classList.remove("bas");lyaz();listening=on;const some=full(draft);$("listen").classList.toggle("on",on);$("lrec").disabled=on;$("lpause").disabled=!on;
-  $("lstate").textContent=on?"Kaydediyorum":some?"Duraklatıldı":"Hazır";$("lnote").textContent=on?(window.aniSes?"Acele yok. Yazı birkaç saniye arkadan gelir.":"Acele yok. Susup düşünebilirsiniz."):some?"Anlattıklarınız duruyor. Sürdürmek için Kayıt’a basın.":"Kayıt’a basın ve anlatın."}
+  $("lstate").textContent=on?"Kaydediyorum":some?"Duraklatıldı":"Hazır";sure(on);$("lnote").textContent=on?"Acele yok. Susup düşünebilirsiniz.":some?"Anlattıklarınız duruyor. Sürdürmek için Kayıt’a basın.":"Kayıt’a basın ve anlatın."}
 function add(t){t=(t||"").trim();if(!t||!draft)return;
   if(draft.asama){if(draft.asama==="baslik"){draft.baslik=(draft.baslik+" "+t).trim();keep();lyaz();if(/\btamam[\s.!…]*$/i.test(t))tamam()}return}queueMicrotask(lyaz);draft.text+=(draft.text&&!/\s$/.test(draft.text)?(draft.kind?"\n":" "):"")+t;keep()}
 async function hush(){if(dict&&listening)try{await sd().stop()}catch{}if(partial){add(partial);partial=""}face(false)}
@@ -898,10 +910,26 @@ function store(d,t){
   let m=d.into&&mem[d.into];
   if(m)m={...m,text:d.ayrac&&m.text.trim()&&(t||d.rec)?m.text.trimEnd()+AYRAC+t:[m.text,t].filter(Boolean).join("\n\n")};
   else{m={id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),dal:d.dal||null,title:d.title||name5(t)||"Ses kaydı, "+new Date().toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}),...(d.title||t?{}:{auto:1}),q:d.q,text:t,created:Date.now()};if(d.from&&mem[d.from])save({...mem[d.from],removed:true});}
-  if(d.rec){m={...m,ses:[...(m.ses||[]),...aniSes.parcalar(d.rec)]}}
+  if(d.rec){m={...m,ses:[...(m.ses||[]),...aniSes.parcalar(d.rec)]};m.son={rec:d.rec,taban:(m.text||"").trimEnd(),baslik:!d.title&&!d.into}}
   save(m);if(d.rec)aniSes.bagla(d.rec,m.id);return m.id;
 }
 const name5=t=>{const s=t.trim().split(/(?<=[.!?…])\s+/)[0].replace(/\.$/,"");return s.length<=70?s:t.trim().split(/\s+/).slice(0,6).join(" ")+"…"};
+// kaydın bütün parçaları yazıya dökülünce: Gemini Helium düzenler ve başlık önerir; ham hali "original"da saklanır
+const sonda={};
+function sonKontrol(id){const m=mem[id];if(!m?.son||sonda[id]||!window.aniSes?.son||!navigator.onLine)return;
+  const P=(m.ses||[]).filter(s=>s.g===m.son.rec);if(P.some(s=>!s.ok))return;
+  const {taban,baslik}=m.son,tx=(m.text||"").trim(),ham=tx.startsWith(taban)?tx.slice(taban.length).trim():"";
+  if(!P.length||!ham){const y={...m};delete y.son;save(y);if(view==="done"&&cur===id)doneV();return}
+  sonda[id]=1;
+  aniSes.son({id,ham,taban:taban?taban+"\n\n":"",baslikIste:baslik,baslik:m.title,ses:m.ses,created:m.created}).then(c=>{
+    const m2=mem[id];if(!m2)return;const t2=(m2.text||"").trim(),y={...m2};
+    if(c.metin&&t2.startsWith(taban)&&t2.slice(taban.length).trim()===ham){y.text=taban?taban+"\n\n"+c.metin:c.metin;if(c.metin!==ham)y.original=m2.original||t2}
+    if(baslik&&c.baslik){y.title=c.baslik;delete y.auto}
+    delete y.son;save(y);sonda[id]=0;yenile(id)
+  }).catch(()=>{sonda[id]=0;setTimeout(()=>sonKontrol(id),60000)})}
+function yenile(id){if(view==="done"&&cur===id)doneV();else if(view==="read"&&cur===id&&$("ask").hidden){const y=scrollY,f=from;read(id);from=f;scrollTo(0,y)}else if(view==="list")list();else if(view==="icin")icin()}
+const sonlar=()=>{for(const m of Object.values(mem))if(m.son&&!m.removed)sonKontrol(m.id)};
+addEventListener("online",sonlar);
 // ses parçasının yazısı hazır olunca, sırası geldiğinde anının sonuna eklenir
 function sesGeldi(id,sid,t){
   const m=mem[id];if(!m||!m.ses?.some(s=>s.id===sid&&!s.ok))return;
@@ -910,14 +938,17 @@ function sesGeldi(id,sid,t){
   const ek=s=>/\* \* \*$/.test(s.trim())?s.trimEnd()+"\n\n"+t:[s.trim(),t].filter(Boolean).join(bitisik&&s.trim()?" ":"\n\n"),yeni={...m,text:t?ek(m.text):m.text,ses:m.ses.map(s=>s.id===sid?{...s,ok:1}:s)};
   if(t&&m.auto){yeni.title=name5(t);delete yeni.auto}
   if(t&&draft?.edit&&draft.into===id){draft.text=ek(draft.text);keep();if(view==="write"){const b=$("box"),a=b.selectionStart,y=b.scrollTop;b.value=draft.text;b.setSelectionRange(a,a);b.scrollTop=y}}
-  save(yeni);if(t)toparla(id,t);if(view==="done"&&cur===id)doneV();if(view==="read"&&cur===id&&$("ask").hidden){const y=scrollY,f=from;read(id);from=f;scrollTo(0,y)}else if(view==="list")list()
+  save(yeni);if(t)toparla(id,t);sonKontrol(id);if(view==="done"&&cur===id)doneV();if(view==="read"&&cur===id&&$("ask").hidden){const y=scrollY,f=from;read(id);from=f;scrollTo(0,y)}else if(view==="list")list()
 }
 $("tell").onclick=()=>full(draft)?open_():begin("","");
 $("toList").onclick=()=>show("list");$("rback").onclick=()=>show(from);
 $("toMap").onclick=$("lback").onclick=()=>show("map");
 $("mback").onclick=$("dhome").onclick=()=>show("home");
 $("dread").onclick=()=>read(cur);
-function doneV(){const m=here(cur)&&mem[cur];if(!m)return;if(m.ses?.length&&m.ses.every(s=>s.ok))$("dinfo").textContent="Sesiniz yazıya döküldü. Defterinizde "+live().length+" anı var.";$("dbas").textContent=m.title;metin($("dtext"),m.text||"");$("dduz").hidden=!m.duz?.length||!ask;$("dyazi").hidden=!m.text}
+function doneV(){const m=here(cur)&&mem[cur];if(!m)return;const bek=!!m.son;
+  if(m.ses?.length)$("dinfo").textContent=(bek?"Sesiniz kaydedildi. Yazınız düzenleniyor, başlığı hazırlanıyor; birkaç dakika sürebilir.":"Yazınız hazır.")+" Defterinizde "+live().length+" anı var.";
+  $("dbas").textContent=m.title;$("dbas").hidden=bek;metin($("dtext"),bek?"":m.text||"");$("dduz").hidden=!bek&&(!m.duz?.length||!ask);
+  $("dduz").textContent=bek?"Yazınız düzenleniyor; hazır olunca başlığıyla birlikte burada görünecek.":"Yazınız toparlanıyor; birazdan burada düzgün hâliyle görünecek.";$("dyazi").hidden=!bek&&!m.text}
 $("lend").onclick=$("wend").onclick=finish;
 // tuş sesi: kasetçalar tuşunun mekanik "klak"ı, dosyasız üretilir
 let sesK=null;
@@ -934,7 +965,7 @@ $("lrec").onclick=kayitBas;$("ltamam").onclick=tamam;$("lpause").onclick=hush;
 $("box").oninput=()=>{if(draft){draft.text=$("box").value;keep()}};
 
 // ---- okuma
-function read(id){cur=id;if(view==="list"||view==="icin"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="map";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rtitle").textContent=m.title;$("rdate").textContent=day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);metin($("rtext"),m.text);$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!ask||!m.duz?.length;{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
+function read(id){cur=id;if(view==="list"||view==="icin"||view==="branch")from=view;else if(view==="memo")from="notes";else if(view==="photo"&&ffrom!=="read")from="photos";else if(view==="done")from="map";$("rpick").textContent=mem[id].dal&&here(mem[id].dal)?"Bölümü: "+mem[mem[id].dal].title:"Bölüme yerleştir";const m=mem[id];if(ctl)ctl.abort();$("ask").hidden=true;$("rtitle").textContent=m.title;$("rdate").textContent=day(m.created);const wait=(m.ses||[]).some(s=>!s.ok);metin($("rtext"),m.text);$("rtext").hidden=!m.text;$("rwait").hidden=!wait;$("rduz").hidden=!m.son&&(!ask||!m.duz?.length);{const q=(m.soru||[]).filter(s=>xcount(m.text,s.eski));$("rsoru").hidden=!q.length;$("rsorut").textContent=q.length===1?"Bir ismin yazımından emin olamadım: “"+q[0].eski+"”. Birlikte bakalım mı?":q.length+" ismin yazımından emin olamadım. Birlikte bakalım mı?"}$("ai").hidden=!ask||!m.text;sound(m);const N=hats().filter(n=>n.ref===id);$("rnotes").hidden=!N.length;memos($("rnrows"),N,false);$("rpics").replaceChildren(...pics().filter(p=>p.ref===id).map(p=>{const f=el("figure"),b=el("button");b.setAttribute("aria-label","Fotoğrafı aç");b.append(pic(p));b.onclick=()=>photo(p.id);f.append(b);if(p.title)f.append(el("figcaption","",p.title));return f}));$("rorig").hidden=!m.original;show("read")}
 let calan=null;
 function sound(m){if(calan===m.id)return;calan=m.id;$("raud").pause();$("raud").hidden=true;$("rinfo").textContent="";$("rplay").hidden=false;$("rses").hidden=!window.aniSes||!m.ses?.length;$("rses").style.marginBottom="28px"}
 $("rplay").onclick=async()=>{const id=cur,A=$("raud");let i=0;
@@ -1588,14 +1619,13 @@ for(const b of ["mback","toList","bback","iback"])$(b).addEventListener("click",
 show("home");
 // ---- hesap, dikte, yardım: varsa sessizce açılır
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
-if(window.aniSes){aniSes.geldi(sesGeldi);aniSes.yuklendi.then(()=>view==="home"&&home())}
+if(window.aniSes){aniSes.geldi(sesGeldi);aniSes.yuklendi.then(()=>setTimeout(sonlar,3000));aniSes.yuklendi.then(()=>view==="home"&&home())}
 // Drive sürümünde başlık telefonun canlı tanımasıyla alınır (aniCanli); anlatım sesi kaydedilip Gemini ile yazıya dökülür
 const tel=d=>{
   d.onPartial(e=>{partial=e.text||"";if(view==="fix")xlive();else if(view==="listen")lyaz()});
   d.onFinal(e=>{partial="";if(view==="fix"){xheard+=" "+(e.text||"");xlive()}else add(e.text)});
   d.onState(e=>{if(view==="fix"){if(e.state==="listening")xlive();else if(e.state==="idle"&&xon&&!xdur)xstop();return}if(e.reason==="bos")note("Bu bölüm kaydedilemedi. Kayıt’a basıp yeniden anlatın.");if(e.state==="listening"&&view==="listen")face(true);if(e.state==="idle"&&view==="listen"&&listening){if(partial){add(partial);partial=""}face(false)}})};
 use("dictation").then(d=>{if(!d)return;dict=d;tel(d);if(window.aniSes&&window.aniCanli)tel(aniCanli)});
-if(window.aniSes)aniSes.izle(g=>{if(view==="listen"&&draft?.rec===g)lyaz()});
 addEventListener("online",()=>duzle());
 use("sample").then(s=>{if(s){ask=s;duzle();$("bask").hidden=false;if(view==="read")$("ai").hidden=!mem[cur].text;if(view==="icin")icin()}});
 Promise.all([use("db"),use("user")]).then(async([db,user])=>{
@@ -1605,7 +1635,7 @@ Promise.all([use("db"),use("user")]).then(async([db,user])=>{
     for(const d of s.docs){const r=d.data(),m=mem[d.id];if(!m||r.updated>m.updated)mem[d.id]={...r}}
     ls.set("ani-v1",mem);
     if(!s.metadata?.fromCache&&!synced){synced=true;duzen();const have=new Set(s.docs.map(d=>d.id));for(const k in mem)if(pending[k]||!have.has(k))push(k);sweep()}
-    ({home,list,map,icin,notes,photos,oneri,cop})[view]?.();
+    ({home,list,map,icin,notes,photos,oneri,cop})[view]?.();if(window.aniSes)sonlar();
   },()=>{col=null;where()});
 }).catch(()=>{if(duzen())({home,list,map,icin,notes,photos,oneri})[view]?.()});
 addEventListener("online",async()=>{for(const k in pending)push(k);for(const k in psync)if(here(k))await sendPic(k)});
