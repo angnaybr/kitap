@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85HR+/7XC/wrKBdtoJ3mJfSdjICGyXBhIuZ2pLf2X9Q=' 'sha256-UOEzHwN1yZ21owla/+Lyn1XBzvSXtDc35c/V5hDlGNs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F3wOB7KhhO+QN5BlzyQwxM2MFiqbqy99sl0eRPCr4F4=' 'sha256-q3rYajZMn1hub2RQNj7NA1s6DNE/JJ1d3tlgb9S0OeI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe anı defteri</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -495,80 +495,295 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <div class="top"><button id="lback">‹ Kitabım</button></div>
   <h1 class="big">Anılarım</h1><i class="rule"></i><p class="soft" id="count" style="margin-top:8px"></p>
   <ul id="items"></ul>
-  <div class="stack"><button class="line" id="copy">Hepsini kopyala</button><p class="soft" id="where"></p><button class="soft" id="cikis">Defteri kilitle</button></div>
+  <div class="stack"><button class="line" id="copy">Hepsini kopyala</button><p class="soft" id="where"></p><button class="soft" id="cikis">Bu cihazdan çık</button></div>
 </div></section>
 
 <div id="note" role="status" hidden><span id="ntext"></span><button id="nundo">Geri al</button></div>
 
 <script>
-// Drive bağlanana dek: giriş bu cihazda denetlenir, anılar yalnızca bu telefonda durur.
-// Parola burada yazılı değildir; yalnızca geri çevrilmesi zor özeti (PBKDF2) vardır.
+// Defteri Google Drive'a bağlar: defterin beklediği window.claude.use arayüzünü Apps Script üzerinden sağlar.
 {
-  const $ = i => document.getElementById(i), bekle = ms => new Promise(r => setTimeout(r, ms));
-  const TUZ = "da33d20409114d382960a120d97feba1", OZET = "09150622385faed22cd53043188681efb216d91a9b22d305381a239a3c926aa6", TUR = 400000;
-  const acik = () => { try { return localStorage.getItem("ani-acik") === "1" || sessionStorage.getItem("ani-acik") === "1" } catch { return false } };
-  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
-  async function dogru(ad, parola) {
-    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(ad.trim().toLowerCase() + "\n" + parola), "PBKDF2", false, ["deriveBits"]);
-    return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(TUZ), iterations: TUR }, k, 256)) === OZET;
+  const ADRES = "https://script.google.com/macros/s/AKfycbymrZQUkvp2pjpvVgkSgzj9OWQMsDfBKfxg_RanmjlOxzxpJfKNPCgVJZmHMUSvetTA/exec", yerel = location.hostname === "localhost", $ = i => document.getElementById(i);
+  const bekle = ms => new Promise(r => setTimeout(r, ms));
+  const al = k => { try { return localStorage.getItem(k) ?? sessionStorage.getItem(k) } catch { return null } };
+  let jeton = al("ani-jeton"), dusuk = false, girdi; const girildi = new Promise(r => girdi = r);
+
+  // ---- giriş: parola yalnızca Google'daki betikte denetlenir, burada saklanmaz
+  async function sil() {
+    // defterden bu cihazda kalan her şeyi kaldırır; Drive'dakine dokunmaz
+    for (const d of [localStorage, sessionStorage]) for (const k of Object.keys(d)) if (k.startsWith("ani-")) d.removeItem(k);
+    await Promise.all(["ani-foto", "ani-ses"].map(n => new Promise(r => { const q = indexedDB.deleteDatabase(n); q.onsuccess = q.onerror = q.onblocked = r })));
   }
-  if (!acik()) { $("giris").hidden = false; document.body.style.overflow = "hidden" }
-  $("gform").onsubmit = async e => {
-    e.preventDefault(); const b = $("gir"), h = $("ghata"); b.disabled = true; b.textContent = "Açılıyor…"; h.textContent = "";
-    let ok = false; try { ok = await dogru($("gad").value, $("gparola").value) } catch { }
-    if (ok) {
-      (($("ghatirla").checked) ? localStorage : sessionStorage).setItem("ani-acik", "1");
-      $("gparola").value = ""; $("giris").hidden = true; document.body.style.overflow = "";
-    } else { await bekle(900); h.textContent = "Kullanıcı adı ya da parola tutmadı. Yeniden deneyin." }
-    b.disabled = false; b.textContent = "Defteri aç";
+  const kapi = () => { $("giris").hidden = false; document.body.style.overflow = "hidden"; $("gad").focus() };
+  const HATA = { yanlis: "Ad ya da parola tutmadı. Yeniden deneyin.", bekle: "Çok fazla yanlış deneme oldu. 15 dakika sonra yeniden deneyin.", kurulmadi: "Parola henüz belirlenmedi." };
+  addEventListener("DOMContentLoaded", () => {
+    $("gform").onsubmit = async e => {
+      e.preventDefault(); const b = $("gir"), h = $("ghata"); b.disabled = true; b.textContent = "Açılıyor…"; h.textContent = "";
+      try {
+        const c = await cagir("giris", { ad: $("gad").value, parola: $("gparola").value, hatirla: $("ghatirla").checked }, { deneme: 1 });
+        jeton = c.jeton; $("gparola").value = "";
+        if ($("ghatirla").checked) { localStorage.setItem("ani-jeton", jeton); localStorage.removeItem("ani-gecici") }
+        else { sessionStorage.setItem("ani-jeton", jeton); localStorage.setItem("ani-gecici", "1") }
+        $("giris").hidden = true; document.body.style.overflow = ""; girdi(); dispatchEvent(new Event("online"));
+      } catch (x) { h.textContent = HATA[x.message] || "Şu an bağlanılamadı. İnternetinizi kontrol edip yeniden deneyin." }
+      b.disabled = false; b.textContent = "Defteri aç";
+    };
+    $("ggoster").onclick = () => { const a = $("gparola").type === "password"; $("gparola").type = a ? "text" : "password"; $("ggoster").textContent = a ? "Gizle" : "Göster" };
+    $("cikis").onclick = async () => {
+      const n = Object.keys(JSON.parse(al("ani-bekleyen") || "{}")).length + Object.keys(JSON.parse(al("ani-foto-bekleyen") || "{}")).length + aniSes.bekleyen();
+      if (!confirm(n ? "Henüz Drive’a gitmemiş kayıtlar var. Çıkarsanız bunlar silinir. Yine de çıkılsın mı?" : "Bu cihazdan çıkılsın mı? Anılarınız Drive’da durmaya devam eder.")) return;
+      cagir("cikis", {}, { deneme: 1 }).catch(() => { }); await bekle(400); await sil(); location.reload();
+    };
+    if (jeton) girdi(); else kapi();
+  });
+  // "Beni hatırla" denmemiş cihazda tarayıcı kapandıysa iz bırakma
+  if (!jeton && al("ani-gecici")) { for (const k of Object.keys(localStorage)) if (k.startsWith("ani-")) localStorage.removeItem(k); indexedDB.deleteDatabase("ani-foto"); indexedDB.deleteDatabase("ani-ses") }
+
+  async function cagir(op, veri = {}, { signal, deneme = 3 } = {}) {
+    for (let i = 1; ; i++) {
+      try {
+        // text/plain: Apps Script ön kontrol isteğini (OPTIONS) yanıtlamaz
+        const r = await fetch(yerel ? "/exec" : ADRES, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...veri, op, j: jeton }), signal });
+        const c = await r.json();
+        if (!c.ok) throw new Error(c.hata);
+        dusuk = false; return c;
+      } catch (e) {
+        if (signal?.aborted) throw e;
+        if (op !== "giris" && e.message === "oturum") { jeton = null; localStorage.removeItem("ani-jeton"); sessionStorage.removeItem("ani-jeton"); if ($("giris").hidden) kapi(); dusuk = true; throw e }
+        if (i >= deneme) { if (op !== "sor") dusuk = true; throw e }
+        await bekle(800 * i * i);
+      }
+    }
+  }
+  // gönderilemeyen kayıtlar dakikada bir yeniden denenir
+  setInterval(() => { if (dusuk && jeton && navigator.onLine) { dusuk = false; dispatchEvent(new Event("online")) } }, 60000);
+
+  // yazmalar birleştirilip sırayla gider
+  let sira = {}, sozler = [], calisiyor = false;
+  async function bosalt() {
+    if (calisiyor) return; calisiyor = true;
+    while (sozler.length) {
+      await bekle(250);
+      const docs = sira, s = sozler; sira = {}; sozler = [];
+      try { await cagir("yaz", { docs }); s.forEach(x => x[0]()) } catch (e) { s.forEach(x => x[1](e)) }
+    }
+    calisiyor = false;
+  }
+  const yaz = (id, v) => new Promise((ok, no) => { sira[id] = v; sozler.push([ok, no]); bosalt() });
+
+  let ilk; const hazir = new Promise(r => ilk = r);
+  const ana = {
+    doc: id => ({ set: v => yaz(id, v) }),
+    onSnapshot(fn) {
+      let son = 0;
+      const getir = async () => {
+        if (Date.now() - son < 15000) return; son = Date.now();
+        try {
+          const c = await cagir("liste");
+          ilk(c); aniSes.dokum(c.dok);
+          fn({ docs: Object.entries(c.docs).map(([id, v]) => ({ id, data: () => v })), metadata: { fromCache: false } });
+        } catch { son = 0 }
+      };
+      getir();
+      addEventListener("online", getir);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) getir() });
+    }
   };
-  $("ggoster").onclick = () => { const a = $("gparola").type === "password"; $("gparola").type = a ? "text" : "password"; $("ggoster").textContent = a ? "Gizle" : "Göster" };
-  $("cikis").onclick = () => {
-    if (!confirm("Defter kilitlensin mi? Anılarınız bu telefonda durur. Yeniden açmak için kullanıcı adı ve parola gerekir.")) return;
-    localStorage.removeItem("ani-acik"); sessionStorage.removeItem("ani-acik"); location.reload();
+  const foto = {
+    doc: id => ({
+      set: v => cagir("fotoYaz", { id, data: v.data }),
+      get: async () => { const c = await cagir("fotoOku", { id }); return { exists: !!c.data, data: () => ({ data: c.data }) } },
+      delete: () => cagir("fotoSil", { id })
+    })
   };
 
-  // ---- Kayıt: telefonun kendi konuşma tanıması (Türkçe). Ses saklanmaz, yalnızca yazı.
-  const SR = () => window.SpeechRecognition || window.webkitSpeechRecognition;
-  let durum = () => { }, ara = () => { }, son = () => { }, r = null, etkin = false, gecici = "", sonKesin = "", bitti = null, denemeler = [];
-  const kesin = t => {
-    t = (t || "").trim(); if (!t) return;
-    // bazı Android sürümleri önceki cümleyi yeniden gönderir: yalnızca yeni kısmı al
-    if (sonKesin && t.startsWith(sonKesin)) t = t.slice(sonKesin.length).trim();
-    sonKesin = (t && sonKesin && !t.startsWith(sonKesin) ? sonKesin + " " : "") + t;
-    if (t) son({ text: t });
-  };
-  function kur(ok, no) {
-    const s = new (SR())(); s.lang = "tr-TR"; s.continuous = true; s.interimResults = true;
-    s.onstart = () => { ok?.(); ok = no = null; durum({ state: "listening" }) };
-    s.onresult = e => {
-      let g = "";
-      for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) kesin(t); else g += t }
-      gecici = g; ara({ text: g });
-    };
-    s.onerror = e => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") { etkin = false; if (no) { no({ code: "not_granted" }); ok = no = null } }
-      else if (e.error === "network" || e.error === "audio-capture") etkin = false;
-      if (no) { no({ code: "unavailable" }); ok = no = null }
-    };
-    s.onend = () => {
-      if (gecici) { kesin(gecici); gecici = ""; ara({ text: "" }) }
-      sonKesin = "";
-      const t = Date.now(); denemeler = denemeler.filter(x => t - x < 10000); denemeler.push(t);
-      // sessizlikte tarayıcı dinlemeyi bırakır: kullanıcı durdurmadıkça yeniden başlat
-      if (etkin && r === s && !document.hidden && denemeler.length < 6) { try { r = kur(); r.start(); return } catch { } }
-      etkin = false; r = null; bitti?.(); bitti = null; durum({ state: "idle" });
-    };
-    return s;
+  // uzun anılar parça parça toparlanır; tek istek zaman aşımına uğramasın
+  function parcala(t, n = 3500) {
+    const p = []; let s = "";
+    for (const c of t.match(/[^.!?…\n]+[.!?…]*\s*|[.!?…\n]+\s*/g) || [t]) { if (s && s.length + c.length > n) { p.push(s); s = "" } s += c }
+    if (s.trim()) p.push(s); return p;
   }
-  const dikte = {
-    start: () => new Promise((ok, no) => { etkin = true; denemeler = []; sonKesin = ""; try { r = kur(ok, no); r.start() } catch { etkin = false; no({ code: "unavailable" }) } }),
-    stop: () => { etkin = false; const s = r; if (!s) return; return new Promise(ok => { bitti = ok; try { s.stop() } catch { ok() } setTimeout(ok, 2000) }) },
-    onPartial: f => ara = f, onFinal: f => son = f, onState: f => durum = f
-  };
-  document.addEventListener("visibilitychange", () => { if (document.hidden && r) dikte.stop() });
+  const tek = async (metin, o = {}, derin) => { const c = await cagir("sor", { metin, derin, ara: !!o.webSearch }, { signal: o.signal, deneme: 1 }); return { text: c.metin, truncated: c.kesik } };
+  async function sample(g, o) {
+    const m = /^([\s\S]*\n<ani>\n)([\s\S]*)(\n<\/ani>)$/.exec(g);
+    if (!m || !g.includes("Metni hafifçe toparla") || m[2].length <= 3500) return tek(g, o);
+    const c = [];
+    for (const p of parcala(m[2])) { const r = await tek(m[1] + p.trim() + m[3], o); if (r.truncated || !r.text.trim()) return { text: "", truncated: true }; c.push(r.text.trim()) }
+    return { text: c.join("\n\n"), truncated: false };
+  }
+  sample.json = async (g, o) => { const r = await tek(g, o, true); if (r.truncated) throw new Error("kesik"); const t = r.text; return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)) };
 
-  window.claude = { use: async ad => ad === "dictation" && SR() ? dikte : null };
+  window.claude = {
+    use: async ad => {
+      if (ad === "dictation") return aniSes.dikte;
+      await girildi;
+      if (ad === "db") return { collection: y => y.endsWith("/lists/foto") ? foto : ana };
+      if (ad === "user") return { id: async () => "drive" };
+      if (ad === "sample") return (await hazir).yz ? sample : null;
+      return null;
+    }
+  };
+
+  // ---- ses: her Kayıt–Duraklat arası kısa parçalar (25–45 sn, sessiz bir anda kesilir).
+  // Önce telefona, sonra Drive'a, sonra Gemini ile yazıya; yazı kayıt sürerken birkaç saniye arkadan ekranda belirir.
+  const EN_AZ = 25000, EN_COK = 45000;
+  const db = new Promise(ok => { try { const q = indexedDB.open("ani-ses", 1); q.onupgradeneeded = () => { q.result.createObjectStore("s", { keyPath: "id" }); q.result.createObjectStore("p") }; q.onsuccess = () => ok(q.result); q.onerror = () => ok(null) } catch { ok(null) } });
+  const is = async (ad, kip, f) => { const d = await db; if (!d) throw new Error("depo yok"); return new Promise((ok, no) => { const t = d.transaction(ad, kip), q = f(t.objectStore(ad)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error) }) };
+  const L = new Map(), koy = s => { L.set(s.id, s); return is("s", "readwrite", o => o.put({ ...s })) };
+  const aralik = id => IDBKeyRange.bound(id + ":", id + ":￿");
+  const sirali = () => [...L.values()].sort((a, b) => a.t - b.t);
+  // Safari'de mp4, ötekilerde webm: her biri kendi tarayıcısında en güvenilir olan
+  const SAFARI = /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent), MP4 = ["audio/mp4;codecs=mp4a.40.2", "audio/mp4"], WEBM = ["audio/webm;codecs=opus"];
+  const bellek = new Map(); // Drive'a gidene kadar telefondaki ikinci kopya
+  const TIP = (SAFARI ? [...MP4, ...WEBM] : [...WEBM, ...MP4]).find(t => window.MediaRecorder?.isTypeSupported(t));
+  let akis = null, kayit = null, uyanik = null, sure, ses = null, izle = () => { }, durum = () => { }, geldi = () => { }, dokVar = null, calisiyor2 = false, tekrar = false, sonT = 0;
+  // yarıda kesilen (kapanan sayfa, biten pil) kayıtları kurtarır; başka sekmede süren kayda dokunmaz
+  async function kurtar() {
+    let acik = 0;
+    for (const s of await is("s", "readonly", o => o.getAll())) if (!s.bitti && !bellek.has(s.id)) {
+      if (Date.now() - s.son > 15000) { const b = await ham(s.id); await koy({ ...L.get(s.id), bitti: 1, ...(!b && { bos: 1, tamam: 1 }) }) } else acik = 1;
+    }
+    if (acik) setTimeout(() => kurtar().then(calis).catch(() => { }), 16000);
+  }
+  const yuklendi = (async () => {
+    for (const s of await is("s", "readonly", o => o.getAll())) if (!L.has(s.id)) L.set(s.id, s);
+    await kurtar();
+  })().catch(() => { }).then(() => { aniSes.hazir = true });
+
+  function parca(grup, yeni) {
+    const t = sonT = Math.max(Date.now(), sonT + 1), s = { id: "s" + t.toString(36) + Math.random().toString(36).slice(2, 6), grup, t, son: t, tip: TIP.split(";")[0], hedef: null, bitti: 0, yeni: yeni ? 1 : 0 };
+    const r = new MediaRecorder(akis, { mimeType: TIP, audioBitsPerSecond: 48000 });
+    let n = 0, yaz = koy(s), kapandi; r.bitis = new Promise(k => kapandi = k); r.s = s; bellek.set(s.id, []);
+    r.ondataavailable = e => { if (!e.data.size) return; bellek.get(s.id).push(e.data); const k = s.id + ":" + String(n++).padStart(6, "0"), v = e.data.arrayBuffer(); yaz = yaz.then(async () => { const b = await v; await is("p", "readwrite", o => o.put(b, k)); L.get(s.id).son = Date.now(); await koy(L.get(s.id)) }).catch(() => { }) };
+    r.onstop = async () => {
+      await yaz.catch(() => { }); const bos = !bellek.get(s.id).length;
+      await koy({ ...L.get(s.id), bitti: 1, ...(bos && { bos: 1, tamam: 1 }) }).catch(() => { });
+      kapandi(); if (bos) durum({ state: "idle", reason: "bos" }); calis();
+    };
+    r.start(4000); return r;
+  }
+  function dondur() { const e = kayit; if (!e) return; kayit = parca(e.s.grup); e.stop(); bekci() }
+  // parçayı konuşmanın ortasında değil, kısa bir sessizlikte kes
+  function bekci() {
+    clearInterval(sure); const t0 = Date.now(), v = ses && new Float32Array(ses.an.fftSize); let sessiz = 0;
+    sure = setInterval(() => {
+      const g = Date.now() - t0; if (g < EN_AZ) return;
+      if (g >= EN_COK || !ses || ses.cx.state !== "running") { if (g >= (ses && ses.cx.state === "running" ? EN_COK : 30000)) dondur(); return }
+      ses.an.getFloatTimeDomainData(v); let t = 0; for (const x of v) t += x * x;
+      sessiz = Math.sqrt(t / v.length) < 0.012 ? sessiz + 1 : 0; if (sessiz >= 3) dondur();
+    }, 100);
+  }
+  async function dur() {
+    clearInterval(sure); const r = kayit, a = akis; kayit = akis = null; ses?.cx.close().catch(() => { }); ses = null;
+    if (!r) return;
+    if (r.state !== "inactive") r.stop();
+    await r.bitis; a.getTracks().forEach(x => { x.onended = x.onmute = null; x.stop() }); uyanik?.release().catch(() => { }); uyanik = null;
+  }
+  const kesildi = () => { if (kayit) { dur(); durum({ state: "idle", reason: "kesildi" }) } };
+  const dikte = TIP && navigator.mediaDevices?.getUserMedia ? {
+    async start(grup) {
+      if (!await db) throw { code: "unavailable" };
+      let a; try { a = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, noiseSuppression: true, autoGainControl: true } }) } catch (e) { throw { code: e.name === "NotAllowedError" ? "not_granted" : "unavailable" } }
+      akis = a; for (const x of a.getTracks()) x.onended = x.onmute = kesildi; // telefon çalarsa olduğu yerde durur
+      try { const cx = new AudioContext(), an = cx.createAnalyser(); an.fftSize = 2048; cx.createMediaStreamSource(a).connect(an); cx.resume().catch(() => { }); ses = { cx, an } } catch { ses = null }
+      kayit = parca(grup, 1); bekci(); durum({ state: "listening" });
+      const k0 = kayit; setTimeout(() => { if (kayit === k0 && !bellek.get(k0.s.id).length) kesildi() }, 10000); // ses gelmiyorsa sürdürme
+      navigator.wakeLock?.request("screen").then(k => kayit ? uyanik = k : k.release()).catch(() => { });
+    },
+    stop: dur, onPartial() { }, onFinal() { }, onState: f => durum = f
+  } : null;
+
+  const ham = async id => { const m = bellek.get(id); if (m?.length) return new Blob(m); const d = await is("p", "readonly", o => o.getAll(aralik(id))); return d.length ? new Blob(d) : null };
+  const b64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1)); r.onerror = no; r.readAsDataURL(b) });
+  // sesi 16 kHz'e çevirir, sessiz anlardan en çok 50 saniyelik parçalara böler
+  async function bol(b) {
+    const HZ = 16000, x = (await new OfflineAudioContext(1, 1, HZ).decodeAudioData(await b.arrayBuffer())), v = x.getChannelData(0), c = [];
+    const guc = (i, n) => { let t = 0; for (let k = i; k < i + n; k += 4) t += v[k] * v[k]; return t };
+    for (let i = 0; i < v.length;) {
+      let j = v.length;
+      if (j - i > 50 * HZ) { let en = Infinity; for (let k = i + 30 * HZ; k < i + 49 * HZ; k += HZ / 10) { const g = guc(k, HZ * .4); if (g < en) { en = g; j = Math.round(k + HZ * .2) } } }
+      c.push(wav(v.subarray(i, j), HZ)); i = j;
+    }
+    return c;
+  }
+  function wav(v, hz) {
+    const d = new DataView(new ArrayBuffer(44 + v.length * 2)), y = (o, s) => [...s].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0)));
+    y(0, "RIFF"); d.setUint32(4, 36 + v.length * 2, true); y(8, "WAVEfmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, hz, true); d.setUint32(28, hz * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); y(36, "data"); d.setUint32(40, v.length * 2, true);
+    for (let i = 0; i < v.length; i++) d.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v[i])) * 32767, true);
+    return new Blob([d]);
+  }
+  async function calis() {
+    if (calisiyor2) { tekrar = true; return } calisiyor2 = true;
+    await yuklendi; await girildi;
+    do {
+      tekrar = false;
+      for (let { id } of sirali().filter(s => s.bitti && !s.tamam)) {
+        const s = L.get(id), b = await ham(id).catch(() => null);
+        if (!b) { if (s.metin == null || !s.gitti) console.warn("ses bulunamadı", id); else teslim(); continue }
+        try {
+          if (!s.gitti) { await cagir("sesYaz", { id, t: s.t, tip: s.tip, data: await b64(b) }); await koy(Object.assign(L.get(id), { gitti: 1 })) }
+          if (s.metin == null && dokVar) {
+            const w = await bol(b).catch(() => null), p = s.ara || [];
+            if (w) for (let i = p.length; i < w.length; i++) { p.push((await cagir("dok", { data: await b64(w[i]) }, { deneme: 2 })).metin); await koy(Object.assign(L.get(id), { ara: p })) }
+            await koy(Object.assign(L.get(id), { metin: p.filter(Boolean).join(" ") })); // çözülemeyen kayıt Drive'da durur
+            izle(s.grup);
+          }
+        } catch { dusuk = true }
+        teslim();
+      }
+    } while (tekrar);
+    calisiyor2 = false;
+  }
+  // yazılar anıya anlatıldıkları sırayla eklenir
+  function teslim() {
+    const tikali = new Set();
+    for (const s of sirali()) {
+      if (s.tamam || !s.hedef) continue;
+      if (s.metin == null || !s.gitti || tikali.has(s.hedef)) { tikali.add(s.hedef); continue }
+      geldi(s.hedef, s.id, s.metin);
+      koy(Object.assign(s, { tamam: 1 })).then(() => is("p", "readwrite", o => o.delete(aralik(s.id)))).then(() => is("s", "readwrite", o => o.delete(s.id))).then(() => { L.delete(s.id); bellek.delete(s.id) }).catch(() => { });
+    }
+  }
+  addEventListener("online", () => calis());
+
+  // ---- başlık: kayıttan önce telefonun kendi konuşma tanımasıyla, anında (ses kaydedilmez)
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  window.aniCanli = SR ? (() => {
+    let ara = () => { }, son = () => { }, hal = () => { }, r = null, bitti = null;
+    return {
+      start: () => new Promise((ok, no) => {
+        try {
+          const s = r = new SR(); s.lang = "tr-TR"; s.continuous = true; s.interimResults = true;
+          s.onstart = () => { ok(); hal({ state: "listening" }) };
+          s.onresult = e => { let g = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) son({ text: t.trim() }); else g += t } ara({ text: g }) };
+          s.onerror = e => no({ code: e.error === "not-allowed" || e.error === "service-not-allowed" ? "not_granted" : "unavailable" });
+          s.onend = () => { ara({ text: "" }); r = null; bitti?.(); bitti = null; hal({ state: "idle" }) };
+          s.start();
+        } catch { no({ code: "unavailable" }) }
+      }),
+      stop: () => new Promise(ok => { if (!r) return ok(); bitti = ok; try { r.stop() } catch { ok() } setTimeout(ok, 2000) }),
+      onPartial: f => ara = f, onFinal: f => son = f, onState: f => hal = f
+    };
+  })() : null;
+  const aniSes = window.aniSes = {
+    dikte, yuklendi, hazir: false,
+    geldi: f => { geldi = f; calis() },
+    dokum: v => { const ilkKez = v && !dokVar; dokVar = v; if (ilkKez) calis() },
+    parcalar: g => sirali().filter(s => s.grup === g && !s.bos).map(s => ({ id: s.id, t: s.t, g, ...(s.yeni && { y: 1 }) })),
+    bagla(g, hedef) { for (const s of sirali()) if (s.grup === g) koy(Object.assign(s, { hedef })); calis() },
+    // kısa notlar: yazıyı bekler, gelmezse boş döner
+    async yazi(g) { calis(); for (let i = 0; i < 180; i++) { const s = sirali().filter(s => s.grup === g && !s.bos); if (s.every(x => x.metin != null)) { const t = s.map(x => x.metin).filter(Boolean).join(" "); this.birak(g); return t } if (dokVar === false && s.every(x => x.gitti)) break; await bekle(500) } this.birak(g); return "" },
+    birak(g) { for (const s of sirali()) if (s.grup === g) koy(Object.assign(s, { hedef: "-" })); teslim() },
+    bekleyen: () => sirali().filter(s => !s.gitti && !s.bos).length,
+    // kayıt sürerken ekranda gösterilecek yazı (kaydedilmez; anıya Gemini yazısı teslim edilince eklenir)
+    canli: g => sirali().filter(s => s.grup === g && s.metin).map(s => s.metin).join(" "),
+    izle: f => { izle = f },
+    async dinle(s) {
+      const y = L.get(s.id), b = y && await ham(s.id).catch(() => null);
+      if (b) return URL.createObjectURL(new Blob([b], { type: y.tip }));
+      try { const c = await cagir("sesOku", { id: s.id, t: s.t }); if (!c.data) return null; const r = Uint8Array.from(atob(c.data), k => k.charCodeAt(0)); return URL.createObjectURL(new Blob([r], { type: c.tip })) } catch { return null }
+    }
+  };
 }
 </script>
 <script>
@@ -1294,10 +1509,10 @@ function seen(id){const ok=id&&here(id);$("lsun").style.display=ok?"none":"";for
 async function shrink(file){
   const url=URL.createObjectURL(file);
   try{const im=new Image();im.src=url;await im.decode();
-    let k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),q=.84;
+    let k=Math.min(1,3000/Math.max(im.naturalWidth,im.naturalHeight)),q=.84;
     for(let n=0;n<14;n++){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
       const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-      const data=c.toDataURL("image/jpeg",q);if(data.length<245000&&data.startsWith("data:image/jpeg"))return{data,w:c.width,h:c.height};
+      const data=c.toDataURL("image/jpeg",q);if(data.length<4500000&&data.startsWith("data:image/jpeg"))return{data,w:c.width,h:c.height};
       if(q>.62)q-=.08;else k*=.85}
     throw 0}finally{URL.revokeObjectURL(url)}}
 $("fadd").onclick=()=>{fref=null;$("file").click()};
@@ -1317,7 +1532,7 @@ $("file").onchange=async()=>{
 function photos(){const a=pics(),n=a.filter(p=>!p.ref||!here(p.ref)).length;
   $("fhint").textContent=!a.length?"Eski bir fotoğrafı seçin ya da telefonla çekin. Sonra ona bakarak anlatın.":n?`${a.length} fotoğraf var, ${n} tanesi anlatılmayı bekliyor.`:`${a.length} fotoğraf var, hepsi bir anıya bağlı.`;
   $("grid").replaceChildren(...a.map(p=>{const b=el("button");b.append(pic(p),el("span","",p.title||(p.ref&&here(p.ref)?mem[p.ref].title:"Anlatılmayı bekliyor")));b.onclick=()=>photo(p.id);return b}));
-  $("fwhere").textContent=!a.length?"":store2&&!Object.keys(psync).length?"Fotoğraflar Google Drive’da saklanıyor.":"Fotoğraflar şimdilik yalnızca bu telefonda."}
+  $("fwhere").textContent=!a.length?"":store2&&!Object.keys(psync).length?"Fotoğraflar Google Drive’da saklanıyor.":"Bazı fotoğraflar şimdilik yalnızca bu cihazda."}
 function photo(id){if(view==="read"||view==="photos")ffrom=view;fid=id;const p=mem[id],ref=p.ref&&here(p.ref);
   const i=pic(p);$("vfig").replaceChildren(i);if(p.title)$("vfig").append(el("figcaption","",p.title));
   $("vtell").textContent=ref?"Anıya git":"Bunu anlat";$("vcap").textContent=p.title?"Yazısını düzelt":"Altına yazı ekle";
