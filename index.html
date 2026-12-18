@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-pYjAC8i8zZea7bydY/6LGF0K9onKt/QMspxq2UQMIJs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-CVKC4/NYCLkT3P+OXVS44yP5EkC6RRxYFO862J5Ov4M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -241,6 +241,23 @@ h2{font:800 21px/1.3 var(--sans);font-stretch:88%}
 .ok .tick i{background:var(--red);border-color:var(--red)}.ok .tick svg{visibility:visible}
 .ok .say{color:var(--soft);text-decoration:line-through}
 .two .wide{grid-column:1/-1;min-height:60px}
+/* notlar: her not bir kart; üstte ait olduğu yazı ya da "Serbest not", ortada not, altta tarih */
+.notlar{display:grid;gap:12px}
+.ngrup{margin:26px 0 10px;font:800 14px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.ngrup:first-child{margin-top:0}
+.notkart{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;box-shadow:0 2px 8px #4a38201a}
+.notkart.ok{border-left-color:var(--line);background:transparent;box-shadow:none}
+.notkart .tick{width:52px;min-height:64px;padding:14px 0 0;display:grid;justify-items:center;align-content:start;border:0!important;background:none!important;box-shadow:none!important;margin:0!important}
+.notkart .say{display:grid;gap:6px;width:100%;text-align:left;padding:14px 14px 14px 0;border:0!important;background:none!important;box-shadow:none!important;margin:0!important;border-radius:0}
+.nkaynak{display:flex;align-items:center;gap:6px;font:700 13px/1.25 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red);overflow-wrap:anywhere}
+.nkaynak.serbest{color:var(--soft)}
+.nkaynak svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nmetin{font:400 20px/1.4 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.ntarih{font:14px/1.2 var(--sans);color:var(--soft)}
+.notkart.ok .say{text-decoration:none;color:inherit}
+.ok .nmetin{color:var(--soft);text-decoration:line-through}
+.nyazi{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:8px 0 0;padding:12px 14px;border:1px solid var(--line)!important;border-left:4px solid var(--red)!important;border-radius:10px;background:var(--card)!important;box-shadow:none!important;font:400 18px/1.3 var(--serif);color:var(--ink)}
+.nyazi small{display:block;font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
 #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 14px}
 @media(min-width:620px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #grid button{padding:8px 8px 10px;border-radius:6px;background:#fffdf8;border:1px solid #d8cbb3;box-shadow:0 4px 12px #4a38202e;text-align:left;font:italic 400 18px/1.3 var(--serif);display:block;overflow-wrap:anywhere}
@@ -360,7 +377,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <p class="soft" id="rwait" style="margin:0 0 20px" hidden>Ses kaydınız duruyor. Yazısı hazır olunca buraya gelecek.</p>
   <div id="rses" hidden><button class="line" id="rplay" style="width:100%">Kendi sesinden dinle</button><audio id="raud" controls hidden style="width:100%"></audio><p class="soft" id="rinfo"></p></div>
   <div id="rpics"></div>
-  <div id="rnotes" hidden><h2>Bu anıya notlarım</h2><div class="rows" id="rnrows" style="margin-top:10px"></div></div>
+  <div id="rnotes" hidden><h2>Bu anıya notlarım</h2><div class="notlar" id="rnrows" style="margin-top:12px"></div></div>
   <div id="rslot"><div class="ask" id="ask" hidden aria-live="polite"><p class="text" id="asktext"></p><div class="stack" id="askbtns"></div></div></div>
   <div class="stack">
     <button class="main" id="rmore">Anlatmaya devam et</button>
@@ -466,7 +483,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <h1 class="big">Notlarım</h1><i class="rule"></i>
   <p class="soft" id="nhint" style="margin:10px 0 20px"></p>
   <button class="main" id="nadd">Not ekle</button>
-  <div class="rows" id="nrows" style="margin-top:28px"></div>
+  <div id="nrows" style="margin-top:26px"></div>
 </div></section>
 
 <section id="cop" class="page" hidden><div>
@@ -507,12 +524,15 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 
 <section id="memo" class="page" hidden><div>
   <div class="top"><button id="oback">‹ Geri</button></div>
-  <p class="text" id="otext" style="margin:10px 0 28px"></p>
+  <p class="etiket" id="oetiket">Not</p>
+  <button class="nyazi" id="oyazi" hidden></button>
+  <p class="text" id="otext" style="margin:12px 0 8px"></p>
+  <p class="soft" id="otarih" style="margin:0 0 28px"></p>
   <div class="stack">
     <button class="main" id="odone"></button>
     <button class="line" id="ogo"></button>
     <button class="line" id="otell">Bunu anlat</button>
-    <button class="line" id="oedit">Düzelt</button>
+    <button class="line" id="oedit" hidden>Düzelt</button>
     <button class="soft" id="odel">Notu kaldır</button>
   </div>
 </div></section>
@@ -1600,23 +1620,28 @@ const hats=()=>kind("hat").sort((a,b)=>(a.done?1:0)-(b.done?1:0)||a.created-b.cr
 const again_=()=>view==="read"?read(cur):view==="photo"?photo(fid):show(view);
 const land=d=>d.kind==="yazi"?photo(d.into):d.kind==="hat"?(d.ref&&here(d.ref)?read(d.ref):show("notes")):show(d.dal?"branch":"icin");
 let oid=null,ofrom="notes";
-function memos(host,a,withRef){host.replaceChildren(...a.map(m=>{
-  const w=el("div","memo"+(m.done?" ok":"")),t=el("button","tick"),s=el("button","say",m.title);
+const YAZI_IKON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>';
+function notKart(m,withRef){
+  const w=el("div","notkart"+(m.done?" ok":"")),t=el("button","tick"),s=el("button","say");
   t.innerHTML='<i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>';
   t.setAttribute("role","checkbox");t.setAttribute("aria-checked",!!m.done);t.setAttribute("aria-label","Yapıldı: "+m.title);
   t.onclick=()=>{const y=scrollY;save({...mem[m.id],done:!m.done});again_();scrollTo(0,y)};
-  if(withRef&&m.ref&&here(m.ref))s.append(el("small","",mem[m.ref].title));
-  s.onclick=()=>memo(m.id);w.append(t,s);return w}))}
-function notes(){const a=hats(),n=a.filter(m=>!m.done).length;
-  $("nhint").textContent=!a.length?"Bakılacak bir tarih, aranacak bir dost, bulunacak bir fotoğraf. Buradakiler kitaba girmez.":n?`${n} not bekliyor. Biteni işaretleyin.`:"Hepsi tamam.";
-  $("nrows").hidden=!a.length;memos($("nrows"),a,true)}
-function memo(id){if(view!=="memo")ofrom=view;oid=id;const m=mem[id],ref=m.ref&&here(m.ref);$("otext").textContent=m.title;
-  $("odone").textContent=m.done?"Yeniden aç":"Yapıldı";$("ogo").hidden=!ref;if(ref)$("ogo").textContent="Anıya git: "+mem[m.ref].title;show("memo")}
+  if(withRef){const r=m.ref&&here(m.ref),k=el("span","nkaynak"+(r?"":" serbest"));if(r){k.innerHTML=YAZI_IKON;k.append(mem[m.ref].title||"Adsız anı")}else k.textContent="Serbest not";s.append(k)}
+  s.append(el("span","nmetin",m.title),el("span","ntarih",day(m.created)));
+  s.onclick=()=>memo(m.id);w.append(t,s);return w}
+function memos(host,a,withRef){host.replaceChildren(...a.map(m=>notKart(m,withRef)))}
+function notes(){const a=hats(),bek=a.filter(m=>!m.done),bit=a.filter(m=>m.done);
+  $("nhint").textContent=!a.length?"Bakılacak bir tarih, aranacak bir dost, bulunacak bir fotoğraf. Buradakiler kitaba girmez.":bek.length?`${bek.length} not bekliyor. Biteni işaretleyin.`:"Hepsi tamam.";
+  const g=(ad,L)=>{if(!L.length)return[];const d=el("div","notlar");memos(d,L,true);return[el("h2","ngrup",ad),d]};
+  $("nrows").hidden=!a.length;$("nrows").replaceChildren(...g("Bekleyenler",bek),...g("Bitenler",bit))}
+function memo(id){if(view!=="memo")ofrom=view;oid=id;const m=mem[id],ref=m.ref&&here(m.ref);$("otext").textContent=m.title;$("otarih").textContent=day(m.created);
+  $("oetiket").textContent=ref?"Bu yazıya not":"Serbest not";$("oyazi").hidden=!ref;if(ref){$("oyazi").innerHTML="";const d=el("span");d.append(el("small","","Ait olduğu yazı"),mem[m.ref].title||"Adsız anı");$("oyazi").append(d)}
+  $("odone").textContent=m.done?"Yeniden aç":"Yapıldı";$("ogo").hidden=true;show("memo")}
 const oback=()=>ofrom==="read"&&here(cur)?read(cur):show("notes");
 $("toNotes").onclick=()=>show("notes");$("nback").onclick=()=>show("map");$("oback").onclick=oback;
 $("nadd").onclick=()=>begin("Neyi unutmayalım?","",null,{kind:"hat"});
 $("odone").onclick=()=>{save({...mem[oid],done:!mem[oid].done});oback()};
-$("ogo").onclick=()=>read(mem[oid].ref);
+$("ogo").onclick=$("oyazi").onclick=()=>read(mem[oid].ref);
 $("oedit").onclick=()=>fix("hat",oid);
 $("otell").onclick=()=>{const m=mem[oid];m.ref&&here(m.ref)?begin(m.title,"",m.ref,{ayrac:1}):begin(m.title,m.title.length>60?"":m.title,null,{from:m.id})};
 $("odel").onclick=()=>{const id=oid;save({...mem[id],removed:true});oback();note("Not kaldırıldı.",()=>{save({...mem[id],removed:false});again_()})};
