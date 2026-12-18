@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-Y1YD5yfauuXi9btK5bpWz4UlrCFKt/pySdk6gUtfRJA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-IaFzAXFxT3sPjAGuvv4OiLDbhUGwCka0+rPF3LS0nXE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -141,7 +141,16 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media(prefers-reduced-motion:reduce){#listen .deck button{transition:none}}
 #dsky{align-content:start}
 #dyazi{border-top:2px solid var(--ink);padding-top:18px;margin-top:6px}
-#dbas{font:700 26px/1.25 var(--serif);margin:0 0 12px;overflow-wrap:anywhere}
+#dbas{font:800 26px/1.25 var(--serif);margin:0;overflow-wrap:anywhere;flex:1}
+.dbasr{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px}
+#dbasi{flex:1;font:800 24px/1.25 var(--serif);padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
+#dbasd{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);display:grid;place-items:center;padding:0}
+#dbasd svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#done.acik #dust{display:none}#done.acik #dsky{margin-top:0;padding-top:24px}#done.acik #dyazi{border-top:0;padding-top:0;margin-top:0}
+.yukle{height:8px;margin-top:30px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.yukle::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;border-radius:4px;background:var(--red);animation:yukle 1.6s ease-in-out infinite}
+@keyframes yukle{from{transform:translateX(-105%)}to{transform:translateX(270%)}}
+@media (prefers-reduced-motion:reduce){.yukle::after{width:100%;animation:yukleY 2s ease-in-out infinite alternate}@keyframes yukleY{from{opacity:.25}to{opacity:1}}}
 /* şimdilik kapalı (kullanıcı isteği 2026-12): Bana bir soru sor, Yazımı toparla, İlk haline dön */
 #ai,#rorig,#bask,#bdown,#bup,#redit,#rpick{display:none!important}
 .etiket{margin:0 0 4px;font:800 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
@@ -315,9 +324,10 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 </div></section>
 
 <section id="done" class="bay" hidden>
-  <div class="sky" id="dsky"><h1 class="big">Anınız kaydedildi</h1><i class="rule"></i><p id="dinfo"></p>
-    <article id="dyazi"><h2 id="dbas"></h2><p class="soft" id="dduz" hidden>Yazınız toparlanıyor; birazdan burada düzgün hâliyle görünecek.</p><p id="dtext"></p></article></div>
+  <div class="sky" id="dsky"><div id="dust"><h1 class="big" id="dh">Ses kaydı tamamlandı</h1><i class="rule"></i><p id="dinfo"></p><div class="yukle" id="dyuk" role="progressbar" aria-label="Yazıya dökülüyor"></div></div>
+    <article id="dyazi"><div class="dbasr"><h2 id="dbas"></h2><input id="dbasi" type="text" enterkeyhint="done" autocomplete="off" aria-label="Başlık" hidden><button id="dbasd" type="button" aria-label="Başlığı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div><p class="soft" id="dduz" hidden>Yazınız toparlanıyor; birazdan burada düzgün hâliyle görünecek.</p><p id="dtext"></p></article></div>
   <div class="sea"><div>
+    <button class="main" id="dgoster" hidden>Yazıyı Göster</button>
     <button class="main" id="dread">Oku</button>
     <button class="line" id="dhome">Bugünlük bu kadar</button>
   </div></div>
@@ -926,7 +936,7 @@ function commit(){
   draft=null;keep();
   if(!t&&!d.rec){show("home");return note("Bir şey kaydedilmedi. Ne zaman isterseniz.")}
   cur=store(d,t);if(d.foto&&here(d.foto))save({...mem[d.foto],ref:cur});if(t)toparla(cur,t);
-  const n=live().length;$("dinfo").textContent=(d.rec?"Sesiniz kaydedildi, birazdan yazıya dökülecek. ":`${words(t)} kelime anlattınız. `)+`Defterinizde ${n} anı var.`;show("done");
+  dAcik=null;show("done");doneV();
 }
 // sonradan eklenen bölümü ayıran işaret: kitaplardaki sahne arası gibi
 const AYRAC="\n\n* * *\n\n";
@@ -970,10 +980,22 @@ $("toList").onclick=()=>show("list");$("rback").onclick=()=>show(from);
 $("toMap").onclick=$("lback").onclick=()=>show("map");
 $("mback").onclick=$("dhome").onclick=()=>show("home");
 $("dread").onclick=()=>read(cur);
-function doneV(){const m=here(cur)&&mem[cur];if(!m)return;const bek=!!m.son;
-  if(m.ses?.length)$("dinfo").textContent=(bek?"Sesiniz kaydedildi. Yazınız düzenleniyor, başlığı hazırlanıyor; birkaç dakika sürebilir.":"Yazınız hazır.")+" Defterinizde "+live().length+" anı var.";
-  $("dbas").textContent=m.title;$("dbas").hidden=bek;metin($("dtext"),bek?"":m.text||"");$("dduz").hidden=!bek&&(!m.duz?.length||!ask);
-  $("dduz").textContent=bek?"Yazınız düzenleniyor; hazır olunca başlığıyla birlikte burada görünecek.":"Yazınız toparlanıyor; birazdan burada düzgün hâliyle görünecek.";$("dyazi").hidden=!bek&&!m.text}
+// kayıt bitince: 1) yazıya dökülürken bekleme + ilerleme çubuğu, 2) "Tamamlandı" + Yazıyı Göster, 3) yalnız başlık (kalemle değişir) ve yazı
+let dAcik=null;
+function doneV(){const m=here(cur)&&mem[cur];if(!m)return;const bek=!!m.son||(m.ses||[]).some(s=>!s.ok),acik=!bek&&dAcik===cur;
+  $("done").classList.toggle("acik",acik);
+  $("dh").textContent=bek?"Ses kaydı tamamlandı":"Tamamlandı";
+  $("dinfo").textContent=bek?"Lütfen ses kaydınız yazı haline getirilirken bekleyin.":"Yazınız hazır.";
+  $("dyuk").hidden=!bek;$("dgoster").hidden=bek||acik;$("dread").hidden=!acik;$("dyazi").hidden=!acik;$("dduz").hidden=true;
+  if(acik){if($("dbasi").hidden)$("dbas").textContent=m.title||"Adsız anı";metin($("dtext"),m.text||"")}}
+$("dgoster").onclick=()=>{dAcik=cur;doneV();scrollTo(0,0);$("dsky").scrollTop=0};
+function basAc(){const m=mem[cur];if(!m)return;const i=$("dbasi");i.value=m.title||"";i.hidden=false;$("dbas").hidden=true;$("dbasd").hidden=true;i.focus();i.select()}
+function basKapat(kaydet){const i=$("dbasi"),m=mem[cur];if(i.hidden)return;const t=i.value.replace(/\s+/g," ").trim();
+  i.hidden=true;$("dbas").hidden=false;$("dbasd").hidden=false;
+  if(kaydet&&m&&t&&t!==m.title){const y={...m,title:t};delete y.auto;save(y);note("Başlık değişti.")}doneV()}
+$("dbasd").onclick=basAc;$("dbas").onclick=basAc;
+$("dbasi").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();basKapat(true)}else if(e.key==="Escape"){basKapat(false)}};
+$("dbasi").onblur=()=>basKapat(true);
 $("lend").onclick=$("wend").onclick=finish;
 // tuş sesi: kasetçalar tuşunun mekanik "klak"ı, dosyasız üretilir
 let sesK=null;
