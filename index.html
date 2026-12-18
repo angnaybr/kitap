@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-6wAA6YuCDYqb8CRoanIRSWbOq3ezMaswIpUXOw3smTY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-PL2CWon+l1RxwOkfPzWg0H+NVm4v5yYOtPokFh/O6ZY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1257,7 +1257,8 @@ function map(){ilerle();$("madd").textContent=full(draft)?"Devam et":"Ses Kaydı
 }
 // içindekiler: bölümler, alt başlıklar ve tahmini sayfa numaraları
 function icin(){
-  const D=dals(),L=loose(),T=tops(),P=yerler();
+  // Henüz yeri olmayanlar: yalnız anılar (ses kayıtları); yeri olmayan düşünce notları gösterilmez (kullanıcı isteği)
+  const D=dals(),L=loose().filter(m=>!m.kind),T=tops(),P=yerler();
   $("ikitap").textContent=title();$("ibos").hidden=T.length>0;
   $("msort").hidden=!ask||!L.length;$("mseed").hidden=D.length>0;$("loose").hidden=!L.length;
   $("bits").replaceChildren(...L.map(m=>{const b=el("button","",m.title);b.onclick=()=>m.kind?pick(m.id):read(m.id);return b}));
