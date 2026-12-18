@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-sbZ4m18eEN5uCepo9oCyWAka3SkGEfsRkbeIRDW2mo0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-O7rzRyLJPBt/U2QO8cOj3hL9YtUvbOFAhbREPMm9uPE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -89,16 +89,16 @@ section{min-height:100%;max-width:100%}
 .yuva.ust,#loose.ust{border-color:var(--red);background:#a50f0c12}
 #loose{border:2px dashed transparent;border-radius:12px;padding:0 4px 8px}
 .kartlar{display:grid;gap:8px;margin:12px 0 0}
-.kart{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:400 18px/1.3 var(--serif);text-align:left;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
-.yuva .kart{border:0}
-#toc .kart{min-height:48px;padding:10px 12px;font:400 18px/1.3 var(--serif)}
-.kart::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--red)}
-.kart,#toc .kart{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:8px!important;margin:0!important;background:var(--card)!important}
-.kart::after{display:none!important}
-.yuva .kart,#toc .yuva .kart{border:0!important;background:transparent!important}
-.kart.tasiniyor{opacity:.3}
+.ykart{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:400 18px/1.3 var(--serif);text-align:left;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.yuva .ykart{border:0}
+#toc .ykart{min-height:48px;padding:10px 12px;font:400 18px/1.3 var(--serif)}
+.ykart::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.ykart,#toc .ykart{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:8px!important;margin:0!important;background:var(--card)!important}
+.ykart::after{display:none!important}
+.yuva .ykart,#toc .yuva .ykart{border:0!important;background:transparent!important}
+.ykart.tasiniyor{opacity:.3}
 .hayalet{position:fixed;left:0;top:0;z-index:99;pointer-events:none;box-shadow:0 12px 30px #0004;opacity:.96;margin:0}
-.kart.basili{background:#efe3cf;box-shadow:0 0 0 2px var(--red)}
+.ykart.basili{background:#efe3cf;box-shadow:0 0 0 2px var(--red)}
 #isayi{font:700 22px/1.25 var(--sans);margin:0 0 8px}
 #isayi span{font-weight:400;color:var(--soft)}
 .cubuk{height:16px;border:2px solid var(--ink);background:var(--card);border-radius:10px;overflow:hidden}
@@ -285,6 +285,17 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 /* başlık önerileri ve alt başlıklar */
 .olbl{font:700 14px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px;overflow-wrap:anywhere}
 #olist h2{margin:30px 0 0}
+#onext{display:none!important}
+/* yazı önerileri listesi: her öneri bir kart */
+.olist{display:grid;gap:12px;margin:6px 0 30px}
+.okart{display:grid;gap:6px;width:100%;text-align:left;padding:16px 16px 14px;background:var(--card)!important;border:1px solid var(--line)!important;border-left:4px solid var(--red)!important;border-radius:10px!important;box-shadow:0 2px 8px #4a38201a!important;margin:0!important;color:var(--ink)}
+.okart b{font:600 20px/1.3 var(--serif);overflow-wrap:anywhere}
+.okart span{font:italic 400 16px/1.4 var(--serif);color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.okart em{justify-self:start;font:700 12px/1 var(--sans);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:20px;background:#57504514;color:var(--soft);margin-top:4px}
+.okart.ekle em{background:#2e7d3218;color:#17521b}
+.okart.sonra em{background:#a50f0c14;color:var(--red)}
+.okart.yok{border-left-color:var(--line)!important;background:transparent!important;box-shadow:none!important}
+.okart.yok b{color:var(--soft)}
 #olist .rows{margin-top:10px}
 .rows .bitti{color:var(--soft)}
 .rows small.var{color:#17521b;font-weight:700}
@@ -459,16 +470,16 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 
 <section id="oneri" class="page" hidden><div>
   <div class="top"><button id="olback">‹ Kitabım</button></div>
-  <h1 class="big">Başlık önerileri</h1><i class="rule"></i>
+  <h1 class="big">Yazı önerileri</h1><i class="rule"></i>
   <p class="soft" id="ohint" style="margin:10px 0 20px"></p>
-  <button class="main" id="onext">Sıradakine bak</button>
+  <button class="main" id="onext" hidden>Sıradakine bak</button>
   <div id="olist"></div>
 </div></section>
 
 <section id="okart" class="page" hidden><div>
-  <div class="top"><button id="kartback">‹ Başlık önerileri</button><span class="soft" id="ksira"></span></div>
+  <div class="top"><button id="kartback">‹ Yazı önerileri</button><span class="soft" id="ksira"></span></div>
   <article class="kart">
-    <p class="olbl" id="kana"></p>
+    <p class="olbl" id="kana" hidden></p>
     <h1 id="kalt"></h1>
     <p class="kozet" id="kozet"></p>
     <ul class="kdet" id="kdet"></ul>
@@ -1299,7 +1310,7 @@ function map(){ilerle();$("madd").textContent=full(draft)?"Devam et":"Ses Kaydı
   {const n=hats().filter(m=>!m.done).length;$("toNotes").textContent="Notlarım"+(n?` (${n})`:"")}
   {const n=copler().length;$("toCop").textContent="Çöp Kutusu"+(n?` (${n})`:"")}
   {const n=pics().length;$("toPics").textContent="Fotoğraflarım"+(n?` (${n})`:"")}
-  {const n=OK.filter(o=>!karar(o)).length;$("toOneri").textContent="Başlık Önerileri"+(n?` (${n})`:"")}
+  {const n=OK.filter(o=>!karar(o)).length;$("toOneri").textContent="Yazı Önerileri"+(n?` (${n})`:"")}
 }
 // içindekiler: bölümler, alt başlıklar ve tahmini sayfa numaraları
 // içindekiler (2026-12): Önsöz, beş kısım (her biri 4 yuva) ve Kapanış (2 yuva). Yazılar "Tüm yazılar"dan
@@ -1309,7 +1320,7 @@ const KISIMLAR=["Birinci kısım","İkinci kısım","Üçüncü kısım","Dörd�
 const YUVALAR=[...KISIMLAR.map((k,i)=>({ad:k,n:4,on:"k"+(i+1),uzar:1})),{ad:"Kapanış",n:2,on:"kap"}];
 const yuvaVar=k=>YUVALAR.some(Y=>{if(!k||!k.startsWith(Y.on+"-"))return false;const i=k.slice(Y.on.length+1);return/^\d+$/.test(i)&&(Y.uzar||+i<Y.n)});
 let sonSur=0;
-function yaziKart(m){const b=el("button","kart",m.title||"Adsız anı");b.type="button";b.dataset.id=m.id;b.onclick=()=>{if(Date.now()-sonSur>500)read(m.id)};surBagla(b,m.id);return b}
+function yaziKart(m){const b=el("button","ykart",m.title||"Adsız anı");b.type="button";b.dataset.id=m.id;b.onclick=()=>{if(Date.now()-sonSur>500)read(m.id)};surBagla(b,m.id);return b}
 function icin(){
   const P=yerler(),T=tops(),onsoz=T.find(d=>tr(d.title)==="önsöz"),L=live();
   const yerde=new Map(L.filter(m=>yuvaVar(m.yuva)).map(m=>[m.yuva,m]));
@@ -1538,12 +1549,11 @@ const KD={ekle:"Kitapta",yok:"Kullanılmayacak",sonra:"Sonra bakılacak"};
 let oi=0;
 function oneri(){
   const n=k=>OK.filter(o=>karar(o)===k).length,bek=OK.filter(o=>!karar(o)).length;
-  $("ohint").textContent=`Köşe yazılarınızdan çıkan ${OK.length} başlık. Birine dokunun, okuyun, karar verin. `+(bek?`${bek} tanesine henüz bakmadınız.`:"Hepsine baktınız.")+(n("ekle")?` ${n("ekle")} tanesi kitapta.`:"")+(n("sonra")?` ${n("sonra")} tanesini sonraya bıraktınız.`:"");
+  $("ohint").textContent=`Köşe yazılarınızdan çıkan ${OK.length} yazı önerisi. Birine dokunun, okuyun, karar verin. `+(bek?`${bek} tanesine henüz bakmadınız.`:"Hepsine baktınız.")+(n("ekle")?` ${n("ekle")} tanesi kitapta.`:"")+(n("sonra")?` ${n("sonra")} tanesini sonraya bıraktınız.`:"");
   $("onext").hidden=!bek&&!n("sonra");$("onext").textContent=bek?"Sıradakine bak":"Sonraya bıraktıklarıma bak";
-  $("olist").replaceChildren(...OS.flatMap(a=>{const ad=OA[a];const L=OK.filter(o=>o.a===a);if(!L.length)return[];const r=el("div","rows");
-    rows(r,L.map(o=>{const k=karar(o);return[o.t,k?KD[k]:"",()=>kart(o.i)]}));
-    [...r.children].forEach((b,j)=>{const k=karar(L[j]);if(k==="yok")b.classList.add("bitti");if(k==="ekle")b.querySelector("small").className="var"});
-    return[el("h2","",ad),r]}));
+  // gruplama başlığı yok: öneriler tek liste, her biri kart (başlık, kısa özet, karar)
+  const o=el("div","olist");o.append(...OK.map(x=>{const k=karar(x),b=el("button","okart"+(k?" "+k:""));b.append(el("b","",x.t),el("span","",x.o));if(k)b.append(el("em","",KD[k]));b.onclick=()=>kart(x.i);return b}));
+  $("olist").replaceChildren(o);
 }
 function sira(i,k){for(let s=1;s<=OK.length;s++){const o=OK[(i+s)%OK.length];if(karar(o)===k)return o.i}return -1}
 function kart(i){oi=i;const o=OK[i],k=karar(o),m=kayit(o);
@@ -1619,7 +1629,7 @@ function digerKaldir(){
   save({id:DUZEN2,kind:"ayar",created:Date.now()});return true}
 const duzen=()=>{const a=duzenle(),b=digerKaldir();return a||b};
 $("olback").onclick=()=>show("map");
-$("kartback").onclick=()=>{show("oneri");const t=$("olist").querySelectorAll(".rows button")[oi];t?.scrollIntoView({block:"center"})};
+$("kartback").onclick=()=>{show("oneri");const t=$("olist").querySelectorAll(".okart")[oi];t?.scrollIntoView({block:"center"})};
 $("onext").onclick=()=>{let n=sira(oi-1,null);if(n<0)n=sira(oi-1,"sonra");if(n>=0)kart(n)};
 
 // ---- notlarım: kitaba, kopyaya ve asistana girmez
