@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-Gaa8m23+YheB56+xqNg1GJmAJG908NPINOPcwPJYTvI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FK3ENSWmDsWsdvq3aXVUclXRGv9KC7mVK3SY8psMhXA=' 'sha256-LRCvigkot9prDmUuriva+2YgNL0lLwfJizS9sNFnROk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -532,6 +532,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     <button class="main" id="odone"></button>
     <button class="line" id="ogo"></button>
     <button class="line" id="ogen">Notu genişlet</button>
+    <button class="line" id="oses" hidden>Ses kaydı ekle</button>
     <button class="line" id="otell" hidden>Bunu anlat</button>
     <button class="line" id="oedit" hidden>Düzelt</button>
     <button class="siyah" id="odel" style="margin-top:22px">Notu sil</button>
@@ -1640,7 +1641,7 @@ function notes(){const a=hats(),bek=a.filter(m=>!m.done),bit=a.filter(m=>m.done)
   $("nrows").hidden=!a.length;$("nrows").replaceChildren(...g("Bekleyenler",bek),...g("Bitenler",bit))}
 function memo(id){if(view!=="memo")ofrom=view;oid=id;const m=mem[id],ref=m.ref&&here(m.ref);$("otext").textContent=m.title;$("otarih").textContent=day(m.created);
   $("oetiket").textContent=ref?"Bu yazıya not":"Serbest not";$("oyazi").hidden=!ref;if(ref){$("oyazi").innerHTML="";const d=el("span");d.append(el("small","","Ait olduğu yazı"),mem[m.ref].title||"Adsız anı");$("oyazi").append(d)}
-  $("odone").textContent=m.done?"Yeniden aç":"Yapıldı";$("ogo").hidden=true;show("memo")}
+  $("odone").textContent=m.done?"Yeniden aç":"Yapıldı";$("ogo").hidden=true;$("ogen").hidden=!!ref;$("oses").hidden=!ref;show("memo")}
 const oback=()=>ofrom==="read"&&here(cur)?read(cur):show("notes");
 $("toNotes").onclick=()=>show("notes");$("nback").onclick=()=>show("map");$("oback").onclick=oback;
 $("nadd").onclick=()=>begin("Neyi unutmayalım?","",null,{kind:"hat"});
@@ -1648,6 +1649,8 @@ $("odone").onclick=()=>{save({...mem[oid],done:!mem[oid].done});oback()};
 $("ogo").onclick=$("oyazi").onclick=()=>read(mem[oid].ref);
 $("oedit").onclick=()=>fix("hat",oid);
 $("otell").onclick=()=>{const m=mem[oid];m.ref&&here(m.ref)?begin(m.title,"",m.ref,{ayrac:1}):begin(m.title,m.title.length>60?"":m.title,null,{from:m.id})};
+// yazıya düşülmüş notta: yeni ses kaydı o yazının sonuna (ayraçla) eklenir, yazı uzar
+$("oses").onclick=()=>{const m=mem[oid];if(m.ref&&here(m.ref))begin(m.title,"",m.ref,{ayrac:1})};
 $("ogen").onclick=()=>{const m=mem[oid];begin("Nota eklemek istediğinizi söyleyin.","",null,{kind:"hat",genislet:m.id,ref:m.ref||null})};
 // notu sil: ikinci kez sorulur
 $("odel").onclick=()=>{const id=oid;panel("Bu notu silmek istediğinizden emin misiniz?",[["Evet, sil",()=>{close();save({...mem[id],removed:true});oback();note("Not silindi.")}],["Vazgeç",close]],"oslot")};
