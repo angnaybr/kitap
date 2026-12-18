@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uuIjt2HQcb+SnJpkGtJMMA5DaIdRQT6NS6Wna1TAn9Y=' 'sha256-sE486yZheCFG6SDnAGAVyM090+iuPlc0cCfsK5cUp+Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Eot99RM2EaRaTF0bMH/OmiBemsA7ST4ENCsqEB/bu0Y=' 'sha256-Brbmxu5PZcMXqLWawc3yz4Ad6Yre5V0D2YTWZUrAxiE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -798,6 +798,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
     bekleyen: () => sirali().filter(s => !s.gitti && !s.bos).length,
     // kayıt bitince: Gemini Helium yazıyı düzenler, başlık önerir, Drive'a anı belgesi yazılır
     son: q => cagir("son", q, { deneme: 2 }).then(c => c),
+    yer: q => cagir("yer", q, { deneme: 1 }).then(c => c),
     // kayıt sürerken ekranda gösterilecek yazı (kaydedilmez; anıya Gemini yazısı teslim edilince eklenir)
     canli: g => sirali().filter(s => s.grup === g && s.metin).map(s => s.metin).join(" "),
     izle: f => { izle = f },
@@ -946,10 +947,23 @@ function sonKontrol(id){const m=mem[id];if(!m?.son||sonda[id]||!window.aniSes?.s
     const m2=mem[id];if(!m2)return;const t2=(m2.text||"").trim(),y={...m2};
     if(c.metin&&t2.startsWith(taban)&&t2.slice(taban.length).trim()===ham){y.text=taban?taban+"\n\n"+c.metin:c.metin;if(c.metin!==ham)y.original=m2.original||t2}
     if(baslik&&c.baslik){y.title=c.baslik;delete y.auto}
-    delete y.son;save(y);sonda[id]=0;yenile(id)
+    delete y.son;save(y);sonda[id]=0;yenile(id);yerle()
   }).catch(()=>{sonda[id]=0;setTimeout(()=>sonKontrol(id),60000)})}
 function yenile(id){if(view==="done"&&cur===id)doneV();else if(view==="read"&&cur===id&&$("ask").hidden){const y=scrollY,f=from;read(id);from=f;scrollTo(0,y)}else if(view==="list")list();else if(view==="icin")icin()}
-const sonlar=()=>{for(const m of Object.values(mem))if(m.son&&!m.removed)sonKontrol(m.id)};
+const sonlar=()=>{for(const m of Object.values(mem))if(m.son&&!m.removed)sonKontrol(m.id);yerle()};
+// yeri olmayan anıyı Gemini kitabın uygun bölümüne yerleştirir (İçindekiler'deki yapıyı görerek); her anı için bir kez.
+// Uygun yer yoksa "Henüz yeri olmayanlar"da kalır. Elle yerleştirilen ya da taşınan anıya dokunulmaz.
+let yerde=false;const yerDenendi=new Set();
+async function yerle(){if(yerde||!window.aniSes?.yer||!navigator.onLine)return;yerde=true;
+  try{for(;;){
+    const m=live().find(m=>(!m.dal||!here(m.dal))&&!m.son&&!m.yer&&(m.text||"").trim()&&!yerDenendi.has(m.id));if(!m)break;
+    yerDenendi.add(m.id);
+    const B=ordered().map(d=>{const k=OK.find(o=>tr(o.t)===tr(d.title));return{id:d.id,ad:(d.kisim&&isTop(d)?d.kisim+" › ":"")+dalAdi(d),ozet:k?.o||""}});
+    let c;try{c=await aniSes.yer({metin:m.text,baslik:m.title||"",bolumler:B})}catch{continue}
+    const m2=mem[m.id];if(!m2||m2.removed||(m2.dal&&here(m2.dal)))continue;
+    const d=c?.bolum&&c.bolum!=="yok"&&here(c.bolum)&&mem[c.bolum].kind==="dal"?c.bolum:null;
+    save({...m2,yer:1,...(d&&{dal:d})});yenile(m.id)}}
+  finally{yerde=false}}
 addEventListener("online",sonlar);
 // ses parçasının yazısı hazır olunca, sırası geldiğinde anının sonuna eklenir
 function sesGeldi(id,sid,t){
