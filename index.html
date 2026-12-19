@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TbhxAMPzK0iQ6i02YFV/i0Cu4rBgjW2hlHN7+lcNS7Q=' 'sha256-3suRNrMoUnPjMfLFjvTEyaQWiY3WAIqsX5RzIk3uYY4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ptzowW2jcrvS4xUKWglnBhvBWKSSF6vg0YnOS1vdG4Q=' 'sha256-QeRkIanzaixtlVUKKHxe0zNUWh8oDOod5blc7mT3GQE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Atilla Gökçe Kitap</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -64,6 +64,7 @@ section{min-height:100%;max-width:100%}
 #ilerle h2{margin:0 0 6px}
 /* içindekiler: kitabın içindeki bir sayfa gibi */
 .icsayfa{background:#fbf6ec url(kagit.jpg);border:1px solid var(--line);box-shadow:0 10px 26px #4a382026;padding:34px 24px 30px;margin:4px -6px 0}
+@media(max-width:420px){.icsayfa{padding:28px 14px 24px;margin:4px -10px 0}}
 #ikitap{font:italic 400 17px/1.3 var(--serif);color:var(--soft);text-align:center;margin:0}
 .icsayfa h1{font:400 30px/1.2 var(--serif);letter-spacing:.14em;text-transform:uppercase;text-align:center;margin:10px 0 6px}
 .icsayfa h1::after{content:"";display:block;width:64px;height:2px;background:var(--red);margin:14px auto 0}
@@ -80,12 +81,17 @@ section{min-height:100%;max-width:100%}
 #toc button.dus .ad{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #toc ol.yap{padding-left:1.2em;border-left:2px solid #c9bca666;margin:0 0 6px}
 #toc>li+li{border-top:1px solid #c9bca666}
-#toc>li.kisim{border:0;margin:26px 0 6px;font:800 14px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);text-align:center}
+#toc>li.kisim{border:0;margin:26px 0 6px;font:800 16px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);text-align:center}
 #toc>li.kisim+li{border-top:0}
 #mnew,#mseed,#msort,#list .stack{display:none!important}
 #toc .yuvalar{list-style:none;display:grid;gap:8px;margin:4px 0 14px;padding:0;border:0}
 .yuva{min-height:56px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;padding:4px;transition:background .15s,border-color .15s}
-.yuva.bos::after{content:"Buraya sürükleyin";color:#9a8f80;font:15px/1 var(--sans);padding-left:12px}
+.yuva.bos{cursor:pointer}
+#yslot #askbtns button{display:flex;align-items:center;gap:12px;text-align:left;font:400 19px/1.3 var(--serif)}
+#yslot #askbtns button::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--red)}
+#yslot #askbtns button:last-child{justify-content:center;font:700 18px/1.2 var(--sans);color:var(--soft)}
+#yslot #askbtns button:last-child::before{display:none}
+.yuva.bos::after{content:"Buraya sürükleyin ya da dokunun";color:#9a8f80;font:15px/1 var(--sans);padding-left:12px}
 .yuva.ust,#loose.ust{border-color:var(--red);background:#a50f0c12}
 #loose{border:2px dashed transparent;border-radius:12px;padding:0 4px 8px}
 .kartlar{display:grid;gap:8px;margin:12px 0 0}
@@ -156,6 +162,8 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #listen .deck button:disabled svg{color:#9d9282}
 #listen .deck #lrec:disabled:not(.x){filter:none}
 @media(prefers-reduced-motion:reduce){#listen .deck button{transition:none}}
+@media(max-width:360px){#listen .deck button{font-size:13px}#listen .deck{gap:7px;padding:8px}}
+#isayi span{white-space:nowrap}
 #dsky{align-content:start}
 #dyazi{border-top:2px solid var(--ink);padding-top:18px;margin-top:6px}
 #dbas{font:800 26px/1.25 var(--serif);margin:0;overflow-wrap:anywhere;flex:1}
@@ -171,7 +179,7 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media (prefers-reduced-motion:reduce){.yukle::after{width:100%;animation:yukleY 2s ease-in-out infinite alternate}@keyframes yukleY{from{opacity:.25}to{opacity:1}}}
 /* şimdilik kapalı (kullanıcı isteği 2026-12): Bana bir soru sor, Yazımı toparla, İlk haline dön */
 #ai,#rorig,#bask,#bdown,#bup,#redit,#rpick,#mfix{display:none!important}
-.etiket{margin:0 0 4px;font:800 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.etiket{margin:0 0 6px;font:800 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .siyah{background:linear-gradient(#2c2925,#151311);color:#f6eee0;width:100%;min-height:60px;font-size:21px;font-weight:800;font-stretch:90%;margin-top:22px;box-shadow:inset 0 1px #ffffff26,0 4px #000,0 8px 16px #0004}
 .siyah:active{transform:translateY(3px);box-shadow:inset 0 1px #ffffff26,0 1px #000}
 #askbtns .siyah{margin-top:0}
@@ -243,21 +251,21 @@ h2{font:800 21px/1.3 var(--sans);font-stretch:88%}
 .two .wide{grid-column:1/-1;min-height:60px}
 /* notlar: her not bir kart; üstte ait olduğu yazı ya da "Serbest not", ortada not, altta tarih */
 .notlar{display:grid;gap:12px}
-.ngrup{margin:26px 0 10px;font:800 14px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.ngrup{margin:26px 0 10px;font:800 16px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .ngrup:first-child{margin-top:0}
 .notkart{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;box-shadow:0 2px 8px #4a38201a}
 .notkart.ok{border-left-color:var(--line);background:transparent;box-shadow:none}
 .notkart .tick{width:52px;min-height:64px;padding:14px 0 0;display:grid;justify-items:center;align-content:start;border:0!important;background:none!important;box-shadow:none!important;margin:0!important}
 .notkart .say{display:grid;gap:6px;width:100%;text-align:left;padding:14px 14px 14px 0;border:0!important;background:none!important;box-shadow:none!important;margin:0!important;border-radius:0}
-.nkaynak{display:flex;align-items:center;gap:6px;font:700 13px/1.25 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red);overflow-wrap:anywhere}
+.nkaynak{display:flex;align-items:center;gap:6px;font:700 15px/1.25 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red);overflow-wrap:anywhere}
 .nkaynak.serbest{color:var(--soft)}
 .nkaynak svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nmetin{font:400 20px/1.4 var(--serif);color:var(--ink);overflow-wrap:anywhere}
-.ntarih{font:14px/1.2 var(--sans);color:var(--soft)}
+.ntarih{font:15px/1.2 var(--sans);color:var(--soft)}
 .notkart.ok .say{text-decoration:none;color:inherit}
 .ok .nmetin{color:var(--soft);text-decoration:line-through}
-.nyazi{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:8px 0 0;padding:12px 14px;border:1px solid var(--line)!important;border-left:4px solid var(--red)!important;border-radius:10px;background:var(--card)!important;box-shadow:none!important;font:400 18px/1.3 var(--serif);color:var(--ink)}
-.nyazi small{display:block;font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.nyazi{display:block;width:100%;text-align:left;margin:8px 0 0;padding:12px 14px;border:1px solid var(--line)!important;border-left:4px solid var(--red)!important;border-radius:10px;background:var(--card)!important;box-shadow:none!important;font:400 18px/1.3 var(--serif);color:var(--ink)}
+.nyazi small{display:block;font:700 14px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
 #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 14px}
 @media(min-width:620px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #grid button{padding:8px 8px 10px;border-radius:6px;background:#fffdf8;border:1px solid #d8cbb3;box-shadow:0 4px 12px #4a38202e;text-align:left;font:italic 400 18px/1.3 var(--serif);display:block;overflow-wrap:anywhere}
@@ -286,6 +294,11 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 .olbl{font:700 14px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px;overflow-wrap:anywhere}
 #olist h2{margin:30px 0 0}
 #onext{display:none!important}
+.rozet{display:inline-block;margin-left:7px;min-width:26px;padding:3px 7px;border-radius:14px;background:var(--red);color:#fff;font:800 14px/1.1 var(--sans);vertical-align:2px}
+#rnotes{margin-bottom:26px}
+#grid button span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#grid button small{display:block;font:700 13px/1.2 var(--sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+#grid button small.bekliyor{color:var(--soft)}
 .sil{display:block;width:100%;margin-top:28px;min-height:52px;padding:12px;border:1px solid #a50f0c66!important;border-radius:12px;background:transparent!important;box-shadow:none!important;color:var(--red);font:700 19px/1.2 var(--sans)}
 /* yazı önerileri listesi: her öneri bir kart */
 .olist{display:grid;gap:12px;margin:6px 0 30px}
@@ -389,7 +402,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <p class="soft" id="rwait" style="margin:0 0 20px" hidden>Ses kaydınız duruyor. Yazısı hazır olunca buraya gelecek.</p>
   <div id="rses" hidden><button class="line" id="rplay" style="width:100%">Kendi sesinden dinle</button><audio id="raud" controls hidden style="width:100%"></audio><p class="soft" id="rinfo"></p></div>
   <div id="rpics"></div>
-  <div id="rnotes" hidden><h2>Bu anıya notlarım</h2><div class="notlar" id="rnrows" style="margin-top:12px"></div></div>
+  <div id="rnotes" hidden><h2>Bu yazıya notlarım</h2><div class="notlar" id="rnrows" style="margin-top:12px"></div></div>
   <div id="rslot"><div class="ask" id="ask" hidden aria-live="polite"><p class="text" id="asktext"></p><div class="stack" id="askbtns"></div></div></div>
   <div class="stack">
     <button class="main" id="rmore">Anlatmaya devam et</button>
@@ -439,7 +452,7 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   <div class="icsayfa">
     <p id="ikitap"></p>
     <h1>İçindekiler</h1>
-    <p class="soft" id="iipucu" style="text-align:center;margin:6px 0 0">Bir yazıyı basılı tutup sürükleyin, istediğiniz yere bırakın.</p>
+    <p class="soft" id="iipucu" style="text-align:center;margin:6px 0 0">Bir yazıyı basılı tutup sürükleyin ya da boş bir kutuya dokunup yazıyı seçin.</p>
     <ol id="toc"></ol>
     <p class="soft" id="ibos" hidden>Henüz bölüm yok. Aşağıdan ekleyebilirsiniz.</p>
   </div>
@@ -520,17 +533,19 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
 <section id="photo" class="page" hidden><div>
   <div class="top"><button id="vback">‹ Geri</button></div>
   <figure id="vfig"></figure>
+  <button class="nyazi" id="vyazi" hidden style="margin:0 0 18px"></button>
   <div class="stack">
     <button class="main" id="vtell"></button>
     <button class="line" id="vcap"></button>
     <button class="line" id="vlink"></button>
-    <button class="soft" id="vdel">Fotoğrafı kaldır</button>
+    <button class="sil" id="vdel">Fotoğrafı sil</button>
+    <div id="vslot"></div>
   </div>
 </div></section>
 
 <section id="link" class="page" hidden><div>
   <div class="top"><button id="kback">‹ Geri</button></div>
-  <h1>Bu fotoğraf hangi anıya ait?</h1>
+  <h1>Bu fotoğraf hangi yazıya ait?</h1>
   <div class="rows" id="krows"></div>
 </div></section>
 <input type="file" id="file" accept="image/*" multiple hidden aria-label="Fotoğraf seç">
@@ -700,7 +715,8 @@ figure button{display:block;width:100%;padding:0;border-radius:3px}
   // Yalnızca güvenlik: tek parça 30 dakikayı geçerse telefonun belleği yetsin diye sessizce ikiye bölünür
   // (aynı paragrafta sürer; kullanıcı fark etmez).
   const EN_COK = 30 * 60000;
-  const db = new Promise(ok => { try { const q = indexedDB.open("ani-ses", 1); q.onupgradeneeded = () => { q.result.createObjectStore("s", { keyPath: "id" }); q.result.createObjectStore("p") }; q.onsuccess = () => ok(q.result); q.onerror = () => ok(null) } catch { ok(null) } });
+  // depo 6 sn'de açılmazsa beklemeden vazgeçilir (ekran "Bir saniye…"de takılı kalmasın, hata gösterilsin)
+  const db = new Promise(ok => { setTimeout(() => ok(null), 6000); try { const q = indexedDB.open("ani-ses", 1); q.onupgradeneeded = () => { q.result.createObjectStore("s", { keyPath: "id" }); q.result.createObjectStore("p") }; q.onsuccess = () => ok(q.result); q.onerror = () => ok(null) } catch { ok(null) } });
   const is = async (ad, kip, f) => { const d = await db; if (!d) throw new Error("depo yok"); return new Promise((ok, no) => { const t = d.transaction(ad, kip), q = f(t.objectStore(ad)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error) }) };
   const L = new Map(), koy = s => { L.set(s.id, s); return is("s", "readwrite", o => o.put({ ...s })) };
   const aralik = id => IDBKeyRange.bound(id + ":", id + ":￿");
@@ -927,7 +943,8 @@ const aniSesVar=g=>!!window.aniSes&&(!aniSes.hazir||aniSes.parcalar(g).length>0)
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const day=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
 
-function show(v){if(v!=="read"&&calan){$("raud").pause();calan=null}view=v;for(const s of document.querySelectorAll("section"))s.hidden=s.id!==v;scrollTo(0,0);if(v==="home")home();if(v==="list")list();if(v==="map")map();if(v==="icin")icin();if(v==="branch")branch();if(v==="notes")notes();if(v==="photos")photos();if(v==="cop")cop();if(v==="words")wordsP();if(v==="oneri")oneri();if(v==="done")doneV()}
+let geriden=false;
+function show(v){if(v!=="read"&&calan){$("raud").pause();calan=null}if(v!=="home"&&!geriden&&v!==view)try{history.pushState({v},"")}catch{}view=v;for(const s of document.querySelectorAll("section"))s.hidden=s.id!==v;scrollTo(0,0);if(v==="home")home();if(v==="list")list();if(v==="map")map();if(v==="icin")icin();if(v==="branch")branch();if(v==="notes")notes();if(v==="photos")photos();if(v==="cop")cop();if(v==="words")wordsP();if(v==="oneri")oneri();if(v==="done")doneV()}
 function home(){const has=full(draft);$("resume").hidden=!has;if(has)$("resume").textContent=draft.kind?"Yarım kalan bir notunuz var.":"Yarım kalan bir anınız var.";$("tellt").textContent=has?"Devam et":"Ses Kaydı Başlat";coverUp()}
 // kitabın arkasındaki fotoğraf: her açılışta sıradaki. x: kırpma, sol: kitap solda durur, mx: telefondaki kırpma (kitap ortada)
 const VIEWS=[["izmir1.jpg","0%",0,"0%"],["izmir2.jpg","0%",1,"78%"],["izmir3.jpg","100%",0,"0%"]];
@@ -948,7 +965,17 @@ function begin(q,title,into,more){park();draft={...more,q,title,into:into||null,
 function open_(){lson=null;if(draft?.asama){if(draft.asama==="sayim"&&draft.title){}else delete draft.title;delete draft.asama;delete draft.baslik;keep()}seen(draft.foto||(draft.kind==="yazi"?draft.into:null));$("lq").textContent=$("wq").textContent=draft.q;$("lq").hidden=$("wq").hidden=!draft.q;dict?(partial="",show("listen"),face(false)):type()}
 // klavye yok: mikrofon açılamazsa ne yapılacağı söylenir
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;
-function type(){show("listen");face(false);$("lstate").textContent="Mikrofon izni gerekli";$("lnote").textContent=IOS?"iPhone’da: Ayarlar › Uygulamalar › Safari › Mikrofon › İzin Ver. Sonra buraya dönüp Kayıt’a basın.":"Adres çubuğundaki kilit simgesine dokunun, Mikrofon’a izin verin. Sonra Kayıt’a basın."}
+function type(){show("listen");face(false);$("lstate").textContent="Mikrofon izni gerekli";$("lnote").textContent=IOS?"iPhone’da: Ayarlar › Uygulamalar › Safari › Mikrofon › İzin Ver. Sonra buraya dönüp Kayıt’a basın.":"Telefonun Ayarlar › Uygulamalar › Chrome › İzinler › Mikrofon bölümünden izin verin (Chrome’da açtıysanız adres çubuğundaki simgeden de olur). Sonra Kayıt’a basın."}
+// Telefonun geri tuşu / geri hareketi: siteden çıkmaz, sayfanın kendi "‹ Geri" düğmesi gibi çalışır.
+// Açık bir soru kutusu varsa önce o kapanır. Kayıt sürerken geri gitmez, ne yapılacağını söyler.
+addEventListener("popstate",()=>{
+  if(view==="home")return;
+  const tut=()=>{try{history.pushState({v:view},"")}catch{}};
+  if(!$("ask").hidden){tut();return close()}
+  if(view==="listen"){tut();if(listening)return note("Önce Duraklat’a ya da Bitir’e basın.");return $("lend").click()}
+  if(view==="done"){tut();return $("dgoster")?.offsetParent?$("dgoster").click():note("Yazınız hazırlanıyor, lütfen bekleyin.")}
+  const b=document.querySelector("#"+view+" .top button");geriden=true;try{b?b.click():show("home")}finally{geriden=false}
+});
 function listen(){tikKapat();
   face(true);$("listen").classList.remove("on");$("lstate").textContent="Bir saniye…";$("lnote").textContent="Mikrofon açılıyor.";partial="";
   try{if(window.aniSes){draft.rec||=nid();keep()}Promise.resolve(dict.start(draft.rec)).catch(e=>{listening=false;if(view==="listen")e&&e.code==="dismissed"?face(false):type()})}catch{type()}
@@ -1337,10 +1364,10 @@ function ilerle(){const d=dolu(),n=d<10?Math.round(d*10)/10:Math.round(d),y=Math
   $("idolu").style.width=(d>0?Math.max(y,1):0)+"%";$("icubuk").setAttribute("aria-valuemax",HEDEF);$("icubuk").setAttribute("aria-valuenow",n);$("icubuk").setAttribute("aria-valuetext",`Yaklaşık ${n} sayfa, hedef ${HEDEF}`);
 }
 function map(){ilerle();$("madd").textContent=full(draft)?"Devam et":"Ses Kaydı Başlat";$("mtitle").textContent=title();
-  {const n=hats().filter(m=>!m.done).length;$("toNotes").textContent="Notlarım"+(n?` (${n})`:"")}
+  {const n=hats().filter(m=>!m.done).length;$("toNotes").replaceChildren("Notlarım",...(n?[el("span","rozet",String(n))]:[]))}
   {const n=copler().length;$("toCop").textContent="Çöp Kutusu"+(n?` (${n})`:"")}
-  {const n=pics().length;$("toPics").textContent="Fotoğraflarım"+(n?` (${n})`:"")}
-  {const n=OK.filter(o=>!karar(o)).length;$("toOneri").textContent="Yazı Önerileri"+(n?` (${n})`:"")}
+  {const n=pics().length;$("toPics").replaceChildren("Fotoğraflarım",...(n?[el("span","rozet",String(n))]:[]))}
+  {const n=OK.filter(o=>!karar(o)).length;$("toOneri").replaceChildren("Yazı Önerileri",...(n?[el("span","rozet",String(n))]:[]))}
 }
 // içindekiler: bölümler, alt başlıklar ve tahmini sayfa numaraları
 // içindekiler (2026-12): Önsöz, beş kısım (her biri 4 yuva) ve Kapanış (2 yuva). Yazılar "Tüm yazılar"dan
@@ -1361,10 +1388,18 @@ function icin(){
   if(onsoz){const li=el("li"),b=el("button");b.append(el("span","ad",onsoz.title),el("span","nokta"),el("span","sy",P[onsoz.id]?String(P[onsoz.id]):""));b.onclick=()=>{bid=onsoz.id;show("branch")};li.append(b);out.push(li)}
   for(const Y of YUVALAR){out.push(el("li","kisim",Y.ad));const li=el("li","yuvalar");
     let n=Y.n;if(Y.uzar){const I=[...yerde.keys()].filter(k=>k.startsWith(Y.on+"-")).map(k=>+k.slice(Y.on.length+1));n=Math.max(Y.n,I.length+2,I.length?Math.max(...I)+1:0)}
-    for(let i=0;i<n;i++){const k=Y.on+"-"+i,m=yerde.get(k),d=el("div","yuva"+(m?"":" bos"));d.dataset.y=k;if(m)d.append(yaziKart(m));li.append(d)}
+    for(let i=0;i<n;i++){const k=Y.on+"-"+i,m=yerde.get(k),d=el("div","yuva"+(m?"":" bos"));d.dataset.y=k;if(m)d.append(yaziKart(m));else{d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-label",Y.ad+": boş yer, yazı seçmek için dokunun");d.onclick=()=>yuvaSec(k,Y.ad,d)}li.append(d)}
     out.push(li)}
   $("toc").replaceChildren(...out);
 }
+// boş kutuya dokununca: yeri olmayan yazılardan biri seçilir (sürüklemek zor gelirse)
+function yuvaSec(k,ad,d){if(Date.now()-sonSur<500)return;const a=live().filter(m=>!yuvaVar(m.yuva));
+  if(!a.length)return note("Yerleştirilecek yazı kalmadı. Bütün yazılar bir yerde.");
+  $("yslot")?.remove();const yer=el("div");yer.id="yslot";d.after(yer);
+  // ortak soru kutusu (#ask) silinmesin: kapanınca yerine geri konur
+  const bitir=()=>{close();$("rslot").append($("ask"));yer.remove()};
+  panel(ad+": buraya hangi yazı gelsin?",[...a.map(m=>[m.title||"Adsız yazı",()=>{bitir();yerlestir(m.id,k)}]),["Vazgeç",bitir]],"yslot");
+  $("askbtns").firstChild?.classList.replace("main","line")}
 // sürükle-bırak: telefonda basılı tutunca (0,3 sn) başlar, farede tutup çekince; bırakılan yuva doluysa yerler değişir
 let surBek=null,sur=null,surKay=0;
 function surBagla(n,id){
@@ -1739,20 +1774,22 @@ $("file").onchange=async()=>{
   if(view===at){if(ref&&here(ref)&&cur===ref)read(ref);else if(done.length===1&&!miss)photo(done[0]);else show(at)}
   note(miss?(done.length?`${done.length} fotoğraf eklendi, ${miss} tanesi açılamadı.`:"Fotoğraf eklenemedi. Başka bir tane deneyin."):done.length>1?`${done.length} fotoğraf eklendi.`:"Fotoğraf eklendi.",done.length?()=>{for(const i of done)save({...mem[i],removed:true});if(view==="photo")show("photos");else again_()}:null)};
 function photos(){const a=pics(),n=a.filter(p=>!p.ref||!here(p.ref)).length;
-  $("fhint").textContent=!a.length?"Eski bir fotoğrafı seçin ya da telefonla çekin. Sonra ona bakarak anlatın.":n?`${a.length} fotoğraf var, ${n} tanesi anlatılmayı bekliyor.`:`${a.length} fotoğraf var, hepsi bir anıya bağlı.`;
-  $("grid").replaceChildren(...a.map(p=>{const b=el("button");b.append(pic(p),el("span","",p.title||(p.ref&&here(p.ref)?mem[p.ref].title:"Anlatılmayı bekliyor")));b.onclick=()=>photo(p.id);return b}));
+  $("fhint").textContent=!a.length?"Eski bir fotoğrafı seçin ya da telefonla çekin. Sonra ona bakarak anlatın.":n?`${a.length} fotoğraf var, ${n} tanesi anlatılmayı bekliyor.`:`${a.length} fotoğraf var, hepsi bir yazıya bağlı.`;
+  $("grid").replaceChildren(...a.map(p=>{const b=el("button");const y=p.ref&&here(p.ref)?mem[p.ref]:null;b.append(pic(p),el("small",y?"":"bekliyor",y?"Yazıya bağlı":"Anlatılmadı"),el("span","",p.title||(y?y.title:"Açıklama yok")));b.onclick=()=>photo(p.id);return b}));
   $("fwhere").textContent=!a.length?"":store2&&!Object.keys(psync).length?"Fotoğraflar Google Drive’da saklanıyor.":"Bazı fotoğraflar şimdilik yalnızca bu cihazda."}
 function photo(id){if(view==="read"||view==="photos")ffrom=view;fid=id;const p=mem[id],ref=p.ref&&here(p.ref);
   const i=pic(p);$("vfig").replaceChildren(i);if(p.title)$("vfig").append(el("figcaption","",p.title));
-  $("vtell").textContent=ref?"Anıya git":"Bunu anlat";$("vcap").textContent=p.title?"Yazısını düzelt":"Altına yazı ekle";
-  $("vlink").textContent=ref?"Anıdan ayır":"Var olan bir anıya ekle";$("vlink").hidden=!ref&&!live().length;show("photo")}
+  $("vtell").textContent=ref?"Yazıya git":"Bu fotoğrafı anlat";$("vcap").textContent=p.title?"Açıklamayı değiştir":"Altına açıklama yaz";
+  $("vlink").textContent=ref?"Yazıdan ayır":"Bir yazıya ekle";
+  $("vyazi").hidden=!ref;$("vtell").hidden=!!ref;if(ref)$("vyazi").replaceChildren(el("small","","Ait olduğu yazı"),mem[p.ref].title||"Adsız yazı");$("vlink").hidden=!ref&&!live().length;show("photo")}
 const vback=()=>ffrom==="read"&&here(cur)?read(cur):show("photos");
 $("toPics").onclick=$("fback").onclick=()=>show(view==="map"?"photos":"map");$("vback").onclick=vback;$("kback").onclick=()=>photo(fid);
 $("vtell").onclick=()=>{const p=mem[fid];p.ref&&here(p.ref)?read(p.ref):begin(p.title||"Bu fotoğrafı anlatır mısınız?",p.title.length>60?"":p.title,null,{foto:fid})};
 $("vcap").onclick=()=>mem[fid].title?fix("foto",fid):begin("Fotoğrafta kimler var? Nerede, ne zaman çekildi?","",fid,{kind:"yazi"});
-$("vlink").onclick=()=>{const p=mem[fid];if(p.ref&&here(p.ref)){const was=p.ref;save({...p,ref:null});ffrom="photos";photo(fid);return note("Fotoğraf anıdan ayrıldı.",()=>{save({...mem[p.id],ref:was});again_()})}
+$("vlink").onclick=()=>{const p=mem[fid];if(p.ref&&here(p.ref)){const was=p.ref;save({...p,ref:null});ffrom="photos";photo(fid);return note("Fotoğraf yazıdan ayrıldı.",()=>{save({...mem[p.id],ref:was});again_()})}
   rows($("krows"),live().map(m=>[m.title,day(m.created),()=>{save({...mem[fid],ref:m.id});photo(fid);note("“"+m.title+"” anısına eklendi.",()=>{save({...mem[p.id],ref:null});again_()})}]));show("link")};
-$("vdel").onclick=()=>{const id=fid;save({...mem[id],removed:true});vback();note("Fotoğraf kaldırıldı.",()=>{save({...mem[id],removed:false});again_()})};
+$("vyazi").onclick=()=>{const p=mem[fid];if(p.ref&&here(p.ref))read(p.ref)};
+$("vdel").onclick=()=>{const id=fid;panel("Bu fotoğrafı silmek istediğinizden emin misiniz?",[["Evet, sil",()=>{close();save({...mem[id],removed:true});vback();note("Fotoğraf silindi.")}],["Hayır",close]],"vslot")};
 // kaldırılan fotoğrafın görüntüsü bir sonraki açılışta tümüyle silinir
 async function sweep(){for(const p of Object.values(mem).filter(m=>m.kind==="foto"&&m.removed&&!m.gone&&m.updated<opened)){try{await store2.doc(p.id).delete()}catch{continue}await disk("readwrite",o=>o.delete(p.id));shot.delete(p.id);delete psync[p.id];ls.set("ani-foto-bekleyen",psync);save({...mem[p.id],gone:true})}}
 const opened=Date.now();
